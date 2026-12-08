@@ -1,0 +1,2 @@
+zensical
+PyYAML>=6,<7

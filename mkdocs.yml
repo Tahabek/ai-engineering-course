@@ -1,0 +1,143 @@
+site_name: AI Engineering
+site_description: From Data to Intelligent Systems — parcours M2
+copyright: "© 2026–2027 Taha Bekbachi · AI Engineering · v0.4"
+docs_dir: docs
+site_dir: site
+nav:
+- Accueil: index.md
+- Présentation:
+  - Bien démarrer: introduction/bien-demarrer.md
+  - Présentation du module: introduction/presentation.md
+  - À propos de l’auteur: introduction/enseignant.md
+  - Objectifs pédagogiques: introduction/objectifs.md
+  - Programme: introduction/programme.md
+  - Prérequis: introduction/prerequis.md
+  - Installation des outils: introduction/installation.md
+  - Méthode de travail: introduction/methode.md
+  - Diagnostic de départ: introduction/diagnostic.md
+  - Évaluation: introduction/evaluation.md
+  - Charte: introduction/charte.md
+  - Démonstration pédagogique: introduction/atelier-demo.md
+- Jour 1:
+  - Vue d’ensemble: jour-01/index.md
+  - 00 · Anatomie de l’IA: jour-01/00-anatomie-ia/index.md
+  - 01 · Ingénierie des données:
+    - Vue d’ensemble: jour-01/01-data-engineering/index.md
+    - Acquisition et sources: jour-01/01-data-engineering/acquisition.md
+    - Exploration et nettoyage: jour-01/01-data-engineering/nettoyage.md
+    - Représentation et features: jour-01/01-data-engineering/features.md
+    - Séparation et pipelines: jour-01/01-data-engineering/pipelines.md
+  - TP1 — Préparer les données: jour-01/tp1/index.md
+  - 02 · Machine Learning:
+    - Introduction: jour-01/02-machine-learning/index.md
+    - Fondements du modèle: jour-01/02-machine-learning/fondements.md
+    - Familles du Machine Learning: jour-01/02-machine-learning/familles.md
+    - Régression linéaire: jour-01/02-machine-learning/regression-lineaire.md
+    - Fonctions de coût et métriques: jour-01/02-machine-learning/fonctions-de-cout.md
+    - Descente de gradient: jour-01/02-machine-learning/gradient.md
+    - Régression logistique: jour-01/02-machine-learning/regression-logistique.md
+    - Arbres de décision: jour-01/02-machine-learning/decision-tree.md
+    - Random Forest: jour-01/02-machine-learning/random-forest.md
+    - K-Means: jour-01/02-machine-learning/kmeans.md
+    - Autres familles d’apprentissage: jour-01/02-machine-learning/autres-familles.md
+    - Évaluation et généralisation: jour-01/02-machine-learning/evaluation.md
+    - Optimisation et intégration: jour-01/02-machine-learning/optimisation.md
+  - TP2 — Construire les modèles: jour-01/tp2/index.md
+- Jour 2:
+  - Vue d’ensemble: jour-02/index.md
+  - 03 · Deep Learning:
+    - Vue d’ensemble: jour-02/03-deep-learning/index.md
+    - Neurones et réseaux: jour-02/03-deep-learning/neurones.md
+    - Modèles pré-entraînés: jour-02/03-deep-learning/hugging-face.md
+  - 04 · IA générative:
+    - Vue d’ensemble: jour-02/04-generative-ai/index.md
+    - LLM et Transformers: jour-02/04-generative-ai/transformers.md
+  - 05 · LLM Engineering:
+    - Vue d’ensemble: jour-02/05-llm-engineering/index.md
+    - API et sorties structurées: jour-02/05-llm-engineering/api.md
+  - 06 · RAG:
+    - Vue d’ensemble: jour-02/06-rag/index.md
+    - Pipeline RAG: jour-02/06-rag/pipeline.md
+  - TP3 — Assistant documentaire: jour-02/tp3/index.md
+- Jour 3:
+  - Vue d’ensemble: jour-03/index.md
+  - 07 · Agentic AI:
+    - Vue d’ensemble: jour-03/07-agentic-ai/index.md
+    - Anatomie et boucle: jour-03/07-agentic-ai/boucle.md
+  - 08 · Multi-agents:
+    - Vue d’ensemble: jour-03/08-multi-agents/index.md
+    - Orchestration et contrôle: jour-03/08-multi-agents/orchestration.md
+  - 09 · Développement assisté: jour-03/09-ai-assisted-dev/index.md
+  - 10 · MLOps:
+    - Vue d’ensemble: jour-03/10-mlops/index.md
+    - Serving et suivi: jour-03/10-mlops/serving.md
+  - TP4 — Intégration: jour-03/tp4/index.md
+- Jour 4:
+  - Vue d’ensemble: jour-04/index.md
+  - 11 · Explicabilité et équité:
+    - Vue d’ensemble: jour-04/11-explicabilite/index.md
+    - Biais et explicabilité: jour-04/11-explicabilite/lime-shap.md
+  - 12 · Sécurité:
+    - Vue d’ensemble: jour-04/12-securite/index.md
+    - Menaces et protections: jour-04/12-securite/menaces.md
+  - 13 · Éthique et réglementation:
+    - Vue d’ensemble: jour-04/13-reglementation/index.md
+    - RGPD et AI Act: jour-04/13-reglementation/cadre.md
+  - 14 · Valeur métier:
+    - Vue d’ensemble: jour-04/14-roi/index.md
+    - Mesure et documentation: jour-04/14-roi/mesure.md
+  - TP5 — Audit: jour-04/tp5/index.md
+- Projet:
+  - Présentation: projet/index.md
+  - Livrables proposés: projet/livrables.md
+- Laboratoires:
+  - Vue d’ensemble: laboratoires/index.md
+  - Régression et gradient: laboratoires/regression.md
+- Ressources:
+  - Références: ressources/index.md
+  - Glossaire: ressources/glossaire.md
+  - Formulaire: ressources/formulaire.md
+theme:
+  name: material
+  language: fr
+  logo: assets/diagrams/logo.svg
+  favicon: assets/diagrams/logo.svg
+  features:
+  - navigation.tabs
+  - navigation.tabs.sticky
+  - navigation.sections
+  - navigation.indexes
+  - navigation.footer
+  - navigation.top
+  - content.code.copy
+  palette:
+  - scheme: default
+    primary: indigo
+    accent: teal
+    toggle:
+      icon: material/weather-night
+      name: Mode sombre
+  - scheme: slate
+    primary: indigo
+    accent: teal
+    toggle:
+      icon: material/weather-sunny
+      name: Mode clair
+markdown_extensions:
+- admonition
+- attr_list
+- md_in_html
+- pymdownx.details
+- pymdownx.superfences:
+    custom_fences:
+      - name: mermaid
+        class: mermaid
+        format: !!python/name:pymdownx.superfences.fence_code_format
+- pymdownx.arithmatex:
+    generic: true
+extra_css:
+- assets/stylesheets/course.css
+extra_javascript:
+- assets/javascript/mathjax.js
+- assets/javascript/pedagogy.js
+- https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js

@@ -1,0 +1,19 @@
+/.venv/
+/site/
+/.cache/
+/.versions-local.txt
+__pycache__/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+private/
+corriges/
+.DS_Store
+
+# Sauvegardes locales
+*backup*/
+*sauvegarde*/
+*.bak

@@ -1,0 +1,55 @@
+/* Identité AI Engineering — socle v0.2 */
+:root { --ae-blue: #2263d4; --ae-teal: #087f82; --ae-navy: #101d32; }
+.course-hero { padding: clamp(1.3rem, 4vw, 2.7rem); margin: 0 0 1.5rem; border-radius: 1rem; color: #fff; background: linear-gradient(125deg,#101d32 0%,#173a66 65%,#087f82 100%); }
+.course-hero p { margin: .55rem 0; }
+.course-kicker { font-size: .72rem; color: #b7ece9; font-weight: 700; letter-spacing: .09em; }
+.course-hero .course-heading { font-size: clamp(1.55rem,4vw,2.4rem); line-height: 1.16; font-weight: 750; color: #fff; }
+.course-author { font-size: .78rem; color: #d3e4ff; }
+.md-typeset .grid.cards > ul > li { border-radius: .65rem; }
+.md-typeset img { max-width: 100%; height: auto; }
+.md-typeset iframe { width: 100%; max-width: 100%; border: 0; }
+.md-typeset :focus-visible { outline: 2px solid #087f82; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .course-hero, .md-typeset .grid.cards > ul > li { transition: none; } }
+
+.md-typeset .grid.cards > ul > li:hover { border-color: var(--ae-blue); }
+.md-typeset .course-hero { position: relative; overflow: hidden; }
+.md-typeset .course-hero::after { content: ""; position: absolute; width: 14rem; height: 14rem; border: 1px solid #ffffff25; border-radius: 50%; right: -7rem; top: -6rem; pointer-events: none; box-shadow: 0 0 0 1.6rem #ffffff08, 0 0 0 3.2rem #ffffff06; }
+@media (max-width: 500px) { .course-hero { border-radius: .65rem; } .course-hero .course-heading { font-size: 1.55rem; } }
+
+
+/* v0.4 — interface, composants et projection */
+.md-typeset .ae-home {padding:clamp(1.4rem,4vw,3rem);}
+.md-typeset .ae-home .course-heading {font-size:clamp(1.8rem,4.2vw,3rem); max-width:22ch;}
+.ae-lead {max-width:60ch;color:#eff8ff;}
+.ae-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1.35rem;}
+.ae-stats > div {background:#ffffff12;border:1px solid #ffffff30;border-radius:.65rem;padding:.65rem .8rem;min-width:0;}
+.ae-stats strong {display:block;font-size:1.6rem;line-height:1.25;color:white;}
+.ae-stats span {display:block;color:#dbebfa;font-size:.73rem;}
+.md-typeset .ae-roadmap {display:block;width:100%;border-radius:.7rem;}
+.md-typeset .ae-days > ul > li {border-top:4px solid #2263d4;padding:1rem;background:var(--md-default-bg-color);}
+.md-typeset .ae-days > ul > li:nth-child(2){border-top-color:#7656b5;}
+.md-typeset .ae-days > ul > li:nth-child(3){border-top-color:#087f82;}
+.md-typeset .ae-days > ul > li:nth-child(4){border-top-color:#9a6314;}
+.ae-day-2 {background:linear-gradient(125deg,#101d32,#473781 80%);}
+.ae-day-3 {background:linear-gradient(125deg,#101d32,#087f82);}
+.ae-day-4 {background:linear-gradient(125deg,#101d32,#77511b);}
+.ae-tech {display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0;}
+.ae-tech span {border:1px solid var(--md-default-fg-color--lightest,#c0cad9);border-radius:999px;padding:.3rem .65rem;font-size:.78rem;}
+.ae-toolbar {display:flex;justify-content:flex-end;margin-bottom:.6rem;}
+.md-typeset .ae-projection-button {font:inherit;font-size:.75rem;border:1px solid var(--md-default-fg-color--lightest,#bcc6d4);border-radius:.5rem;padding:.4rem .8rem;color:var(--md-default-fg-color);cursor:pointer;}
+body.ae-projecting .md-sidebar {display:none!important;}
+body.ae-projecting .md-content {max-width:100%;width:100%;}
+body.ae-projecting .md-content__inner {max-width:64rem;margin:0 auto;padding:1rem 1.5rem;}
+body.ae-projecting .md-typeset {font-size:1rem;}
+body.ae-projecting .md-typeset h1 {font-size:2rem;}
+.ae-quiz {border:1px solid var(--md-default-fg-color--lightest,#c0cad9);border-radius:.7rem;padding:1rem;margin:1rem 0;}
+.ae-quiz fieldset {border:0;padding:0;margin:0;min-width:0;}
+.ae-quiz legend {font-weight:700;margin-bottom:.6rem;}
+.ae-quiz label {display:flex;gap:.55rem;align-items:center;margin:.45rem 0;cursor:pointer;}
+.ae-quiz input {appearance:auto;accent-color:#2263d4;flex:none;}
+.ae-quiz button {font:inherit;background:#2263d4;color:white;border:0;border-radius:.35rem;padding:.45rem .85rem;margin:.5rem .3rem .2rem 0;cursor:pointer;}
+.ae-quiz button[type=reset]{background:transparent;color:var(--md-default-fg-color);border:1px solid var(--md-default-fg-color--lightest,#c0cad9);}
+.ae-feedback {min-height:1.5em;margin:.5rem 0;font-weight:600;}
+.ae-feedback[data-state=correct]{border-left:4px solid #087f82;padding-left:.6rem;}
+.ae-feedback[data-state=wrong]{border-left:4px solid #b7791f;padding-left:.6rem;}
+@media (max-width:520px){.ae-stats{gap:.3rem}.ae-stats > div{padding:.5rem .35rem}.ae-stats strong{font-size:1.2rem}.ae-stats span{font-size:.65rem}body.ae-projecting .md-content__inner{padding:.5rem;}}
