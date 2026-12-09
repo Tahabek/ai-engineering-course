@@ -46,3 +46,24 @@ assert cleaning.count('class="de-history-table"') == 10, 'Nettoyage : tableaux p
 for name in ['duplicate','station','invalid','mean','median','mode','future','extreme']:
     assert 'de-cell-'+name in cleaning, f'Nettoyage : couleur absente {name}'
 print('Nettoyage : 10 tableaux progressifs et 8 familles de couleurs vérifiés.')
+
+# Verify the actual rendered HTML contains inline geometry and colors, not just class names.
+class CleaningTables(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tables = 0
+        self.colored = 0
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        classes = a.get('class', '')
+        style = a.get('style', '')
+        if tag == 'table' and 'de-history-table' in classes.split():
+            self.tables += 1
+            assert 'min-width:780px' in style and 'border-spacing:0' in style, 'Tableau sans géométrie'
+        if tag in ('td','th') and 'de-cell-' in classes:
+            self.colored += 1
+            assert 'background-color:#' in style and 'padding:10px 12px' in style, 'Cellule sans couleur ou espacement'
+rendered = CleaningTables()
+rendered.feed(cleaning)
+assert rendered.tables == 10 and rendered.colored >= 60
+print(f'Nettoyage : {rendered.tables} tableaux formatés et {rendered.colored} cellules colorées dans le HTML compilé.')

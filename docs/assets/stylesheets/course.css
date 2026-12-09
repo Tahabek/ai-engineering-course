@@ -238,3 +238,12 @@ body.ae-projecting .md-typeset h1 {font-size:2rem;}
 .md-typeset table.de-history-table .de-split-validation,.md-typeset table.de-history-table .de-split-test {font-weight:700;color:var(--md-typeset-a-color);}
 .md-typeset .de-action-note {padding:.5rem .65rem;border-left:3px solid var(--de-accent);background:var(--md-code-bg-color);}
 @media(max-width:600px){.de-color-key{grid-template-columns:1fr;}.md-typeset table.de-history-table th,.md-typeset table.de-history-table td{padding:.45rem;}}
+
+/* Raw HTML tables: independent of the theme's Markdown table wrappers. */
+.de-history-scroll {display:block!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;}
+.de-history-table {display:table!important;width:100%!important;min-width:780px!important;border-collapse:separate!important;border-spacing:0!important;}
+.de-history-table th,.de-history-table td {padding:10px 12px!important;white-space:nowrap!important;vertical-align:middle!important;}
+.de-history-table tbody tr:nth-child(even)>:not([class*="de-cell-"]) {background-color:rgba(135,150,175,.065);}
+.de-history-table th:last-child,.de-history-table td:last-child {border-right:0!important;}
+.de-history-table tbody tr:last-child>* {border-bottom:0!important;}
+.de-history-table [class*="de-cell-"] code {color:inherit!important;background:transparent!important;}
