@@ -29,7 +29,7 @@
 
 **732 lignes brutes · 10 colonnes · 120 jours.**
 
-[ Télécharger railway_tp1_raw.csv ↗](../../assets/downloads/jour-01/tp1/railway_tp1_raw.csv){ .md-button .md-button--primary }
+[ Télécharger railway_tp1_raw.csv ↗](../../assets/downloads/jour-01/tp1/railway_tp1_raw.csv){ .md-button .md-button--primary download="railway_tp1_raw.csv" }
 
 </div>
 
@@ -41,7 +41,7 @@
 
 Cellules guidées et étapes à compléter.
 
-[Télécharger TP1_Rail_Intelligence.ipynb ↗](../../assets/downloads/jour-01/tp1/TP1_Rail_Intelligence.ipynb){ .md-button }
+[Télécharger TP1_Rail_Intelligence.ipynb ↗](../../assets/downloads/jour-01/tp1/TP1_Rail_Intelligence.ipynb){ .md-button download="TP1_Rail_Intelligence.ipynb" }
 
 </div>
 
@@ -53,7 +53,7 @@ Cellules guidées et étapes à compléter.
 
 Contrôle les exports sans fournir le corrigé.
 
-[Télécharger verifier_tp1.py ↗](../../assets/downloads/jour-01/tp1/verifier_tp1.py){ .md-button }
+[Télécharger verifier_tp1.py ↗](../../assets/downloads/jour-01/tp1/verifier_tp1.py){ .md-button download="verifier_tp1.py" }
 
 </div>
 
@@ -65,7 +65,7 @@ Contrôle les exports sans fournir le corrigé.
 
 Installer les bibliothèques nécessaires au TP.
 
-[Télécharger requirements_tp1.txt ↗](../../assets/downloads/jour-01/tp1/requirements_tp1.txt){ .md-button }
+[Télécharger requirements_tp1.txt ↗](../../assets/downloads/jour-01/tp1/requirements_tp1.txt){ .md-button download="requirements_tp1.txt" }
 
 </div>
 

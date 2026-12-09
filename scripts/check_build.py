@@ -12,3 +12,30 @@ for name in ['assets/labs/regression.html','assets/diagrams/logo.svg','assets/st
     if not (site/name).is_file(): errors.append(name)
 if errors: raise SystemExit('Fichiers compilés absents :\n'+'\n'.join(errors))
 print('Pages compilées et ressources principales présentes.')
+
+
+# TP1 : contrôler le contenu réellement compilé, pas seulement la présence de la page.
+from html.parser import HTMLParser
+class TP1Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.downloads = {}
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            attrs = dict(attrs)
+            if 'download' in attrs:
+                self.downloads[attrs['download']] = attrs.get('href', '')
+tp = (site/'jour-01/tp1/index.html').read_text(encoding='utf-8')
+assert 'De la donnée brute au pipeline exploitable' in tp, 'TP1: ancienne page ou contenu incomplet'
+assert 'TP1_Rail_Intelligence.ipynb' in tp, 'TP1: lien notebook manquant'
+assert 'Plan — à rédiger' not in tp, 'TP1: ancien contenu'
+parser = TP1Links()
+parser.feed(tp)
+from urllib.parse import urlsplit, unquote
+for name in ['railway_tp1_raw.csv', 'TP1_Rail_Intelligence.ipynb',
+             'verifier_tp1.py', 'requirements_tp1.txt']:
+    assert name in parser.downloads, f'TP1: attribut download absent : {name}'
+    href = unquote(urlsplit(parser.downloads[name]).path)
+    assert href.endswith('/'+name), f'TP1: lien incorrect : {name}'
+    assert (site/'assets/downloads/jour-01/tp1'/name).is_file(), f'TP1: fichier absent : {name}'
+print('TP1 : contenu compilé et quatre liens de téléchargement vérifiés.')
