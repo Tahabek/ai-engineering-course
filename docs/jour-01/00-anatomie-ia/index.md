@@ -270,7 +270,11 @@ Même si le modèle fournit une estimation de 15 minutes, le retard réel peut �
 
 ## 6. Le pipeline du Machine Learning
 
-![Neuf étapes : définir, collecter, explorer, préparer, choisir, entraîner, évaluer, intégrer, surveiller](../../assets/diagrams/jour-01/anatomie/pipeline-ml.svg)
+![Cycle de vie du Machine Learning : neuf étapes illustrées par la prédiction du retard d’un train, avec boucle d’amélioration continue](../../assets/diagrams/jour-01/anatomie/pipeline-ml.svg){ .anatomy-pipeline-image }
+
+[Ouvrir le schéma en grand format ↗](../../assets/diagrams/jour-01/anatomie/pipeline-ml.svg)
+
+*Lecture : suivre les flèches et les numéros de 1 à 9. Les couleurs distinguent les données, le modèle et la mise en production. La boucle en pointillés rappelle que le travail peut reprendre si l’évaluation ou la surveillance révèle des résultats insuffisants.*
 
 Un modèle ne constitue qu’une partie de la solution. Pour construire une application fiable, nous devons suivre une démarche complète et itérative.
 

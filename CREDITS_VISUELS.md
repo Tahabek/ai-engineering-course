@@ -13,6 +13,7 @@ Ajouter les futures images externes ici avant intégration. Les dépendances tie
 ## Jour 1 · Anatomie de l’IA
 
 - `docs/assets/diagrams/jour-01/anatomie/` : six schémas SVG originaux, réalisés pour ce cours ; exemples fictifs.
+- `docs/assets/diagrams/jour-01/anatomie/pipeline-ml.svg` : infographie vectorielle originale, neuf étapes du cycle ML, exemples ferroviaires fictifs, boucle d’amélioration ; réalisée pour ce cours.
 - `docs/assets/images/jour-01/anatomie/gare-illustration.jpg` : illustration générée par IA, reprise du support Data Engineering, non documentaire ; marques visibles à titre illustratif. Droits de publication à valider avant diffusion publique.
 
 ## Jour 1 · Data Engineering
