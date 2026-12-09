@@ -39,3 +39,10 @@ for name in ['railway_tp1_raw.csv', 'TP1_Rail_Intelligence.ipynb',
     assert href.endswith('/'+name), f'TP1: lien incorrect : {name}'
     assert (site/'assets/downloads/jour-01/tp1'/name).is_file(), f'TP1: fichier absent : {name}'
 print('TP1 : contenu compilé et quatre liens de téléchargement vérifiés.')
+
+# Verify that the ten colored progressive snapshots survived the Markdown build.
+cleaning = (site/'jour-01/01-data-engineering/nettoyage/index.html').read_text(encoding='utf-8')
+assert cleaning.count('class="de-history-table"') == 10, 'Nettoyage : tableaux progressifs absents'
+for name in ['duplicate','station','invalid','mean','median','mode','future','extreme']:
+    assert 'de-cell-'+name in cleaning, f'Nettoyage : couleur absente {name}'
+print('Nettoyage : 10 tableaux progressifs et 8 familles de couleurs vérifiés.')

@@ -52,7 +52,20 @@ Une anomalie signalée ne dicte pas automatiquement une correction. On peut norm
 
 ### 2.0 Tableau de départ
 
-Nous allons suivre **le même tableau de bout en bout**. Chaque opération part de l'état précédent et produit un nouveau tableau complet. Les modifications de l'étape sont indiquées en gras. Sur téléphone, faites défiler le tableau horizontalement pour lire toutes les colonnes.
+Nous allons suivre **le même tableau de bout en bout**. Chaque opération part de l'état précédent et produit un nouveau tableau complet. Chaque type d'anomalie possède sa propre couleur, conservée d'un tableau à l'autre pour suivre les traitements. Sur téléphone, faites défiler le tableau horizontalement pour lire toutes les colonnes.
+
+<div class="de-color-key" aria-label="Légende des couleurs des anomalies">
+<span class="de-key-duplicate"><i aria-hidden="true"></i>Doublon T02</span>
+<span class="de-key-station"><i aria-hidden="true"></i>Nom de gare T05</span>
+<span class="de-key-invalid"><i aria-hidden="true"></i>Température invalide T06</span>
+<span class="de-key-mean"><i aria-hidden="true"></i>Température manquante / moyenne</span>
+<span class="de-key-median"><i aria-hidden="true"></i>Historique manquant / médiane</span>
+<span class="de-key-mode"><i aria-hidden="true"></i>Alerte manquante / mode</span>
+<span class="de-key-future"><i aria-hidden="true"></i>Information future</span>
+<span class="de-key-extreme"><i aria-hidden="true"></i>Valeurs extrêmes à examiner</span>
+</div>
+
+**Comment lire les tableaux :** la couleur identifie le type d'anomalie. Un contour en pointillés signale une anomalie encore à traiter ; un contour plein signale la correction de l'étape en cours. Les corrections précédentes conservent leur couleur, avec un fond plus léger. Les valeurs rares conservées sont signalées comme telles. La température invalide de T06 passe de l'orange au turquoise lorsqu'elle est imputée par la moyenne.
 
 Téléchargez [le CSV brut du cours](../../assets/downloads/jour-01/data/railway_raw_cours.csv){ download="railway_raw_cours.csv" }.
 
@@ -68,19 +81,23 @@ print(df.to_string(index=False))
 
 **Tableau 0 — Données brutes** — 9 lignes, 10 colonnes.
 
-| Train | Date | Gare | Temp. °C | Arrêts | Hist. min | Alerte | Heure | Incident futur | Retard min |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 2026-10-12 | Rennes | 10 | 2 | 0 | faible | 8 | 0 | 5 |
-| **T02** | 2026-10-12 | Laval | 12 | 1 | 5 | faible | 11 | 0 | 0 |
-| **T02** | 2026-10-12 | Laval | 12 | 1 | 5 | faible | 11 | 0 | 0 |
-| T03 | 2026-10-13 | Nantes | **—** | 3 | **—** | **—** | 18 | 1 | 20 |
-| T04 | 2026-10-13 | Rennes | 14 | 2 | 10 | fort | 9 | 1 | **95** |
-| T05 | 2026-10-14 | **` laval `** | 16 | 1 | 15 | faible | 14 | 0 | 10 |
-| T06 | 2026-10-14 | Nantes | **850** | 4 | **90** | moyen | 17 | 1 | 35 |
-| T07 | 2026-10-15 | Rennes | 15 | 2 | 8 | faible | 10 | 0 | 12 |
-| T08 | 2026-10-16 | Laval | 18 | 1 | 12 | moyen | 8 | 0 | 0 |
+<div class="de-history-scroll" tabindex="0" role="region" aria-label="Tableau 0 : données après l'étape 0">
+<table class="de-history-table">
+<thead><tr><th scope="col">Train</th><th scope="col">Date</th><th scope="col">Gare</th><th scope="col">Temp. °C</th><th scope="col">Arrêts</th><th scope="col">Hist. min</th><th scope="col">Alerte</th><th scope="col">Heure</th><th scope="col" class="de-cell-future de-pending">Incident futur</th><th scope="col">Retard min</th></tr></thead>
+<tbody>
+<tr><th scope="row">T01</th><td>2026-10-12</td><td>Rennes</td><td>10</td><td>2</td><td>0</td><td>faible</td><td>8</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>5</td></tr>
+<tr><th scope="row" class="de-cell-duplicate de-pending" title="Doublon T02: À traiter / examiner">T02</th><td>2026-10-12</td><td>Laval</td><td>12</td><td>1</td><td>5</td><td>faible</td><td>11</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>0</td></tr>
+<tr><th scope="row" class="de-cell-duplicate de-pending" title="Doublon T02: À traiter / examiner">T02</th><td>2026-10-12</td><td>Laval</td><td>12</td><td>1</td><td>5</td><td>faible</td><td>11</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>0</td></tr>
+<tr><th scope="row">T03</th><td>2026-10-13</td><td>Nantes</td><td class="de-cell-mean de-pending" title="Température manquante / moyenne: À traiter / examiner">—</td><td>3</td><td class="de-cell-median de-pending" title="Historique manquant / médiane: À traiter / examiner">—</td><td class="de-cell-mode de-pending" title="Alerte manquante / mode: À traiter / examiner">—</td><td>18</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">1</td><td>20</td></tr>
+<tr><th scope="row">T04</th><td>2026-10-13</td><td>Rennes</td><td>14</td><td>2</td><td>10</td><td>fort</td><td>9</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">1</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">95</td></tr>
+<tr><th scope="row">T05</th><td>2026-10-14</td><td class="de-cell-station de-pending" title="Nom de gare T05: À traiter / examiner"><code> laval </code></td><td>16</td><td>1</td><td>15</td><td>faible</td><td>14</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>10</td></tr>
+<tr><th scope="row">T06</th><td>2026-10-14</td><td>Nantes</td><td class="de-cell-invalid de-pending" title="Température invalide T06: À traiter / examiner">850</td><td>4</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">90</td><td>moyen</td><td>17</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">1</td><td>35</td></tr>
+<tr><th scope="row">T07</th><td>2026-10-15</td><td>Rennes</td><td>15</td><td>2</td><td>8</td><td>faible</td><td>10</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>12</td></tr>
+<tr><th scope="row">T08</th><td>2026-10-16</td><td>Laval</td><td>18</td><td>1</td><td>12</td><td>moyen</td><td>8</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>0</td></tr>
+</tbody></table>
+</div>
 
-*Les cellules en gras attirent l’attention sur les anomalies ou valeurs à examiner. — = valeur absente ; 0 est une valeur réelle. La date et l'identifiant restent visibles.*
+*Les cellules colorées attirent l’attention sur les anomalies ou valeurs à examiner. — = valeur absente ; 0 est une valeur réelle. La date et l'identifiant restent visibles.*
 
 
 ### 2.1 Anomalie 1 — Le doublon T02
@@ -109,16 +126,22 @@ print(df.to_string(index=False))
 
 **Tableau 1 — Après suppression du doublon** — 8 lignes, 10 colonnes.
 
-| Train | Date | Gare | Temp. °C | Arrêts | Hist. min | Alerte | Heure | Incident futur | Retard min |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 2026-10-12 | Rennes | 10 | 2 | 0 | faible | 8 | 0 | 5 |
-| **T02** | 2026-10-12 | Laval | 12 | 1 | 5 | faible | 11 | 0 | 0 |
-| T03 | 2026-10-13 | Nantes | — | 3 | — | — | 18 | 1 | 20 |
-| T04 | 2026-10-13 | Rennes | 14 | 2 | 10 | fort | 9 | 1 | 95 |
-| T05 | 2026-10-14 | ` laval ` | 16 | 1 | 15 | faible | 14 | 0 | 10 |
-| T06 | 2026-10-14 | Nantes | 850 | 4 | 90 | moyen | 17 | 1 | 35 |
-| T07 | 2026-10-15 | Rennes | 15 | 2 | 8 | faible | 10 | 0 | 12 |
-| T08 | 2026-10-16 | Laval | 18 | 1 | 12 | moyen | 8 | 0 | 0 |
+<div class="de-history-scroll" tabindex="0" role="region" aria-label="Tableau 1 : données après l'étape 1">
+<table class="de-history-table">
+<thead><tr><th scope="col">Train</th><th scope="col">Date</th><th scope="col">Gare</th><th scope="col">Temp. °C</th><th scope="col">Arrêts</th><th scope="col">Hist. min</th><th scope="col">Alerte</th><th scope="col">Heure</th><th scope="col" class="de-cell-future de-pending">Incident futur</th><th scope="col">Retard min</th></tr></thead>
+<tbody>
+<tr><th scope="row">T01</th><td>2026-10-12</td><td>Rennes</td><td>10</td><td>2</td><td>0</td><td>faible</td><td>8</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>5</td></tr>
+<tr><th scope="row" class="de-cell-duplicate de-active" title="Doublon T02: Traitement de cette étape">T02</th><td>2026-10-12</td><td>Laval</td><td>12</td><td>1</td><td>5</td><td>faible</td><td>11</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>0</td></tr>
+<tr><th scope="row">T03</th><td>2026-10-13</td><td>Nantes</td><td class="de-cell-mean de-pending" title="Température manquante / moyenne: À traiter / examiner">—</td><td>3</td><td class="de-cell-median de-pending" title="Historique manquant / médiane: À traiter / examiner">—</td><td class="de-cell-mode de-pending" title="Alerte manquante / mode: À traiter / examiner">—</td><td>18</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">1</td><td>20</td></tr>
+<tr><th scope="row">T04</th><td>2026-10-13</td><td>Rennes</td><td>14</td><td>2</td><td>10</td><td>fort</td><td>9</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">1</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">95</td></tr>
+<tr><th scope="row">T05</th><td>2026-10-14</td><td class="de-cell-station de-pending" title="Nom de gare T05: À traiter / examiner"><code> laval </code></td><td>16</td><td>1</td><td>15</td><td>faible</td><td>14</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>10</td></tr>
+<tr><th scope="row">T06</th><td>2026-10-14</td><td>Nantes</td><td class="de-cell-invalid de-pending" title="Température invalide T06: À traiter / examiner">850</td><td>4</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">90</td><td>moyen</td><td>17</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">1</td><td>35</td></tr>
+<tr><th scope="row">T07</th><td>2026-10-15</td><td>Rennes</td><td>15</td><td>2</td><td>8</td><td>faible</td><td>10</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>12</td></tr>
+<tr><th scope="row">T08</th><td>2026-10-16</td><td>Laval</td><td>18</td><td>1</td><td>12</td><td>moyen</td><td>8</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>0</td></tr>
+</tbody></table>
+</div>
+
+<p class="de-action-note de-key-duplicate"><i aria-hidden="true"></i>Doublon retiré : une seule ligne T02 subsiste.</p>
 
 *T02 n’apparaît plus qu’une fois. Toutes les autres anomalies sont encore présentes.*
 
@@ -149,16 +172,20 @@ print(df.to_string(index=False))
 
 **Tableau 2 — Après harmonisation des gares** — 8 lignes, 10 colonnes.
 
-| Train | Date | Gare | Temp. °C | Arrêts | Hist. min | Alerte | Heure | Incident futur | Retard min |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 2026-10-12 | Rennes | 10 | 2 | 0 | faible | 8 | 0 | 5 |
-| T02 | 2026-10-12 | Laval | 12 | 1 | 5 | faible | 11 | 0 | 0 |
-| T03 | 2026-10-13 | Nantes | — | 3 | — | — | 18 | 1 | 20 |
-| T04 | 2026-10-13 | Rennes | 14 | 2 | 10 | fort | 9 | 1 | 95 |
-| T05 | 2026-10-14 | **Laval** | 16 | 1 | 15 | faible | 14 | 0 | 10 |
-| T06 | 2026-10-14 | Nantes | 850 | 4 | 90 | moyen | 17 | 1 | 35 |
-| T07 | 2026-10-15 | Rennes | 15 | 2 | 8 | faible | 10 | 0 | 12 |
-| T08 | 2026-10-16 | Laval | 18 | 1 | 12 | moyen | 8 | 0 | 0 |
+<div class="de-history-scroll" tabindex="0" role="region" aria-label="Tableau 2 : données après l'étape 2">
+<table class="de-history-table">
+<thead><tr><th scope="col">Train</th><th scope="col">Date</th><th scope="col">Gare</th><th scope="col">Temp. °C</th><th scope="col">Arrêts</th><th scope="col">Hist. min</th><th scope="col">Alerte</th><th scope="col">Heure</th><th scope="col" class="de-cell-future de-pending">Incident futur</th><th scope="col">Retard min</th></tr></thead>
+<tbody>
+<tr><th scope="row">T01</th><td>2026-10-12</td><td>Rennes</td><td>10</td><td>2</td><td>0</td><td>faible</td><td>8</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>5</td></tr>
+<tr><th scope="row" class="de-cell-duplicate de-done" title="Doublon T02: Correction précédente">T02</th><td>2026-10-12</td><td>Laval</td><td>12</td><td>1</td><td>5</td><td>faible</td><td>11</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>0</td></tr>
+<tr><th scope="row">T03</th><td>2026-10-13</td><td>Nantes</td><td class="de-cell-mean de-pending" title="Température manquante / moyenne: À traiter / examiner">—</td><td>3</td><td class="de-cell-median de-pending" title="Historique manquant / médiane: À traiter / examiner">—</td><td class="de-cell-mode de-pending" title="Alerte manquante / mode: À traiter / examiner">—</td><td>18</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">1</td><td>20</td></tr>
+<tr><th scope="row">T04</th><td>2026-10-13</td><td>Rennes</td><td>14</td><td>2</td><td>10</td><td>fort</td><td>9</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">1</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">95</td></tr>
+<tr><th scope="row">T05</th><td>2026-10-14</td><td class="de-cell-station de-active" title="Nom de gare T05: Traitement de cette étape">Laval</td><td>16</td><td>1</td><td>15</td><td>faible</td><td>14</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>10</td></tr>
+<tr><th scope="row">T06</th><td>2026-10-14</td><td>Nantes</td><td class="de-cell-invalid de-pending" title="Température invalide T06: À traiter / examiner">850</td><td>4</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">90</td><td>moyen</td><td>17</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">1</td><td>35</td></tr>
+<tr><th scope="row">T07</th><td>2026-10-15</td><td>Rennes</td><td>15</td><td>2</td><td>8</td><td>faible</td><td>10</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>12</td></tr>
+<tr><th scope="row">T08</th><td>2026-10-16</td><td>Laval</td><td>18</td><td>1</td><td>12</td><td>moyen</td><td>8</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>0</td></tr>
+</tbody></table>
+</div>
 
 *Seule la gare de T05 change. Les données manquantes et la température invalide restent inchangées.*
 
@@ -190,16 +217,20 @@ print(df.to_string(index=False))
 
 **Tableau 3 — Après contrôle de température** — 8 lignes, 10 colonnes.
 
-| Train | Date | Gare | Temp. °C | Arrêts | Hist. min | Alerte | Heure | Incident futur | Retard min |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 2026-10-12 | Rennes | 10 | 2 | 0 | faible | 8 | 0 | 5 |
-| T02 | 2026-10-12 | Laval | 12 | 1 | 5 | faible | 11 | 0 | 0 |
-| T03 | 2026-10-13 | Nantes | — | 3 | — | — | 18 | 1 | 20 |
-| T04 | 2026-10-13 | Rennes | 14 | 2 | 10 | fort | 9 | 1 | 95 |
-| T05 | 2026-10-14 | Laval | 16 | 1 | 15 | faible | 14 | 0 | 10 |
-| T06 | 2026-10-14 | Nantes | **—** | 4 | 90 | moyen | 17 | 1 | 35 |
-| T07 | 2026-10-15 | Rennes | 15 | 2 | 8 | faible | 10 | 0 | 12 |
-| T08 | 2026-10-16 | Laval | 18 | 1 | 12 | moyen | 8 | 0 | 0 |
+<div class="de-history-scroll" tabindex="0" role="region" aria-label="Tableau 3 : données après l'étape 3">
+<table class="de-history-table">
+<thead><tr><th scope="col">Train</th><th scope="col">Date</th><th scope="col">Gare</th><th scope="col">Temp. °C</th><th scope="col">Arrêts</th><th scope="col">Hist. min</th><th scope="col">Alerte</th><th scope="col">Heure</th><th scope="col" class="de-cell-future de-pending">Incident futur</th><th scope="col">Retard min</th></tr></thead>
+<tbody>
+<tr><th scope="row">T01</th><td>2026-10-12</td><td>Rennes</td><td>10</td><td>2</td><td>0</td><td>faible</td><td>8</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>5</td></tr>
+<tr><th scope="row" class="de-cell-duplicate de-done" title="Doublon T02: Correction précédente">T02</th><td>2026-10-12</td><td>Laval</td><td>12</td><td>1</td><td>5</td><td>faible</td><td>11</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>0</td></tr>
+<tr><th scope="row">T03</th><td>2026-10-13</td><td>Nantes</td><td class="de-cell-mean de-pending" title="Température manquante / moyenne: À traiter / examiner">—</td><td>3</td><td class="de-cell-median de-pending" title="Historique manquant / médiane: À traiter / examiner">—</td><td class="de-cell-mode de-pending" title="Alerte manquante / mode: À traiter / examiner">—</td><td>18</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">1</td><td>20</td></tr>
+<tr><th scope="row">T04</th><td>2026-10-13</td><td>Rennes</td><td>14</td><td>2</td><td>10</td><td>fort</td><td>9</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">1</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">95</td></tr>
+<tr><th scope="row">T05</th><td>2026-10-14</td><td class="de-cell-station de-done" title="Nom de gare T05: Correction précédente">Laval</td><td>16</td><td>1</td><td>15</td><td>faible</td><td>14</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>10</td></tr>
+<tr><th scope="row">T06</th><td>2026-10-14</td><td>Nantes</td><td class="de-cell-invalid de-active" title="Température invalide T06: Traitement de cette étape">—</td><td>4</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">90</td><td>moyen</td><td>17</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">1</td><td>35</td></tr>
+<tr><th scope="row">T07</th><td>2026-10-15</td><td>Rennes</td><td>15</td><td>2</td><td>8</td><td>faible</td><td>10</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>12</td></tr>
+<tr><th scope="row">T08</th><td>2026-10-16</td><td>Laval</td><td>18</td><td>1</td><td>12</td><td>moyen</td><td>8</td><td class="de-cell-future de-pending" title="Information future: À traiter / examiner">0</td><td>0</td></tr>
+</tbody></table>
+</div>
 
 *850 °C devient une valeur manquante. T03 avait déjà une température absente. Rien n'est encore imputé.*
 
@@ -221,16 +252,22 @@ print(df.to_string(index=False))
 
 **Tableau 4 — Après exclusion de l’information future** — 8 lignes, 9 colonnes.
 
-| Train | Date | Gare | Temp. °C | Arrêts | Hist. min | Alerte | Heure | Retard min |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 2026-10-12 | Rennes | 10 | 2 | 0 | faible | 8 | 5 |
-| T02 | 2026-10-12 | Laval | 12 | 1 | 5 | faible | 11 | 0 |
-| T03 | 2026-10-13 | Nantes | — | 3 | — | — | 18 | 20 |
-| T04 | 2026-10-13 | Rennes | 14 | 2 | 10 | fort | 9 | 95 |
-| T05 | 2026-10-14 | Laval | 16 | 1 | 15 | faible | 14 | 10 |
-| T06 | 2026-10-14 | Nantes | — | 4 | 90 | moyen | 17 | 35 |
-| T07 | 2026-10-15 | Rennes | 15 | 2 | 8 | faible | 10 | 12 |
-| T08 | 2026-10-16 | Laval | 18 | 1 | 12 | moyen | 8 | 0 |
+<div class="de-history-scroll" tabindex="0" role="region" aria-label="Tableau 4 : données après l'étape 4">
+<table class="de-history-table">
+<thead><tr><th scope="col">Train</th><th scope="col">Date</th><th scope="col">Gare</th><th scope="col">Temp. °C</th><th scope="col">Arrêts</th><th scope="col">Hist. min</th><th scope="col">Alerte</th><th scope="col">Heure</th><th scope="col">Retard min</th></tr></thead>
+<tbody>
+<tr><th scope="row">T01</th><td>2026-10-12</td><td>Rennes</td><td>10</td><td>2</td><td>0</td><td>faible</td><td>8</td><td>5</td></tr>
+<tr><th scope="row" class="de-cell-duplicate de-done" title="Doublon T02: Correction précédente">T02</th><td>2026-10-12</td><td>Laval</td><td>12</td><td>1</td><td>5</td><td>faible</td><td>11</td><td>0</td></tr>
+<tr><th scope="row">T03</th><td>2026-10-13</td><td>Nantes</td><td class="de-cell-mean de-pending" title="Température manquante / moyenne: À traiter / examiner">—</td><td>3</td><td class="de-cell-median de-pending" title="Historique manquant / médiane: À traiter / examiner">—</td><td class="de-cell-mode de-pending" title="Alerte manquante / mode: À traiter / examiner">—</td><td>18</td><td>20</td></tr>
+<tr><th scope="row">T04</th><td>2026-10-13</td><td>Rennes</td><td>14</td><td>2</td><td>10</td><td>fort</td><td>9</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">95</td></tr>
+<tr><th scope="row">T05</th><td>2026-10-14</td><td class="de-cell-station de-done" title="Nom de gare T05: Correction précédente">Laval</td><td>16</td><td>1</td><td>15</td><td>faible</td><td>14</td><td>10</td></tr>
+<tr><th scope="row">T06</th><td>2026-10-14</td><td>Nantes</td><td class="de-cell-invalid de-pending" title="Température invalide T06: À traiter / examiner">—</td><td>4</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">90</td><td>moyen</td><td>17</td><td>35</td></tr>
+<tr><th scope="row">T07</th><td>2026-10-15</td><td>Rennes</td><td>15</td><td>2</td><td>8</td><td>faible</td><td>10</td><td>12</td></tr>
+<tr><th scope="row">T08</th><td>2026-10-16</td><td>Laval</td><td>18</td><td>1</td><td>12</td><td>moyen</td><td>8</td><td>0</td></tr>
+</tbody></table>
+</div>
+
+<p class="de-action-note de-key-future"><i aria-hidden="true"></i>Colonne violette-rose « Incident futur » supprimée ; elle n’apparaît plus dans les tableaux suivants.</p>
 
 *La colonne incident_futur disparaît. Retard reste la cible historique, pas une feature.*
 
@@ -260,16 +297,20 @@ print(vue.to_string(index=False))
 
 **Tableau 5 — Après séparation chronologique** — 8 lignes, 9 colonnes (ensemble affiché en plus pour le suivi).
 
-| Train | Date | Gare | Temp. °C | Arrêts | Hist. min | Alerte | Heure | Retard min | Ensemble |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 2026-10-12 | Rennes | 10 | 2 | 0 | faible | 8 | 5 | Train |
-| T02 | 2026-10-12 | Laval | 12 | 1 | 5 | faible | 11 | 0 | Train |
-| T03 | 2026-10-13 | Nantes | — | 3 | — | — | 18 | 20 | Train |
-| T04 | 2026-10-13 | Rennes | 14 | 2 | 10 | fort | 9 | 95 | Train |
-| T05 | 2026-10-14 | Laval | 16 | 1 | 15 | faible | 14 | 10 | Train |
-| T06 | 2026-10-14 | Nantes | — | 4 | 90 | moyen | 17 | 35 | Train |
-| T07 | 2026-10-15 | Rennes | 15 | 2 | 8 | faible | 10 | 12 | Validation |
-| T08 | 2026-10-16 | Laval | 18 | 1 | 12 | moyen | 8 | 0 | Test |
+<div class="de-history-scroll" tabindex="0" role="region" aria-label="Tableau 5 : données après l'étape 5">
+<table class="de-history-table">
+<thead><tr><th scope="col">Train</th><th scope="col">Date</th><th scope="col">Gare</th><th scope="col">Temp. °C</th><th scope="col">Arrêts</th><th scope="col">Hist. min</th><th scope="col">Alerte</th><th scope="col">Heure</th><th scope="col">Retard min</th><th scope="col">Ensemble</th></tr></thead>
+<tbody>
+<tr><th scope="row">T01</th><td>2026-10-12</td><td>Rennes</td><td>10</td><td>2</td><td>0</td><td>faible</td><td>8</td><td>5</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row" class="de-cell-duplicate de-done" title="Doublon T02: Correction précédente">T02</th><td>2026-10-12</td><td>Laval</td><td>12</td><td>1</td><td>5</td><td>faible</td><td>11</td><td>0</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T03</th><td>2026-10-13</td><td>Nantes</td><td class="de-cell-mean de-pending" title="Température manquante / moyenne: À traiter / examiner">—</td><td>3</td><td class="de-cell-median de-pending" title="Historique manquant / médiane: À traiter / examiner">—</td><td class="de-cell-mode de-pending" title="Alerte manquante / mode: À traiter / examiner">—</td><td>18</td><td>20</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T04</th><td>2026-10-13</td><td>Rennes</td><td>14</td><td>2</td><td>10</td><td>fort</td><td>9</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">95</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T05</th><td>2026-10-14</td><td class="de-cell-station de-done" title="Nom de gare T05: Correction précédente">Laval</td><td>16</td><td>1</td><td>15</td><td>faible</td><td>14</td><td>10</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T06</th><td>2026-10-14</td><td>Nantes</td><td class="de-cell-invalid de-pending" title="Température invalide T06: À traiter / examiner">—</td><td>4</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">90</td><td>moyen</td><td>17</td><td>35</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T07</th><td>2026-10-15</td><td>Rennes</td><td>15</td><td>2</td><td>8</td><td>faible</td><td>10</td><td>12</td><td class="de-split-validation">Validation</td></tr>
+<tr><th scope="row">T08</th><td>2026-10-16</td><td>Laval</td><td>18</td><td>1</td><td>12</td><td>moyen</td><td>8</td><td>0</td><td class="de-split-test">Test</td></tr>
+</tbody></table>
+</div>
 
 *6 trajets train, 1 validation, 1 test. La colonne Ensemble est un repère visuel, pas une feature. Aucun remplacement n'a encore été effectué.*
 
@@ -315,16 +356,20 @@ print(vue.to_string(index=False))
 
 **Tableau 6 — Après imputation des températures** — 8 lignes, 9 colonnes (ensemble affiché en plus pour le suivi).
 
-| Train | Date | Gare | Temp. °C | Arrêts | Hist. min | Alerte | Heure | Retard min | Ensemble |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 2026-10-12 | Rennes | 10 | 2 | 0 | faible | 8 | 5 | Train |
-| T02 | 2026-10-12 | Laval | 12 | 1 | 5 | faible | 11 | 0 | Train |
-| T03 | 2026-10-13 | Nantes | **13** | 3 | — | — | 18 | 20 | Train |
-| T04 | 2026-10-13 | Rennes | 14 | 2 | 10 | fort | 9 | 95 | Train |
-| T05 | 2026-10-14 | Laval | 16 | 1 | 15 | faible | 14 | 10 | Train |
-| T06 | 2026-10-14 | Nantes | **13** | 4 | 90 | moyen | 17 | 35 | Train |
-| T07 | 2026-10-15 | Rennes | 15 | 2 | 8 | faible | 10 | 12 | Validation |
-| T08 | 2026-10-16 | Laval | 18 | 1 | 12 | moyen | 8 | 0 | Test |
+<div class="de-history-scroll" tabindex="0" role="region" aria-label="Tableau 6 : données après l'étape 6">
+<table class="de-history-table">
+<thead><tr><th scope="col">Train</th><th scope="col">Date</th><th scope="col">Gare</th><th scope="col">Temp. °C</th><th scope="col">Arrêts</th><th scope="col">Hist. min</th><th scope="col">Alerte</th><th scope="col">Heure</th><th scope="col">Retard min</th><th scope="col">Ensemble</th></tr></thead>
+<tbody>
+<tr><th scope="row">T01</th><td>2026-10-12</td><td>Rennes</td><td>10</td><td>2</td><td>0</td><td>faible</td><td>8</td><td>5</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row" class="de-cell-duplicate de-done" title="Doublon T02: Correction précédente">T02</th><td>2026-10-12</td><td>Laval</td><td>12</td><td>1</td><td>5</td><td>faible</td><td>11</td><td>0</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T03</th><td>2026-10-13</td><td>Nantes</td><td class="de-cell-mean de-active" title="Température manquante / moyenne: Traitement de cette étape">13</td><td>3</td><td class="de-cell-median de-pending" title="Historique manquant / médiane: À traiter / examiner">—</td><td class="de-cell-mode de-pending" title="Alerte manquante / mode: À traiter / examiner">—</td><td>18</td><td>20</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T04</th><td>2026-10-13</td><td>Rennes</td><td>14</td><td>2</td><td>10</td><td>fort</td><td>9</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">95</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T05</th><td>2026-10-14</td><td class="de-cell-station de-done" title="Nom de gare T05: Correction précédente">Laval</td><td>16</td><td>1</td><td>15</td><td>faible</td><td>14</td><td>10</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T06</th><td>2026-10-14</td><td>Nantes</td><td class="de-cell-mean de-active" title="Température manquante / moyenne: Traitement de cette étape">13</td><td>4</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">90</td><td>moyen</td><td>17</td><td>35</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T07</th><td>2026-10-15</td><td>Rennes</td><td>15</td><td>2</td><td>8</td><td>faible</td><td>10</td><td>12</td><td class="de-split-validation">Validation</td></tr>
+<tr><th scope="row">T08</th><td>2026-10-16</td><td>Laval</td><td>18</td><td>1</td><td>12</td><td>moyen</td><td>8</td><td>0</td><td class="de-split-test">Test</td></tr>
+</tbody></table>
+</div>
 
 *Les deux températures manquantes sont remplacées par 13 °C. L'historique et l'alerte de T03 restent manquants.*
 
@@ -363,16 +408,20 @@ print(vue.to_string(index=False))
 
 **Tableau 7 — Après imputation de l’historique** — 8 lignes, 9 colonnes (ensemble affiché en plus pour le suivi).
 
-| Train | Date | Gare | Temp. °C | Arrêts | Hist. min | Alerte | Heure | Retard min | Ensemble |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 2026-10-12 | Rennes | 10 | 2 | 0 | faible | 8 | 5 | Train |
-| T02 | 2026-10-12 | Laval | 12 | 1 | 5 | faible | 11 | 0 | Train |
-| T03 | 2026-10-13 | Nantes | 13 | 3 | **10** | — | 18 | 20 | Train |
-| T04 | 2026-10-13 | Rennes | 14 | 2 | 10 | fort | 9 | 95 | Train |
-| T05 | 2026-10-14 | Laval | 16 | 1 | 15 | faible | 14 | 10 | Train |
-| T06 | 2026-10-14 | Nantes | 13 | 4 | 90 | moyen | 17 | 35 | Train |
-| T07 | 2026-10-15 | Rennes | 15 | 2 | 8 | faible | 10 | 12 | Validation |
-| T08 | 2026-10-16 | Laval | 18 | 1 | 12 | moyen | 8 | 0 | Test |
+<div class="de-history-scroll" tabindex="0" role="region" aria-label="Tableau 7 : données après l'étape 7">
+<table class="de-history-table">
+<thead><tr><th scope="col">Train</th><th scope="col">Date</th><th scope="col">Gare</th><th scope="col">Temp. °C</th><th scope="col">Arrêts</th><th scope="col">Hist. min</th><th scope="col">Alerte</th><th scope="col">Heure</th><th scope="col">Retard min</th><th scope="col">Ensemble</th></tr></thead>
+<tbody>
+<tr><th scope="row">T01</th><td>2026-10-12</td><td>Rennes</td><td>10</td><td>2</td><td>0</td><td>faible</td><td>8</td><td>5</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row" class="de-cell-duplicate de-done" title="Doublon T02: Correction précédente">T02</th><td>2026-10-12</td><td>Laval</td><td>12</td><td>1</td><td>5</td><td>faible</td><td>11</td><td>0</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T03</th><td>2026-10-13</td><td>Nantes</td><td class="de-cell-mean de-done" title="Température manquante / moyenne: Correction précédente">13</td><td>3</td><td class="de-cell-median de-active" title="Historique manquant / médiane: Traitement de cette étape">10</td><td class="de-cell-mode de-pending" title="Alerte manquante / mode: À traiter / examiner">—</td><td>18</td><td>20</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T04</th><td>2026-10-13</td><td>Rennes</td><td>14</td><td>2</td><td>10</td><td>fort</td><td>9</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">95</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T05</th><td>2026-10-14</td><td class="de-cell-station de-done" title="Nom de gare T05: Correction précédente">Laval</td><td>16</td><td>1</td><td>15</td><td>faible</td><td>14</td><td>10</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T06</th><td>2026-10-14</td><td>Nantes</td><td class="de-cell-mean de-done" title="Température manquante / moyenne: Correction précédente">13</td><td>4</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">90</td><td>moyen</td><td>17</td><td>35</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T07</th><td>2026-10-15</td><td>Rennes</td><td>15</td><td>2</td><td>8</td><td>faible</td><td>10</td><td>12</td><td class="de-split-validation">Validation</td></tr>
+<tr><th scope="row">T08</th><td>2026-10-16</td><td>Laval</td><td>18</td><td>1</td><td>12</td><td>moyen</td><td>8</td><td>0</td><td class="de-split-test">Test</td></tr>
+</tbody></table>
+</div>
 
 *T03 reçoit 10 min. T06 conserve 90 min. L'alerte de T03 reste manquante.*
 
@@ -405,16 +454,20 @@ print(vue.to_string(index=False))
 
 **Tableau 8 — Après imputation de l’alerte** — 8 lignes, 9 colonnes (ensemble affiché en plus pour le suivi).
 
-| Train | Date | Gare | Temp. °C | Arrêts | Hist. min | Alerte | Heure | Retard min | Ensemble |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 2026-10-12 | Rennes | 10 | 2 | 0 | faible | 8 | 5 | Train |
-| T02 | 2026-10-12 | Laval | 12 | 1 | 5 | faible | 11 | 0 | Train |
-| T03 | 2026-10-13 | Nantes | 13 | 3 | 10 | **faible** | 18 | 20 | Train |
-| T04 | 2026-10-13 | Rennes | 14 | 2 | 10 | fort | 9 | 95 | Train |
-| T05 | 2026-10-14 | Laval | 16 | 1 | 15 | faible | 14 | 10 | Train |
-| T06 | 2026-10-14 | Nantes | 13 | 4 | 90 | moyen | 17 | 35 | Train |
-| T07 | 2026-10-15 | Rennes | 15 | 2 | 8 | faible | 10 | 12 | Validation |
-| T08 | 2026-10-16 | Laval | 18 | 1 | 12 | moyen | 8 | 0 | Test |
+<div class="de-history-scroll" tabindex="0" role="region" aria-label="Tableau 8 : données après l'étape 8">
+<table class="de-history-table">
+<thead><tr><th scope="col">Train</th><th scope="col">Date</th><th scope="col">Gare</th><th scope="col">Temp. °C</th><th scope="col">Arrêts</th><th scope="col">Hist. min</th><th scope="col">Alerte</th><th scope="col">Heure</th><th scope="col">Retard min</th><th scope="col">Ensemble</th></tr></thead>
+<tbody>
+<tr><th scope="row">T01</th><td>2026-10-12</td><td>Rennes</td><td>10</td><td>2</td><td>0</td><td>faible</td><td>8</td><td>5</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row" class="de-cell-duplicate de-done" title="Doublon T02: Correction précédente">T02</th><td>2026-10-12</td><td>Laval</td><td>12</td><td>1</td><td>5</td><td>faible</td><td>11</td><td>0</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T03</th><td>2026-10-13</td><td>Nantes</td><td class="de-cell-mean de-done" title="Température manquante / moyenne: Correction précédente">13</td><td>3</td><td class="de-cell-median de-done" title="Historique manquant / médiane: Correction précédente">10</td><td class="de-cell-mode de-active" title="Alerte manquante / mode: Traitement de cette étape">faible</td><td>18</td><td>20</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T04</th><td>2026-10-13</td><td>Rennes</td><td>14</td><td>2</td><td>10</td><td>fort</td><td>9</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">95</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T05</th><td>2026-10-14</td><td class="de-cell-station de-done" title="Nom de gare T05: Correction précédente">Laval</td><td>16</td><td>1</td><td>15</td><td>faible</td><td>14</td><td>10</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T06</th><td>2026-10-14</td><td>Nantes</td><td class="de-cell-mean de-done" title="Température manquante / moyenne: Correction précédente">13</td><td>4</td><td class="de-cell-extreme de-pending" title="Valeurs extrêmes à examiner: À traiter / examiner">90</td><td>moyen</td><td>17</td><td>35</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T07</th><td>2026-10-15</td><td>Rennes</td><td>15</td><td>2</td><td>8</td><td>faible</td><td>10</td><td>12</td><td class="de-split-validation">Validation</td></tr>
+<tr><th scope="row">T08</th><td>2026-10-16</td><td>Laval</td><td>18</td><td>1</td><td>12</td><td>moyen</td><td>8</td><td>0</td><td class="de-split-test">Test</td></tr>
+</tbody></table>
+</div>
 
 *Toutes les cellules manquantes ont été traitées. Les valeurs 90 min et 95 min restent à examiner, sans suppression automatique.*
 
@@ -468,16 +521,20 @@ print(vue.to_string(index=False))
 
 **Tableau 9 — Après examen des valeurs extrêmes** — 8 lignes, 9 colonnes (ensemble affiché en plus pour le suivi).
 
-| Train | Date | Gare | Temp. °C | Arrêts | Hist. min | Alerte | Heure | Retard min | Ensemble |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | 2026-10-12 | Rennes | 10 | 2 | 0 | faible | 8 | 5 | Train |
-| T02 | 2026-10-12 | Laval | 12 | 1 | 5 | faible | 11 | 0 | Train |
-| T03 | 2026-10-13 | Nantes | 13 | 3 | 10 | faible | 18 | 20 | Train |
-| T04 | 2026-10-13 | Rennes | 14 | 2 | 10 | fort | 9 | **95** | Train |
-| T05 | 2026-10-14 | Laval | 16 | 1 | 15 | faible | 14 | 10 | Train |
-| T06 | 2026-10-14 | Nantes | 13 | 4 | **90** | moyen | 17 | 35 | Train |
-| T07 | 2026-10-15 | Rennes | 15 | 2 | 8 | faible | 10 | 12 | Validation |
-| T08 | 2026-10-16 | Laval | 18 | 1 | 12 | moyen | 8 | 0 | Test |
+<div class="de-history-scroll" tabindex="0" role="region" aria-label="Tableau 9 : données après l'étape 9">
+<table class="de-history-table">
+<thead><tr><th scope="col">Train</th><th scope="col">Date</th><th scope="col">Gare</th><th scope="col">Temp. °C</th><th scope="col">Arrêts</th><th scope="col">Hist. min</th><th scope="col">Alerte</th><th scope="col">Heure</th><th scope="col">Retard min</th><th scope="col">Ensemble</th></tr></thead>
+<tbody>
+<tr><th scope="row">T01</th><td>2026-10-12</td><td>Rennes</td><td>10</td><td>2</td><td>0</td><td>faible</td><td>8</td><td>5</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row" class="de-cell-duplicate de-done" title="Doublon T02: Correction précédente">T02</th><td>2026-10-12</td><td>Laval</td><td>12</td><td>1</td><td>5</td><td>faible</td><td>11</td><td>0</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T03</th><td>2026-10-13</td><td>Nantes</td><td class="de-cell-mean de-done" title="Température manquante / moyenne: Correction précédente">13</td><td>3</td><td class="de-cell-median de-done" title="Historique manquant / médiane: Correction précédente">10</td><td class="de-cell-mode de-done" title="Alerte manquante / mode: Correction précédente">faible</td><td>18</td><td>20</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T04</th><td>2026-10-13</td><td>Rennes</td><td>14</td><td>2</td><td>10</td><td>fort</td><td>9</td><td class="de-cell-extreme de-retained" title="Valeurs extrêmes à examiner: Valeur plausible conservée">95</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T05</th><td>2026-10-14</td><td class="de-cell-station de-done" title="Nom de gare T05: Correction précédente">Laval</td><td>16</td><td>1</td><td>15</td><td>faible</td><td>14</td><td>10</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T06</th><td>2026-10-14</td><td>Nantes</td><td class="de-cell-mean de-done" title="Température manquante / moyenne: Correction précédente">13</td><td>4</td><td class="de-cell-extreme de-retained" title="Valeurs extrêmes à examiner: Valeur plausible conservée">90</td><td>moyen</td><td>17</td><td>35</td><td class="de-split-train">Train</td></tr>
+<tr><th scope="row">T07</th><td>2026-10-15</td><td>Rennes</td><td>15</td><td>2</td><td>8</td><td>faible</td><td>10</td><td>12</td><td class="de-split-validation">Validation</td></tr>
+<tr><th scope="row">T08</th><td>2026-10-16</td><td>Laval</td><td>18</td><td>1</td><td>12</td><td>moyen</td><td>8</td><td>0</td><td class="de-split-test">Test</td></tr>
+</tbody></table>
+</div>
 
 *Les 90 min d'historique de T06 et les 95 min de retard de T04 sont conservées : rares, mais plausibles dans ce scénario. Ce sont les valeurs mises en évidence, pas des corrections numériques.*
 
