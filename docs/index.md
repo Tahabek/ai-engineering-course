@@ -8,58 +8,35 @@ hide:
 
 <div class="ae-portal" markdown="1">
 
-<div class="ap-hero ap-neural ap-cinema" markdown="1">
+<div class="ap-compact ap-neural" markdown="1">
 
-<div class="ap-visual ap-cinematic-space" aria-hidden="true">
-<div class="ap-neural-fallback" aria-hidden="true">
-<svg viewBox="0 0 760 640" xmlns="http://www.w3.org/2000/svg" fill="none">
-<defs>
-<linearGradient id="ae-ribbon-fallback" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#293b7a"/><stop offset=".27" stop-color="#b6d7fc"/><stop offset=".48" stop-color="#576bea"/><stop offset=".72" stop-color="#72e0d9"/><stop offset="1" stop-color="#292e70"/></linearGradient>
-<linearGradient id="ae-ribbon-shadow" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#242b5a"/><stop offset=".5" stop-color="#9391ed"/><stop offset="1" stop-color="#b6f0e2"/></linearGradient>
-</defs>
-<g transform="translate(30 12) rotate(-17 380 320)">
-<path d="M383 125C170 5 65 235 220 375C380 526 650 469 617 285C583 107 320 107 231 286C158 435 280 587 480 517C660 453 685 238 501 180C338 129 163 252 241 400" stroke="url(#ae-ribbon-shadow)" stroke-width="48" stroke-linecap="round"/>
-<path d="M383 125C170 5 65 235 220 375C380 526 650 469 617 285C583 107 320 107 231 286C158 435 280 587 480 517C660 453 685 238 501 180C338 129 163 252 241 400" stroke="url(#ae-ribbon-fallback)" stroke-width="28" stroke-linecap="round"/>
-</g></svg>
-</div>
-<div class="ap-neural-stage"></div>
-</div>
+<div class="ap-compact-copy" markdown="1">
 
-<div class="ap-cinema-shade" aria-hidden="true"></div>
+<p class="ap-brand"><span></span> AI ENGINEERING / KNOWLEDGE PLATFORM</p>
 
-<div class="ap-hero-copy ap-cinema-copy" markdown="1">
+<p class="ap-compact-title">AI Engineering<span>.</span></p>
 
-<p class="ap-brand"><span></span> A FIELD GUIDE TO INTELLIGENT SYSTEMS</p>
+<p class="ap-compact-subtitle">From Data to Intelligent Systems.</p>
 
-<p class="ap-title">AI<br>Engineering<span class="ap-period">.</span></p>
-
-<p class="ap-cinema-subtitle">From Data to<br>Intelligent Systems.</p>
-
-<p class="ap-intro">De la matière première des données à l’intelligence émergente. Explorez la science, les architectures et l’ingénierie qui rendent ces systèmes possibles.</p>
+<p class="ap-intro">Comprendre les modèles, explorer leurs architectures et concevoir des systèmes intelligents. Une approche scientifique, expérimentale et orientée ingénierie.</p>
 
 <div class="ap-actions" markdown="1">
 
-[Explorer les cours ↗](#explorer-les-domaines){ .ap-main-link }
-[Laboratoires interactifs →](laboratoires/index.md){ .ap-alt-link }
+[Explorer les cours →](#explorer-les-domaines){ .ap-main-link }
+[Laboratoires interactifs ↗](laboratoires/index.md){ .ap-alt-link }
 
 </div>
 
-<p class="ap-cinema-author">TAHA BEKBACHI <span> / </span> AI &amp; DATA SCIENCE</p>
+<p class="ap-compact-author">TAHA BEKBACHI <span>·</span> INGÉNIEUR IA &amp; DATA SCIENCE</p>
 
 </div>
 
-<div class="ap-cinema-hud">
-<div class="ap-cinema-hud-top"><span><i class="ap-live-dot"></i> THE INFINITY OF LEARNING</span><span>01 — GENERATIVE SCULPTURE</span></div>
-<div class="ap-cinema-hud-bottom"><span class="ap-neural-hint">SCULPTURE NUMÉRIQUE · INTERACTIVE</span><button type="button" class="ap-neural-toggle" hidden aria-pressed="false">Pause</button></div>
-</div>
-
-<div class="ap-cinema-nav" markdown="1">
-
-[<small>01 / FOUNDATIONS</small> **Data &amp; ML** <span>↗</span>](jour-01/index.md)
-[<small>02 / GENERATIVE AI</small> **Models &amp; LLM** <span>↗</span>](jour-02/index.md)
-[<small>03 / INTELLIGENT SYSTEMS</small> **Agents &amp; MLOps** <span>↗</span>](jour-03/index.md)
-[<small>04 / TRUSTWORTHY AI</small> **Security &amp; Trust** <span>↗</span>](jour-04/index.md)
-
+<div class="ap-compact-visual">
+<div class="ap-compact-caption"><span><i class="ap-live-dot"></i> INSIDE A NEURAL NETWORK</span><span>CONCEPT / 01</span></div>
+<div class="ap-compact-fallback"><svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true"><path d="M76 58l58 20v181l-58 -20z" fill="#86a9ff" fill-opacity=".06" stroke="#86a9ff" stroke-opacity=".35"/><path d="M206 58l58 20v181l-58 -20z" fill="#a6a4ff" fill-opacity=".06" stroke="#a6a4ff" stroke-opacity=".35"/><path d="M336 58l58 20v181l-58 -20z" fill="#80dacf" fill-opacity=".06" stroke="#80dacf" stroke-opacity=".35"/><path d="M466 58l58 20v181l-58 -20z" fill="#b1f1d8" fill-opacity=".06" stroke="#b1f1d8" stroke-opacity=".35"/><path d="M97 120C147 120,173 100,223 100" stroke="#86a9ff" stroke-opacity=".23"/><path d="M97 120C147 120,181 140,231 140" stroke="#86a9ff" stroke-opacity=".23"/><path d="M97 120C147 120,189 180,239 180" stroke="#86a9ff" stroke-opacity=".23"/><path d="M97 120C147 120,197 220,247 220" stroke="#86a9ff" stroke-opacity=".23"/><path d="M105 160C155 160,173 100,223 100" stroke="#86a9ff" stroke-opacity=".23"/><path d="M105 160C155 160,181 140,231 140" stroke="#86a9ff" stroke-opacity=".23"/><path d="M105 160C155 160,189 180,239 180" stroke="#86a9ff" stroke-opacity=".23"/><path d="M105 160C155 160,197 220,247 220" stroke="#86a9ff" stroke-opacity=".23"/><path d="M113 200C163 200,173 100,223 100" stroke="#86a9ff" stroke-opacity=".23"/><path d="M113 200C163 200,181 140,231 140" stroke="#86a9ff" stroke-opacity=".23"/><path d="M113 200C163 200,189 180,239 180" stroke="#86a9ff" stroke-opacity=".23"/><path d="M113 200C163 200,197 220,247 220" stroke="#86a9ff" stroke-opacity=".23"/><path d="M223 100C273 100,303 100,353 100" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M223 100C273 100,311 140,361 140" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M223 100C273 100,319 180,369 180" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M223 100C273 100,327 220,377 220" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M231 140C281 140,303 100,353 100" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M231 140C281 140,311 140,361 140" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M231 140C281 140,319 180,369 180" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M231 140C281 140,327 220,377 220" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M239 180C289 180,303 100,353 100" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M239 180C289 180,311 140,361 140" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M239 180C289 180,319 180,369 180" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M239 180C289 180,327 220,377 220" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M247 220C297 220,303 100,353 100" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M247 220C297 220,311 140,361 140" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M247 220C297 220,319 180,369 180" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M247 220C297 220,327 220,377 220" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M353 100C403 100,437 120,487 120" stroke="#80dacf" stroke-opacity=".23"/><path d="M353 100C403 100,445 160,495 160" stroke="#80dacf" stroke-opacity=".23"/><path d="M353 100C403 100,453 200,503 200" stroke="#80dacf" stroke-opacity=".23"/><path d="M361 140C411 140,437 120,487 120" stroke="#80dacf" stroke-opacity=".23"/><path d="M361 140C411 140,445 160,495 160" stroke="#80dacf" stroke-opacity=".23"/><path d="M361 140C411 140,453 200,503 200" stroke="#80dacf" stroke-opacity=".23"/><path d="M369 180C419 180,437 120,487 120" stroke="#80dacf" stroke-opacity=".23"/><path d="M369 180C419 180,445 160,495 160" stroke="#80dacf" stroke-opacity=".23"/><path d="M369 180C419 180,453 200,503 200" stroke="#80dacf" stroke-opacity=".23"/><path d="M377 220C427 220,437 120,487 120" stroke="#80dacf" stroke-opacity=".23"/><path d="M377 220C427 220,445 160,495 160" stroke="#80dacf" stroke-opacity=".23"/><path d="M377 220C427 220,453 200,503 200" stroke="#80dacf" stroke-opacity=".23"/><circle cx="97" cy="120" r="12" fill="#86a9ff" fill-opacity=".09"/><circle cx="97" cy="120" r="4.3" fill="#86a9ff"/><circle cx="105" cy="160" r="12" fill="#86a9ff" fill-opacity=".09"/><circle cx="105" cy="160" r="4.3" fill="#86a9ff"/><circle cx="113" cy="200" r="12" fill="#86a9ff" fill-opacity=".09"/><circle cx="113" cy="200" r="4.3" fill="#86a9ff"/><circle cx="223" cy="100" r="12" fill="#a6a4ff" fill-opacity=".09"/><circle cx="223" cy="100" r="4.3" fill="#a6a4ff"/><circle cx="231" cy="140" r="12" fill="#a6a4ff" fill-opacity=".09"/><circle cx="231" cy="140" r="4.3" fill="#a6a4ff"/><circle cx="239" cy="180" r="12" fill="#a6a4ff" fill-opacity=".09"/><circle cx="239" cy="180" r="4.3" fill="#a6a4ff"/><circle cx="247" cy="220" r="12" fill="#a6a4ff" fill-opacity=".09"/><circle cx="247" cy="220" r="4.3" fill="#a6a4ff"/><circle cx="353" cy="100" r="12" fill="#80dacf" fill-opacity=".09"/><circle cx="353" cy="100" r="4.3" fill="#80dacf"/><circle cx="361" cy="140" r="12" fill="#80dacf" fill-opacity=".09"/><circle cx="361" cy="140" r="4.3" fill="#80dacf"/><circle cx="369" cy="180" r="12" fill="#80dacf" fill-opacity=".09"/><circle cx="369" cy="180" r="4.3" fill="#80dacf"/><circle cx="377" cy="220" r="12" fill="#80dacf" fill-opacity=".09"/><circle cx="377" cy="220" r="4.3" fill="#80dacf"/><circle cx="487" cy="120" r="12" fill="#b1f1d8" fill-opacity=".09"/><circle cx="487" cy="120" r="4.3" fill="#b1f1d8"/><circle cx="495" cy="160" r="12" fill="#b1f1d8" fill-opacity=".09"/><circle cx="495" cy="160" r="4.3" fill="#b1f1d8"/><circle cx="503" cy="200" r="12" fill="#b1f1d8" fill-opacity=".09"/><circle cx="503" cy="200" r="4.3" fill="#b1f1d8"/></svg></div>
+<div class="ap-neural-stage" aria-hidden="true"></div>
+<div class="ap-compact-labels" aria-hidden="true"><span><b>01</b> INPUT</span><span><b>02</b> FEATURES</span><span><b>03</b> HIDDEN</span><span><b>04</b> OUTPUT</span></div>
+<div class="ap-compact-footer"><span class="ap-neural-hint">SCHÉMA CONCEPTUEL · FLUX D'INFORMATION</span><button type="button" class="ap-neural-toggle" hidden aria-pressed="false">Pause</button></div>
 </div>
 
 </div>

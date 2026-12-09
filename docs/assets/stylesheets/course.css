@@ -262,3 +262,35 @@ body.ae-projecting .md-content__inner:has(.ap-cinema) { max-width:none; margin:0
   .ap-cinema-hud-top { gap:.4rem; }
   .ap-cinema-hud { font-size:.42rem; }
 }
+
+
+/* Compact hero — Neural Atlas. No viewport-height sizing, no full-bleed layout. */
+.md-typeset .ap-compact.ap-neural { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center; gap:clamp(.6rem,2.4vw,1.65rem); position:relative; isolation:isolate; width:100%; min-height:0; max-width:none; aspect-ratio:auto; padding:clamp(1.1rem,3vw,2.1rem); margin:.6rem 0 1.1rem; border:1px solid #293c55; border-radius:.8rem; background:radial-gradient(ellipse at 87% 35%,#192e48 0%,#101b2e 42%,#0b1423 82%); color:#f2f6ff; overflow:hidden; }
+.ap-compact-copy { min-width:0; }
+.md-typeset .ap-compact .ap-brand { color:#b5c8e8; font-size:.57rem; letter-spacing:.12em; margin:0 0 .7rem; }
+.md-typeset .ap-compact-title { color:#f5f8ff; font-size:clamp(1.9rem,3.8vw,3.2rem); font-weight:800; letter-spacing:-.06em; line-height:1.04; margin:.1rem 0 .55rem; }
+.ap-compact-title span { color:#82e6d3; }
+.md-typeset .ap-compact-subtitle { color:#aabfef; font-size:clamp(.96rem,1.8vw,1.35rem); font-weight:600; line-height:1.24; letter-spacing:-.035em; margin:.25rem 0 .7rem; }
+.md-typeset .ap-compact .ap-intro { color:#c8d4e4; font-size:.79rem; line-height:1.6; margin:.5rem 0; }
+.md-typeset .ap-compact .ap-actions p { margin:.9rem 0 0; gap:.4rem; }
+.md-typeset .ap-compact a.ap-main-link { color:#132735; background:#b8f1e2; border-radius:.3rem; padding:.6rem .8rem; text-decoration:none; }
+.md-typeset .ap-compact a.ap-main-link:hover { background:#e2fff7; }
+.md-typeset .ap-compact a.ap-alt-link { color:#d5e0f6; text-decoration:none; font-size:.68rem; }
+.md-typeset .ap-compact a.ap-alt-link:hover { text-decoration:underline; }
+.md-typeset .ap-compact-author { color:#9aaec8; font-size:.53rem; font-weight:700; letter-spacing:.075em; margin:1rem 0 0; }
+.ap-compact-author span { color:#79d8c6; }
+.ap-compact-visual { position:relative; isolation:isolate; width:100%; min-width:0; aspect-ratio:1.6; border:1px solid #7f9bb23b; border-radius:.55rem; overflow:hidden; background:radial-gradient(ellipse at 48% 48%,#26395d66,transparent 70%),#0b1525a1; }
+.ap-compact-visual::before { content:""; position:absolute; inset:0; background-image:linear-gradient(#a6c1ee0a 1px,transparent 1px),linear-gradient(90deg,#a6c1ee0a 1px,transparent 1px); background-size:24px 24px; mask-image:radial-gradient(ellipse,#000 20%,transparent 90%); pointer-events:none; }
+.ap-compact-visual .ap-neural-stage,.ap-compact-fallback { position:absolute; inset:10% 1% 18%; }
+.ap-compact-fallback { display:grid; place-items:center; transition:opacity .3s; }
+.ap-compact-fallback svg { display:block; width:100%; height:100%; }
+.ap-compact.is-ready .ap-compact-fallback { opacity:0; }
+.ap-compact-caption,.ap-compact-footer { position:absolute; z-index:3; left:.65rem; right:.65rem; display:flex; align-items:center; justify-content:space-between; gap:.4rem; color:#aec2da; font-size:.48rem; font-weight:700; letter-spacing:.07em; }
+.ap-compact-caption { top:.55rem; }.ap-compact-footer { bottom:.45rem; color:#93a9c5; }
+.ap-compact-labels { position:absolute; bottom:11%; left:6%; right:6%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.18rem; color:#b6c8e3; text-align:center; font-size:.49rem; letter-spacing:.055em; font-weight:700; }
+.ap-compact-labels b { color:#83c8c0; font-size:.42rem; margin-right:.12rem; }
+.md-typeset .ae-portal:has(.ap-compact)>.ap-strip { margin-bottom:1.7rem; }
+.md-typeset .ae-portal:has(.ap-compact)>.ap-section-head { margin-top:1.7rem; }
+@media(max-width:850px) { .md-typeset .ap-compact.ap-neural { grid-template-columns:1fr; gap:1rem; }.ap-compact-visual { width:min(100%,26rem); justify-self:center; }.md-typeset .ap-compact-title { font-size:clamp(2rem,6.2vw,3rem); } }
+@media(max-width:480px) { .ap-compact-caption,.ap-compact-footer { font-size:.42rem; left:.4rem; right:.4rem; }.ap-compact-labels { font-size:.43rem; }.ap-compact-labels b{display:none;}.md-typeset .ap-compact .ap-brand{font-size:.49rem;} }
+@media(prefers-reduced-motion:reduce){.ap-compact-fallback{transition:none;}}
