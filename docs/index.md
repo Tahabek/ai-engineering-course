@@ -6,155 +6,213 @@ hide:
 
 # AI Engineering
 
-<div class="ae-landing" markdown="1">
+<div class="ae-portal" markdown="1">
 
-<div class="ae-masthead" markdown="1">
-<div class="ae-masthead-copy" markdown="1">
+<div class="ap-hero" markdown="1">
 
-<p class="ae-eyebrow"><span class="ae-status-dot"></span> MASTÈRE 2 / DÉVELOPPEMENT <span class="ae-edition">2026–2027</span></p>
+<div class="ap-hero-copy" markdown="1">
 
-<p class="ae-display">From Data to<br><span>Intelligent Systems.</span></p>
+<p class="ap-brand"><span></span> AI ENGINEERING / KNOWLEDGE PLATFORM</p>
 
-<p class="ae-intro">De la donnée brute aux systèmes intelligents : comprendre les modèles, expérimenter leurs limites et construire des applications IA fiables.</p>
+<p class="ap-title">L'intelligence<br>artificielle,<br><em>côté ingénieur.</em></p>
 
-<div class="ae-cta" markdown="1">
+<p class="ap-intro">Comprendre ce qui se passe derrière les modèles. Relier la théorie à la pratique. Concevoir des systèmes intelligents qui fonctionnent dans le monde réel.</p>
 
-[Commencer le parcours →](introduction/bien-demarrer.md){ .ae-primary }
-[Voir le programme](introduction/programme.md){ .ae-secondary }
+<div class="ap-actions" markdown="1">
 
-</div>
+[Explorer les cours ↗](#explorer-les-domaines){ .ap-main-link }
+[Ouvrir les laboratoires →](laboratoires/index.md){ .ap-alt-link }
 
-<p class="ae-byline">Conçu par <strong>Taha Bekbachi</strong><br>Ingénieur IA &amp; Data Science</p>
-</div>
-
-<div class="ae-system" aria-label="Progression : données, modèles, systèmes et évaluation">
-<div class="ae-system-top"><span>AI ENGINEERING</span><span>01 — 04</span></div>
-<div class="ae-system-node"><span class="ae-node-id">01</span><span><b>DATA</b><small>Collecter · Préparer</small></span><i></i></div>
-<div class="ae-system-line"></div>
-<div class="ae-system-node"><span class="ae-node-id">02</span><span><b>MODELS</b><small>Apprendre · Générer</small></span><i></i></div>
-<div class="ae-system-line"></div>
-<div class="ae-system-node"><span class="ae-node-id">03</span><span><b>SYSTEMS</b><small>Intégrer · Orchestrer</small></span><i></i></div>
-<div class="ae-system-line"></div>
-<div class="ae-system-node"><span class="ae-node-id">04</span><span><b>TRUST</b><small>Évaluer · Sécuriser</small></span><i></i></div>
-<div class="ae-system-bottom">THE ENGINEERING JOURNEY</div>
 </div>
 </div>
 
-<div class="ae-metrics">
-<div><strong>28<span> h</span></strong><small>Volume de formation</small></div>
-<div><strong>04</strong><small>Journées intensives</small></div>
-<div><strong>05</strong><small>Travaux pratiques prévus</small></div>
-<div><strong>01</strong><small>Projet fil rouge proposé</small></div>
+<div class="ap-visual" aria-hidden="true">
+<div class="ap-visual-caption"><span>SYSTEM ARCHITECTURE</span><span>AI / 001</span></div>
+<div class="ap-orbit ap-orbit-a"></div><div class="ap-orbit ap-orbit-b"></div><div class="ap-orbit ap-orbit-c"></div>
+<div class="ap-axis ap-axis-x"></div><div class="ap-axis ap-axis-y"></div>
+<div class="ap-core"><span>AI</span><small>ENGINEERING</small></div>
+<div class="ap-satellite ap-sat-data"><i></i> DATA</div>
+<div class="ap-satellite ap-sat-model"><i></i> MODELS</div>
+<div class="ap-satellite ap-sat-agent"><i></i> AGENTS</div>
+<div class="ap-satellite ap-sat-trust"><i></i> TRUST</div>
+<div class="ap-visual-footer"><span>FROM DATA</span><span>TO INTELLIGENT SYSTEMS</span></div>
+</div>
 </div>
 
-<p class="ae-section-label">01 / LE PARCOURS</p>
+<div class="ap-strip" markdown="1">
 
-## Quatre journées, une progression
-
-Chaque journée relie les fondamentaux scientifiques aux décisions d'ingénierie et à la pratique.
-
-<div class="grid cards ae-curriculum" markdown="1">
-
--   <span class="ae-card-index">JOUR 01 <span>7 H</span></span>
-
-    ### Data Engineering & Machine Learning
-
-    Préparer les données, entraîner les modèles, mesurer leurs performances et comprendre leurs limites.
-
-    <span class="ae-tags"><span>Data</span><span>ML</span><span>Évaluation</span></span>
-
-    [Explorer le Jour 1 →](jour-01/index.md){ .ae-card-link }
-
--   <span class="ae-card-index">JOUR 02 <span>7 H</span></span>
-
-    ### Deep Learning & IA générative
-
-    Comprendre les réseaux de neurones, les LLM et les architectures RAG.
-
-    <span class="ae-tags"><span>Deep Learning</span><span>LLM</span><span>RAG</span></span>
-
-    [Explorer le Jour 2 →](jour-02/index.md){ .ae-card-link }
-
--   <span class="ae-card-index">JOUR 03 <span>7 H</span></span>
-
-    ### Agentic AI & MLOps
-
-    Orchestrer des agents et des outils, intégrer les modèles et préparer leur déploiement.
-
-    <span class="ae-tags"><span>Agents</span><span>Orchestration</span><span>MLOps</span></span>
-
-    [Explorer le Jour 3 →](jour-03/index.md){ .ae-card-link }
-
--   <span class="ae-card-index">JOUR 04 <span>7 H</span></span>
-
-    ### Responsible AI & valeur métier
-
-    Expliquer les décisions, identifier les risques et évaluer la conformité et la valeur métier.
-
-    <span class="ae-tags"><span>Éthique</span><span>Sécurité</span><span>ROI</span></span>
-
-    [Explorer le Jour 4 →](jour-04/index.md){ .ae-card-link }
+<span>**Comprendre.** Les principes scientifiques.</span>
+<span>**Expérimenter.** Le comportement des modèles.</span>
+<span>**Construire.** Des systèmes de bout en bout.</span>
 
 </div>
 
-<p class="ae-section-label">02 / LA PRATIQUE</p>
+<div class="ap-section-head" markdown="1">
 
-## Apprendre en construisant
+<p class="ap-label">01 / KNOWLEDGE BASE</p>
 
-<div class="grid cards ae-experience" markdown="1">
+## Explorer les domaines
 
--   <span class="ae-feature-label">PROJET FIL ROUGE · PROPOSITION</span>
-
-    ### Rail Intelligence
-
-    Transformer des données ferroviaires en une application intelligente. Le périmètre et les objectifs restent à valider avec l'équipe pédagogique.
-
-    [Découvrir le projet →](projet/index.md){ .ae-card-link }
-
--   <span class="ae-feature-label">EXPÉRIMENTATION · LABS</span>
-
-    ### Laboratoires interactifs
-
-    Manipuler les paramètres, visualiser les résultats et vérifier les hypothèses avant de coder.
-
-    [Accéder aux laboratoires →](laboratoires/index.md){ .ae-card-link }
+Une approche de l'IA par ses fondations, ses architectures et ses usages.
 
 </div>
 
-<div class="ae-stack">
-<span class="ae-stack-label">ENVIRONNEMENT TECHNIQUE</span>
-<div class="ae-tech"><span>Python</span><span>Scikit-learn</span><span>PyTorch</span><span>Hugging Face</span><span>LLM APIs</span><span>RAG</span><span>FastAPI</span><span>Git</span></div>
+<div class="grid cards ap-domains" markdown="1">
+
+-   <span class="ap-domain-no">01 / FOUNDATIONS</span>
+
+    <span class="ap-symbol ap-symbol-data" aria-hidden="true">▦</span>
+
+    ### Data & Machine Learning
+
+    Des données à la prédiction : représentation, apprentissage, optimisation et généralisation.
+
+    <span class="ap-topics">DATA PIPELINES · SUPERVISED LEARNING · METRICS</span>
+
+    [Ingénierie des données](jour-01/01-data-engineering/index.md) · [Machine Learning](jour-01/02-machine-learning/index.md)
+
+    [Explorer le domaine ↗](jour-01/index.md){ .ap-domain-link }
+
+-   <span class="ap-domain-no">02 / GENERATIVE SYSTEMS</span>
+
+    <span class="ap-symbol ap-symbol-gen" aria-hidden="true">✳</span>
+
+    ### Deep Learning & Generative AI
+
+    Des réseaux de neurones aux modèles génératifs et aux systèmes enrichis par la connaissance.
+
+    <span class="ap-topics">NEURAL NETWORKS · TRANSFORMERS · LLM · RAG</span>
+
+    [Deep Learning](jour-02/03-deep-learning/index.md) · [LLM Engineering](jour-02/05-llm-engineering/index.md) · [RAG](jour-02/06-rag/index.md)
+
+    [Explorer le domaine ↗](jour-02/index.md){ .ap-domain-link }
+
+-   <span class="ap-domain-no">03 / INTELLIGENT SYSTEMS</span>
+
+    <span class="ap-symbol ap-symbol-agent" aria-hidden="true">⌘</span>
+
+    ### Agentic AI & Production
+
+    Des modèles aux systèmes capables d'utiliser des outils, de coordonner des agents et de s'intégrer en production.
+
+    <span class="ap-topics">AGENTS · MULTI-AGENT SYSTEMS · MLOPS</span>
+
+    [Agentic AI](jour-03/07-agentic-ai/index.md) · [Multi-agents](jour-03/08-multi-agents/index.md) · [MLOps](jour-03/10-mlops/index.md)
+
+    [Explorer le domaine ↗](jour-03/index.md){ .ap-domain-link }
+
+-   <span class="ap-domain-no">04 / TRUSTWORTHY AI</span>
+
+    <span class="ap-symbol ap-symbol-trust" aria-hidden="true">◎</span>
+
+    ### Responsible AI & Security
+
+    Évaluer la fiabilité, comprendre les décisions, maîtriser les risques et créer de la valeur.
+
+    <span class="ap-topics">EXPLAINABILITY · SECURITY · GOVERNANCE</span>
+
+    [Explicabilité](jour-04/11-explicabilite/index.md) · [Sécurité](jour-04/12-securite/index.md) · [Réglementation](jour-04/13-reglementation/index.md)
+
+    [Explorer le domaine ↗](jour-04/index.md){ .ap-domain-link }
+
 </div>
 
-<p class="ae-section-label">03 / BIEN DÉMARRER</p>
+<div class="ap-section-head" markdown="1">
 
-## Préparer la première séance
+<p class="ap-label">02 / EXPERIMENTATION</p>
 
-<div class="grid cards ae-preparation" markdown="1">
+## Le laboratoire de l'ingénieur
 
--   **01 · Installation**
-
-    [Préparer mon environnement →](introduction/installation.md)
-
--   **02 · Méthode de travail**
-
-    [Comprendre la pédagogie →](introduction/methode.md)
-
--   **03 · Diagnostic**
-
-    [Évaluer mes acquis →](introduction/diagnostic.md)
-
--   **04 · Démonstration**
-
-    [Explorer une activité pédagogique →](introduction/atelier-demo.md)
+Une autre façon d'apprendre : observer, modifier, mesurer et expliquer.
 
 </div>
 
-<div class="ae-note" markdown="1">
+<div class="ap-lab" markdown="1">
 
-**Plateforme en préparation · v0.4**
+<div class="ap-lab-copy" markdown="1">
 
-Les chapitres et TP sont complétés progressivement. La diffusion, le projet et les modalités d'évaluation restent à valider avec l'équipe pédagogique.
+<p class="ap-label">INTERACTIVE PLAYGROUND</p>
+
+### La théorie prend vie.
+
+Explorez la descente de gradient, la régression et les comportements des algorithmes de Machine Learning à travers des expériences interactives.
+
+[Accéder au laboratoire ↗](laboratoires/index.md){ .ap-main-link }
 
 </div>
+
+<div class="ap-chart" aria-hidden="true">
+<div class="ap-chart-heading"><span>MODEL / LEARNING DYNAMICS</span><span>ILLUSTRATION</span></div>
+<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" fill="none">
+<path d="M25 15V125H285M25 40H285M25 68H285M25 96H285M75 15V125M125 15V125M175 15V125M225 15V125M275 15V125" stroke="#93a7c2" stroke-opacity=".22"/>
+<path d="M30 28C65 32 65 75 110 86S183 111 275 114" stroke="#67e8d5" stroke-width="3" stroke-linecap="round"/>
+<path d="M30 52C70 55 95 92 135 97S218 120 275 120" stroke="#8495ff" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="110" cy="86" r="4" fill="#67e8d5"/><circle cx="275" cy="114" r="4" fill="#67e8d5"/>
+</svg>
+<div class="ap-chart-heading"><span>LOSS ↓</span><span>ITERATIONS →</span></div>
+</div>
+
+</div>
+
+<div class="grid cards ap-resources" markdown="1">
+
+-   <span class="ap-label">APPLIED ENGINEERING</span>
+
+    ### Projet Rail Intelligence
+
+    Un cas d'application proposé, de la donnée ferroviaire au système intelligent.
+
+    [Découvrir le projet →](projet/index.md)
+
+-   <span class="ap-label">LEARNING RESOURCES</span>
+
+    ### Bibliothèque technique
+
+    Références, glossaire et formulaire pour approfondir les concepts.
+
+    [Explorer les ressources →](ressources/index.md)
+
+</div>
+
+<div class="ap-guide" markdown="1">
+
+<div markdown="1">
+
+<p class="ap-label">03 / START HERE</p>
+
+### Prêt à explorer ?
+
+Retrouvez la méthode de travail, les prérequis et le programme détaillé.
+
+[Bien démarrer ↗](introduction/bien-demarrer.md){ .ap-main-link }
+
+</div>
+
+<div class="ap-guide-links" markdown="1">
+
+- [Programme et objectifs](introduction/programme.md)
+- [Installation des outils](introduction/installation.md)
+- [Diagnostic de départ](introduction/diagnostic.md)
+- [Démonstration pédagogique](introduction/atelier-demo.md)
+
+</div>
+</div>
+
+<div class="ap-author" markdown="1">
+
+<div markdown="1">
+
+<p class="ap-label">DESIGNED &amp; TAUGHT BY</p>
+
+**Taha Bekbachi**  
+Ingénieur IA &amp; Data Science
+
+</div>
+
+[À propos de l'auteur ↗](introduction/enseignant.md)
+
+</div>
+
+<p class="ap-disclaimer">Plateforme pédagogique en développement. Certains contenus et travaux pratiques restent à compléter ; le projet et les modalités d'évaluation restent à valider avec l'équipe pédagogique.</p>
+
 </div>
