@@ -8,6 +8,6 @@ Ajuster la pente et l'ordonnée à l'origine, observer les résidus, calculer MA
 
 [Ouvrir le laboratoire](regression.md){ .md-button .md-button--primary }
 
-## À construire
+## Machine Learning — simulations
 
-Seuil de classification, arbres de décision, K-Means et autres laboratoires.
+[Explorer les six simulations ML](machine-learning.md){ .md-button .md-button--primary }

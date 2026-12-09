@@ -9,3 +9,15 @@
 Ajouter les futures images externes ici avant intégration. Les dépendances tierces restent soumises à leurs licences respectives.
 
 - `docs/assets/diagrams/parcours.svg` : schéma original du parcours, réalisé pour le socle v0.4.
+
+## Jour 1 · Anatomie de l’IA
+
+- `docs/assets/diagrams/jour-01/anatomie/` : six schémas SVG originaux, réalisés pour ce cours ; exemples fictifs.
+- `docs/assets/images/jour-01/anatomie/gare-illustration.jpg` : illustration générée par IA, reprise du support Data Engineering, non documentaire ; marques visibles à titre illustratif. Droits de publication à valider avant diffusion publique.
+
+## Jour 1 · Data Engineering
+
+- `docs/assets/diagrams/jour-01/data/` : graphiques et schémas originaux ; données ferroviaires fictives.
+- `docs/assets/labs/data-cleaning.html` : laboratoire original sans collecte de données.
+
+- Partie 2 restructurée : 10 nouveaux graphiques scientifiques originaux (Matplotlib, Scikit-learn), données simulées, graines fixes. Les anciens visuels et crédits sont conservés.

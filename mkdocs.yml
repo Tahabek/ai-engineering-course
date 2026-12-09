@@ -32,13 +32,26 @@ nav:
     - Introduction: jour-01/02-machine-learning/index.md
     - Fondements du modèle: jour-01/02-machine-learning/fondements.md
     - Familles du Machine Learning: jour-01/02-machine-learning/familles.md
-    - Régression linéaire: jour-01/02-machine-learning/regression-lineaire.md
-    - Fonctions de coût et métriques: jour-01/02-machine-learning/fonctions-de-cout.md
-    - Descente de gradient: jour-01/02-machine-learning/gradient.md
-    - Régression logistique: jour-01/02-machine-learning/regression-logistique.md
-    - Arbres de décision: jour-01/02-machine-learning/decision-tree.md
-    - Random Forest: jour-01/02-machine-learning/random-forest.md
-    - K-Means: jour-01/02-machine-learning/kmeans.md
+    - 01 · Régression linéaire:
+      - Intuition et formulation: jour-01/02-machine-learning/regression-lineaire.md
+      - Fonctions de coût et métriques: jour-01/02-machine-learning/fonctions-de-cout.md
+      - Descente de gradient: jour-01/02-machine-learning/gradient.md
+      - Diagnostic et remèdes: jour-01/02-machine-learning/regression-diagnostic.md
+    - 02 · Régression logistique:
+      - Probabilités et apprentissage: jour-01/02-machine-learning/regression-logistique.md
+      - Diagnostic et remèdes: jour-01/02-machine-learning/logistique-diagnostic.md
+    - 03 · KNN — Plus proches voisins:
+      - Distances et voisinage: jour-01/02-machine-learning/knn.md
+      - Diagnostic et remèdes: jour-01/02-machine-learning/knn-diagnostic.md
+    - 04 · Arbres de décision:
+      - Coupures et impuretés: jour-01/02-machine-learning/decision-tree.md
+      - Diagnostic et remèdes: jour-01/02-machine-learning/arbre-diagnostic.md
+    - 05 · Random Forest:
+      - Bagging et agrégation: jour-01/02-machine-learning/random-forest.md
+      - Diagnostic et remèdes: jour-01/02-machine-learning/foret-diagnostic.md
+    - 06 · K-Means:
+      - Centroïdes et inertie: jour-01/02-machine-learning/kmeans.md
+      - Choix de K et diagnostic: jour-01/02-machine-learning/kmeans-diagnostic.md
     - Autres familles d’apprentissage: jour-01/02-machine-learning/autres-familles.md
     - Évaluation et généralisation: jour-01/02-machine-learning/evaluation.md
     - Optimisation et intégration: jour-01/02-machine-learning/optimisation.md
@@ -93,6 +106,7 @@ nav:
 - Laboratoires:
   - Vue d’ensemble: laboratoires/index.md
   - Régression et gradient: laboratoires/regression.md
+  - Machine Learning — simulations: laboratoires/machine-learning.md
 - Ressources:
   - Références: ressources/index.md
   - Glossaire: ressources/glossaire.md

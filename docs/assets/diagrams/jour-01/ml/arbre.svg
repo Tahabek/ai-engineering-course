@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="645.48pt" height="308.88pt" viewBox="0 0 645.48 308.88" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T22:48:18.746670</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 308.88 
+L 645.48 308.88 
+L 645.48 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 300.518768 217.365659 
+Q 341.074681 186.839703 382.523867 155.641391 
+" style="fill: none; stroke: #101d32; stroke-linecap: round"/>
+    <path d="M 305.357249 216.477344 
+L 300.518768 217.365659 
+L 302.711204 212.961885 
+" style="fill: none; stroke: #101d32; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <g id="patch_3">
+     <path d="M 220.470938 273.939359 
+L 302.249063 273.939359 
+Q 305.549062 273.939359 305.549062 270.639359 
+L 305.549062 223.040641 
+Q 305.549062 219.740641 302.249063 219.740641 
+L 220.470938 219.740641 
+Q 217.170938 219.740641 217.170938 223.040641 
+L 217.170938 270.639359 
+Q 217.170938 273.939359 220.470938 273.939359 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(234.475313 231.398922)">gini = 0.5</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(226.893906 243.716516)">samples = 2</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(223.445234 256.034109)">value = [1, 1]</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(220.470938 268.351703)">class = Annulé</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 467.721232 217.365659 
+Q 427.165319 186.839703 385.716133 155.641391 
+" style="fill: none; stroke: #101d32; stroke-linecap: round"/>
+    <path d="M 465.528796 212.961885 
+L 467.721232 217.365659 
+L 462.882751 216.477344 
+" style="fill: none; stroke: #101d32; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <g id="patch_5">
+     <path d="M 465.990938 273.939359 
+L 547.769063 273.939359 
+Q 551.069063 273.939359 551.069063 270.639359 
+L 551.069063 223.040641 
+Q 551.069063 219.740641 547.769063 219.740641 
+L 465.990938 219.740641 
+Q 462.690938 219.740641 462.690938 223.040641 
+L 462.690938 270.639359 
+Q 462.690938 273.939359 465.990938 273.939359 
+z
+" style="fill: #e58139; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(479.995313 231.398922)">gini = 0.0</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(472.413906 243.716516)">samples = 3</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(468.965234 256.034109)">value = [3, 0]</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(465.990938 268.351703)">class = Annulé</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 177.758768 124.965659 
+Q 218.314681 94.439703 259.763867 63.241391 
+" style="fill: none; stroke: #101d32; stroke-linecap: round"/>
+    <path d="M 182.597249 124.077344 
+L 177.758768 124.965659 
+L 179.951204 120.561885 
+" style="fill: none; stroke: #101d32; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <g id="patch_7">
+     <path d="M 91.201172 181.539359 
+L 185.998828 181.539359 
+Q 189.298828 181.539359 189.298828 178.239359 
+L 189.298828 130.640641 
+Q 189.298828 127.340641 185.998828 127.340641 
+L 91.201172 127.340641 
+Q 87.901172 127.340641 87.901172 130.640641 
+L 87.901172 178.239359 
+Q 87.901172 181.539359 91.201172 181.539359 
+z
+" style="fill: #399de5; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(111.715313 138.998922)">gini = 0.0</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(104.133906 151.316516)">samples = 3</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(100.685234 163.634109)">value = [0, 3]</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(91.201172 175.951703)">class = Maintenu</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #101d32" x="199.98" y="108.24" transform="rotate(-0 199.98 108.24)">True  </text>
+   </g>
+   <g id="patch_8">
+    <path d="M 336.779121 118.807081 
+Q 300.316164 91.361844 262.959933 63.244251 
+" style="fill: none; stroke: #101d32; stroke-linecap: round"/>
+    <path d="M 334.586685 114.403307 
+L 336.779121 118.807081 
+L 331.940641 117.918766 
+" style="fill: none; stroke: #101d32; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <g id="patch_9">
+     <path d="M 326.877891 187.698156 
+L 441.362109 187.698156 
+Q 444.662109 187.698156 444.662109 184.398156 
+L 444.662109 124.481844 
+Q 444.662109 121.181844 441.362109 121.181844 
+L 326.877891 121.181844 
+Q 323.577891 121.181844 323.577891 124.481844 
+L 323.577891 184.398156 
+Q 323.577891 187.698156 326.877891 187.698156 
+z
+" style="fill: #eca06a; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(326.877891 132.840125)">Vent (km/h) &lt;= 27.0</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(353.735937 145.157719)">gini = 0.32</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(349.653906 157.475312)">samples = 5</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(346.205234 169.792906)">value = [4, 1]</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(343.230937 182.1105)">class = Annulé</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #101d32" x="322.74" y="108.24" transform="rotate(-0 322.74 108.24)">  False</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 261.36 62.04 
+Q 261.36 62.04 261.36 62.04 
+" style="fill: none; stroke: #101d32; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <g id="patch_11">
+     <path d="M 204.117891 95.298156 
+L 318.602109 95.298156 
+Q 321.902109 95.298156 321.902109 91.998156 
+L 321.902109 32.081844 
+Q 321.902109 28.781844 318.602109 28.781844 
+L 204.117891 28.781844 
+Q 200.817891 28.781844 200.817891 32.081844 
+L 200.817891 91.998156 
+Q 200.817891 95.298156 204.117891 95.298156 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(204.117891 40.440125)">Vent (km/h) &lt;= 18.0</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(234.475313 52.757719)">gini = 0.5</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(226.893906 65.075312)">samples = 8</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(223.445234 77.392906)">value = [4, 4]</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(220.470938 89.7105)">class = Annulé</text>
+   </g>
+  </g>
+ </g>
+</svg>

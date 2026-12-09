@@ -24,3 +24,27 @@ Structure quatre jours, première ébauche de leçon et laboratoire de régressi
 - Quiz formatif de démonstration et modèle réutilisable.
 - Laboratoire : réinitialisation du taux et message de stabilité.
 - Aucun chapitre scientifique ni TP rédigé dans cette mise à jour.
+
+## 0.5.0 — Jour 1, partie 0
+
+- Introduction de 20 minutes rédigée : scénario, règles et apprentissage, cartographie, deux piliers, entraînement/inférence, pipeline.
+- Six schémas SVG, une illustration et quatre quiz formatifs.
+- Les autres leçons et TP restent en préparation.
+
+## Jour 1 — Partie 1
+
+Cours Data Engineering, dix schémas et graphiques originaux, laboratoire de nettoyage et démonstration Python. Durées des leçons retirées.
+
+## J1 — Partie 2
+
+Cours de Machine Learning, ajout de KNN, graphiques scientifiques et laboratoires. TP conservés pour une étape ultérieure.
+
+## Jour 1 — approfondissement ML
+
+- Généralisation : exemples calculés, courbes de validation et d’apprentissage, KNN, laboratoire de complexité.
+- Schémas originaux et sources de photographies libres ; téléchargement local facultatif.
+
+## J1 — Machine Learning : diagnostic par algorithme
+
+- Six sous-chapitres dédiés au diagnostic et aux remèdes, navigation hiérarchique, nouvelles courbes calculées.
+- Les TP restent en attente.

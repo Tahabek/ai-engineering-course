@@ -1,10 +1,82 @@
-# Régression linéaire
+# Régression linéaire — prédire un prix
 
-!!! note "Plan — à rédiger"
-    Cette page sera développée avec définitions, graphiques, exemples calculés et Python.
+<!-- ae-photo:maison -->
 
-## Notions prévues
+![Maison individuelle](../../assets/images/jour-01/ml/maison.jpg)
 
-- Pente, ordonnée à l’origine et résidus
-- Régression simple et multiple
-- Moindres carrés
+*Illustration du contexte : [Maison individuelle](https://commons.wikimedia.org/wiki/File:Typical_US_house.jpg) — PxHere, CC0 (Wikimedia Commons). La photo ne représente pas les données simulées.*
+
+
+## Le problème
+
+On observe les prix de vente de maisons. Pour une maison de 85 m², quel prix peut-on estimer ? Les valeurs sont exprimées en milliers d'euros (k€), les surfaces en m².
+
+![Les points observés, la droite ajustée et les résidus](../../assets/diagrams/jour-01/ml/regression.svg)
+
+*Les points observés, la droite ajustée et les résidus — illustration pédagogique.*
+
+| Surface (m²) | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100 | 110 | 120 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Prix (k€) | 100 | 125 | 135 | 170 | 175 | 210 | 215 | 245 | 255 | 290 |
+
+## La droite
+
+$$\hat y=wx+b$$
+
+- $w$ : pente, variation du prix estimé pour 1 m² de plus (k€/m²).
+- $b$ : ordonnée à l'origine, valeur extrapolée à surface nulle ; elle n'a pas forcément de sens économique.
+- $x$ : surface ; $\hat y$ : prix estimé.
+
+Avec $w=2$, $b=40$, une maison de 85 m² vaut selon le modèle $2\times85+40=210$ k€. Une observation de 230 k€ donnerait un résidu $e=y-\hat y=20$ k€.
+
+![Pente positive, nulle ou négative ; un pas horizontal de 1](../../assets/diagrams/jour-01/ml/pente.svg)
+
+*Pente positive, nulle ou négative ; un pas horizontal de 1 — illustration pédagogique.*
+
+Pour deux points d'une droite, $w=\frac{y_2-y_1}{x_2-x_1}$. Exemple : (40,120) et (60,160), donc $w=40/20=2$, puis $b=120-2\times40=40$. Avec plusieurs observations bruitées, une droite passant par deux points n'est pas nécessairement la meilleure.
+
+## Moindres carrés
+
+On cherche les coefficients qui minimisent la somme des résidus au carré :
+
+$$\min_{w,b}\sum_{i=1}^{n}(y_i-wx_i-b)^2$$
+
+En régression simple avec intercept et variance de x non nulle, la solution est :
+
+$$w^*=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2},\qquad b^*=\bar y-w^*\bar x$$
+
+Pour (40,120), (60,160), (80,210), les moyennes sont 60 et 163,33. Le numérateur vaut 1800, le dénominateur 800, donc $w^*=2,25$, $b^*=28,33$. La prévision à 70 m² vaut 185,83 k€.
+
+## Plusieurs caractéristiques
+
+$$\hat y=b+w_1x_1+w_2x_2+\cdots+w_dx_d$$
+
+Avec $b=30$, surface $x_1=80$, chambres $x_2=3$, $w_1=2$, $w_2=10$, la prévision vaut 220 k€. La localisation peut être encodée par indicatrices (one-hot). Un coefficient est une association conditionnelle dans ce modèle, pas une preuve de causalité.
+
+```python
+from sklearn.linear_model import LinearRegression
+X = [[30], [40], [50], [60], [70], [80], [90], [100], [110], [120]]
+y = [100, 125, 135, 170, 175, 210, 215, 245, 255, 290]
+model = LinearRegression().fit(X, y)
+print(model.coef_, model.intercept_)
+print(model.predict([[85]]))
+```
+
+`LinearRegression` résout le problème des moindres carrés ; ce n'est pas une boucle de gradient obligatoire. Ce code illustre l'ajustement, pas une évaluation indépendante.
+
+[Ouvrir la simulation interactive](../../laboratoires/machine-learning.md#regression){ .md-button .md-button--primary }
+
+!!! warning "Limites"
+    Relation non linéaire, valeurs extrêmes, variables omises et extrapolation peuvent dégrader les prédictions. L'erreur sur les données vues ne garantit pas la fiabilité.
+
+**Application ferroviaire :** remplacer la superficie par des informations connues avant le départ (retards historiques, heure, nombre d'arrêts) et la cible par le retard en minutes.
+<form class="ae-quiz"><fieldset><legend>Avec w=2 et b=40, quel prix prévoit-on pour 60 m² ?</legend>
+<label><input type="radio" name="mlreg" value="0" data-explanation="Il manque l’intercept."> 120 k€</label>
+<label><input type="radio" name="mlreg" value="1" data-correct="true" data-explanation="2 × 60 + 40 = 160."> 160 k€</label>
+<label><input type="radio" name="mlreg" value="2" data-explanation="Vérifie le calcul."> 200 k€</label>
+</fieldset><button type="submit">Vérifier</button><button type="reset">Réessayer</button><p class="ae-feedback" role="status" aria-live="polite"></p></form>
+
+
+## Le modèle est-il bien ajusté ?
+
+[Comparer sous-apprentissage, bon compromis et surapprentissage ; découvrir les remèdes](regression-diagnostic.md){ .md-button .md-button--primary }

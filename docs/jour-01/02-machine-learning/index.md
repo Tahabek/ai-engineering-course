@@ -1,14 +1,61 @@
-# Machine Learning
+# 02 · Machine Learning — des données au modèle
 
-!!! note "Plan — à rédiger"
-    Ce chapitre est réservé dans le sommaire. Son contenu détaillé, ses exemples et ses exercices restent à produire.
+!!! abstract "Objectifs pédagogiques · B4C9"
+    Comprendre comment un modèle apprend, choisir une méthode adaptée, mesurer ses erreurs, sélectionner un modèle et l'intégrer à une application.
 
-## Notions prévues
+Dans la partie précédente, nous avons préparé les données. Nous allons maintenant découvrir le deuxième pilier : le **modèle**. Chaque algorithme répond à un type de problème ; nous utiliserons des exemples de la vie quotidienne avant de revenir au ferroviaire. Toutes les observations de démonstration sont fictives, sauf indication contraire.
 
-- Familles du ML
-- Régression linéaire et erreurs
-- Descente de gradient
-- Régression logistique
-- Decision Tree et Random Forest
-- K-Means
-- Évaluation et optimisation
+![Les deux piliers : les données préparées, le modèle à construire](../../assets/diagrams/jour-01/ml/pilier-modele.svg)
+
+![Du jeu de données à la prédiction](../../assets/diagrams/jour-01/ml/apprentissage.svg)
+
+*Du jeu de données à la prédiction — illustration pédagogique.*
+
+## Parcours — apprentissage supervisé
+
+<div class="grid cards ae-ml-cards" markdown>
+
+-   **01 · Régression linéaire — Immobilier**
+
+    ---
+
+    [Comprendre la droite](regression-lineaire.md) · [Mesurer l’erreur](fonctions-de-cout.md) · [Minimiser le coût](gradient.md) · [Diagnostic et remèdes](regression-diagnostic.md)
+
+-   **02 · Régression logistique — Examen**
+
+    ---
+
+    [Probabilités et classification](regression-logistique.md) · [Diagnostic et remèdes](logistique-diagnostic.md)
+
+-   **03 · KNN — Fruits**
+
+    ---
+
+    [Distances et voisinage](knn.md) · [Diagnostic et remèdes](knn-diagnostic.md)
+
+-   **04 · Decision Tree — Football**
+
+    ---
+
+    [Coupures et impuretés](decision-tree.md) · [Diagnostic et remèdes](arbre-diagnostic.md)
+
+-   **05 · Random Forest — Football**
+
+    ---
+
+    [Bagging et agrégation](random-forest.md) · [Diagnostic et remèdes](foret-diagnostic.md)
+
+</div>
+
+## Parcours — apprentissage non supervisé
+
+**06 · K-Means — Clients** : [Centroïdes et inertie](kmeans.md) · [Choix de K et diagnostic](kmeans-diagnostic.md).
+
+## Se repérer et consolider
+
+- Avant les algorithmes : [Fondements](fondements.md) et [familles du ML](familles.md).
+- En complément : [Autres apprentissages](autres-familles.md).
+- Après les algorithmes : [Évaluation et généralisation](evaluation.md) et [optimisation et intégration](optimisation.md).
+
+!!! tip "Méthode"
+    Observe, formule une hypothèse, calcule, manipule, puis code. Les compléments mathématiques sont intégrés dans les encadrés dépliables. Les TP seront disponibles séparément.

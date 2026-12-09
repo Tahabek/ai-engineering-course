@@ -16,27 +16,27 @@
 
 <div class="grid cards ae-steps" markdown>
 
--   **01 · [Anatomie de l’IA](00-anatomie-ia/index.md)**
+-   **00 · [Anatomie de l’IA](00-anatomie-ia/index.md)**
 
-    Programmation traditionnelle et apprentissage
+    Leçon disponible · Les deux piliers, entraînement et inférence
 
--   **02 · [Ingénierie des données](01-data-engineering/index.md)**
+-   **01 · [Ingénierie des données](01-data-engineering/index.md)**
 
-    Sources et types de données
+    Leçon disponible · Sources, qualité, représentation et pipelines
 
--   **03 · [TP1**
+-   **02 · [TP1 — Préparer les données](tp1/index.md)**
 
-    Préparer les données](tp1/index.md) — Explorer et nettoyer
+    Explorer et nettoyer
 
--   **04 · [Machine Learning](02-machine-learning/index.md)**
+-   **03 · [Machine Learning](02-machine-learning/index.md)**
 
-    Familles du ML
+    Leçon disponible · Six algorithmes, optimisation et évaluation
 
--   **05 · [TP2**
+-   **04 · [TP2 — Construire les modèles](tp2/index.md)**
 
-    Construire les modèles](tp2/index.md) — Baseline
+    Baseline
 
 </div>
 
 !!! info "État du contenu"
-    Cette page définit le parcours prévu. Les leçons et travaux pratiques seront rédigés après la validation du socle.
+    Les parties 0 et 1 sont rédigées. La partie 2 est rédigée ; les TP restent en préparation.

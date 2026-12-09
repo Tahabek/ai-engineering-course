@@ -53,3 +53,9 @@ body.ae-projecting .md-typeset h1 {font-size:2rem;}
 .ae-feedback[data-state=correct]{border-left:4px solid #087f82;padding-left:.6rem;}
 .ae-feedback[data-state=wrong]{border-left:4px solid #b7791f;padding-left:.6rem;}
 @media (max-width:520px){.ae-stats{gap:.3rem}.ae-stats > div{padding:.5rem .35rem}.ae-stats strong{font-size:1.2rem}.ae-stats span{font-size:.65rem}body.ae-projecting .md-content__inner{padding:.5rem;}}
+
+/* ML : lecture en sous-chapitres, grille adaptative */
+.md-typeset .ae-ml-cards > ul, .md-typeset .ae-days > ul {grid-template-columns:repeat(2,minmax(0,1fr));}
+.md-typeset .ae-ml-cards > ul > li {border-top:3px solid #2263d4; padding:1rem;}
+.md-typeset img[src*="trois-regimes"], .md-typeset img[src*="trois-segmentations"], .md-typeset img[src*="validation.svg"] {border-radius:.5rem;border:1px solid #d6e0ed;background:white;}
+@media(max-width:680px){.md-typeset .ae-ml-cards > ul,.md-typeset .ae-days > ul{grid-template-columns:minmax(0,1fr);}}

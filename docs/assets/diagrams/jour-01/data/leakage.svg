@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="705.6pt" height="246.672pt" viewBox="0 0 705.6 246.672" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T22:30:02.267982</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 246.672 
+L 705.6 246.672 
+L 705.6 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 39.762 174.42396 
+L 223.902 174.42396 
+Q 232.83 174.42396 232.83 165.99708 
+L 232.83 70.14132 
+Q 232.83 61.71444 223.902 61.71444 
+L 39.762 61.71444 
+Q 30.834 61.71444 30.834 70.14132 
+L 30.834 165.99708 
+Q 30.834 174.42396 39.762 174.42396 
+z
+" clip-path="url(#p37a4c3d3ef)" style="fill: #f4f7fb; stroke: #2263d4; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 41.994 99.10872 
+L 221.67 99.10872 
+Q 228.366 99.10872 228.366 92.78856 
+L 228.366 75.9348 
+Q 228.366 69.61464 221.67 69.61464 
+L 41.994 69.61464 
+Q 35.298 69.61464 35.298 75.9348 
+L 35.298 92.78856 
+Q 35.298 99.10872 41.994 99.10872 
+z
+" clip-path="url(#p37a4c3d3ef)" style="fill: #2263d4"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 260.73 174.42396 
+L 444.87 174.42396 
+Q 453.798 174.42396 453.798 165.99708 
+L 453.798 70.14132 
+Q 453.798 61.71444 444.87 61.71444 
+L 260.73 61.71444 
+Q 251.802 61.71444 251.802 70.14132 
+L 251.802 165.99708 
+Q 251.802 174.42396 260.73 174.42396 
+z
+" clip-path="url(#p37a4c3d3ef)" style="fill: #f4f7fb; stroke: #087f82; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 262.962 99.10872 
+L 442.638 99.10872 
+Q 449.334 99.10872 449.334 92.78856 
+L 449.334 75.9348 
+Q 449.334 69.61464 442.638 69.61464 
+L 262.962 69.61464 
+Q 256.266 69.61464 256.266 75.9348 
+L 256.266 92.78856 
+Q 256.266 99.10872 262.962 99.10872 
+z
+" clip-path="url(#p37a4c3d3ef)" style="fill: #087f82"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 481.698 174.42396 
+L 665.838 174.42396 
+Q 674.766 174.42396 674.766 165.99708 
+L 674.766 70.14132 
+Q 674.766 61.71444 665.838 61.71444 
+L 481.698 61.71444 
+Q 472.77 61.71444 472.77 70.14132 
+L 472.77 165.99708 
+Q 472.77 174.42396 481.698 174.42396 
+z
+" clip-path="url(#p37a4c3d3ef)" style="fill: #f4f7fb; stroke: #b83a49; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 483.93 99.10872 
+L 663.606 99.10872 
+Q 670.302 99.10872 670.302 92.78856 
+L 670.302 75.9348 
+Q 670.302 69.61464 663.606 69.61464 
+L 483.93 69.61464 
+Q 477.234 69.61464 477.234 75.9348 
+L 477.234 92.78856 
+Q 477.234 99.10872 483.93 99.10872 
+z
+" clip-path="url(#p37a4c3d3ef)" style="fill: #b83a49"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #101d32" x="29.16" y="36.4338" transform="rotate(-0 29.16 36.4338)">À l’instant de prédiction, le futur est interdit</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="131.832" y="87.67293" transform="rotate(-0 131.832 87.67293)">AVANT DÉPART</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(73.808719 131.28137)">Gare · météo connue</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(78.854969 145.688535)">Historique · horaire</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 235.388953 119.64924 
+Q 242.315859 119.64924 247.342107 119.64924 
+" style="fill: none; stroke: #52657c; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 242.542107 117.24924 
+L 247.342107 119.64924 
+L 242.542107 122.04924 
+" style="fill: none; stroke: #52657c; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="352.8" y="87.67293" transform="rotate(-0 352.8 87.67293)">PRÉDIRE</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(327.548984 130.96237)">Instant t₀</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(299.139766 146.007535)">Entrées disponibles</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 456.356953 119.64924 
+Q 463.283859 119.64924 468.310107 119.64924 
+" style="fill: none; stroke: #52657c; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 463.510107 117.24924 
+L 468.310107 119.64924 
+L 463.510107 122.04924 
+" style="fill: none; stroke: #52657c; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="573.768" y="87.67293" transform="rotate(-0 573.768 87.67293)">APRÈS DÉPART</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(536.517531 131.28137)">Incident futur</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #101d32" transform="translate(543.444953 145.688535)">Retard réel</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #52657c" x="31.95" y="203.39136" transform="rotate(-0 31.95 203.39136)">Le retard réel est une cible historique ; l’incident futur ne doit pas entrer dans X.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p37a4c3d3ef">
+   <rect x="18" y="18" width="669.6" height="210.672"/>
+  </clipPath>
+ </defs>
+</svg>
