@@ -46,6 +46,39 @@ print(enc.transform(pd.DataFrame({"gare": ["Nantes"]})))
 
 Un grand nombre de modalités peut produire une matrice très large. Selon le problème, on peut regrouper des catégories rares ou utiliser d'autres représentations, à condition d'ajuster leur stratégie uniquement sur les données d'entraînement.
 
+### 1.4 Cas pratique — Une gare inconnue en production
+
+**Détecter :** une gare qui n'appartient pas aux catégories apprises. **Décider :** conserver l'ordre et le nombre de features, utiliser handle_unknown="ignore" et signaler la nouvelle catégorie pour le suivi.
+
+
+```python
+# enc a été ajusté sur train dans la section précédente.
+nouvelle_gare = pd.DataFrame({"gare": ["Angers"]})
+print(enc.transform(nouvelle_gare))
+# [[0. 0. 0.]]
+```
+
+<div class="de-case-result" markdown="1">
+
+<div class="de-case-before" markdown="1">
+
+**AVANT**
+
+Angers : catégorie inconnue du mini-jeu d'entraînement.
+
+</div>
+
+<div class="de-case-after" markdown="1">
+
+**APRÈS / DÉCISION**
+
+Vecteur [0, 0, 0] pour cette branche. Ne pas refaire fit sur la nouvelle observation.
+
+</div>
+
+</div>
+Une catégorie inconnue n'est pas nécessairement une erreur : elle peut être un changement réel du périmètre d'activité.
+
 ## 2. Pourquoi changer l’échelle ?
 
 Deux trains diffèrent de 2 °C et de 80 minutes d’historique. Une distance euclidienne brute vaut :
@@ -104,6 +137,39 @@ $$
 ![Chaîne de représentation de T03, depuis les variables mixtes jusqu'aux dix valeurs numériques et à la cible séparée](../../assets/diagrams/jour-01/data/feature-vector.svg){ .de-diagram }
 
 [Ouvrir le schéma en grand format ↗](../../assets/diagrams/jour-01/data/feature-vector.svg)
+
+### 2.4 Cas pratique — Appliquer le changement d'échelle à 14 °C
+
+**Décider :** utiliser le StandardScaler lorsque l'algorithme est sensible aux échelles. Ajuster sur les températures d'entraînement imputées, puis transformer la valeur 14 °C.
+
+
+```python
+from sklearn.preprocessing import StandardScaler
+t = train[["temp"]].fillna(train["temp"].mean())
+scaler = StandardScaler().fit(t)
+print(scaler.transform(pd.DataFrame({"temp": [14]})).round(3))
+# [[0.548]]
+```
+
+<div class="de-case-result" markdown="1">
+
+<div class="de-case-before" markdown="1">
+
+**AVANT**
+
+14 °C : unité physique d'origine.
+
+</div>
+
+<div class="de-case-after" markdown="1">
+
+**APRÈS / DÉCISION**
+
+0,548 : coordonnée standardisée sans unité. La donnée brute reste disponible pour l'interprétation.
+
+</div>
+
+</div>
 
 ## 3. Feature engineering
 

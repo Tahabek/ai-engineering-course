@@ -48,21 +48,194 @@ Une anomalie signalée ne dicte pas automatiquement une correction. On peut norm
 
 ## 2. Corriger les anomalies déterministes
 
+### 2.0 Préparer le tableau de travail
+
+Les exemples suivants sont à exécuter dans l'ordre avec [le mini-CSV du cours](../../assets/downloads/jour-01/data/railway_raw_cours.csv). On conserve les données brutes pour la traçabilité.
+
+
 ```python
-df["gare"] = df["gare"].str.strip().str.title()
-df = df.drop_duplicates().copy()
-assert not df.duplicated(["train_id", "date"]).any()
-df.loc[~df["temp"].between(-60, 60), "temp"] = float("nan")
-df = df.drop(columns="incident_futur")
+import pandas as pd
+raw = pd.read_csv("railway_raw_cours.csv")
+df = raw.copy()
+assert df.shape == (9, 10)
 ```
 
-`strip()` enlève les espaces externes, `title()` harmonise la casse dans ce mini-jeu. `drop_duplicates()` retire les lignes exactement identiques ; si deux lignes partagent une clé mais se contredisent, il faut rechercher leur provenance plutôt que choisir arbitrairement. `between` vérifie la borne de température. Le 850 devient une valeur absente, pas une valeur inventée. L’incident futur est retiré des entrées.
+### 2.1 Cas 1 — Doublon exact : T02
+
+**Détecter.** Deux lignes décrivent le même trajet, avec les mêmes valeurs. Un doublon donne artificiellement plus de poids à cette observation.
+
+
+```python
+print(df.loc[df.duplicated(keep=False)])
+print(df.duplicated().sum())  # 1
+```
+
+**Que faire ?** Supprimer uniquement la répétition exacte. Si deux lignes ont la même clé mais des valeurs différentes, examiner leur provenance ; ne pas choisir arbitrairement la première.
+
+**Appliquer au tableau.**
+
+
+```python
+df = df.drop_duplicates().copy()
+assert not df.duplicated(["train_id", "date"]).any()
+print(len(df))  # 8
+```
+
+<div class="de-case-result" markdown="1">
+
+<div class="de-case-before" markdown="1">
+
+**AVANT**
+
+9 lignes ; T02 apparaît deux fois.
+
+</div>
+
+<div class="de-case-after" markdown="1">
+
+**APRÈS / DÉCISION**
+
+8 lignes ; T02 n'apparaît plus qu'une fois.
+
+</div>
+
+</div>
+
+### 2.2 Cas 2 — Incohérence de catégorie : T05
+
+**Détecter.** Les espaces et la casse font apparaître deux catégories différentes pour la même gare.
+
+
+```python
+print(df["gare"].unique())
+print(df.loc[df.train_id.eq("T05"), "gare"].map(repr))
+```
+
+**Que faire ?** Harmoniser les noms selon le référentiel métier. Ici, les seuls écarts sont la casse et les espaces ; pour des noms complexes, préférer une table de correspondance validée.
+
+**Appliquer au tableau.**
+
+
+```python
+df["gare"] = df["gare"].str.strip().str.title()
+print(df.loc[df.train_id.eq("T05"), "gare"].iloc[0])
+# Laval
+```
+
+<div class="de-case-result" markdown="1">
+
+<div class="de-case-before" markdown="1">
+
+**AVANT**
+
+T05 : `" laval "`
+
+</div>
+
+<div class="de-case-after" markdown="1">
+
+**APRÈS / DÉCISION**
+
+T05 : `"Laval"`
+
+</div>
+
+</div>
+
+### 2.3 Cas 3 — Valeur numériquement valide mais impossible : T06
+
+**Détecter.** La température 850 °C est numérique, mais hors de l'intervalle pédagogique [-60, 60].
+
+
+```python
+invalid = df["temp"].notna() & ~df["temp"].between(-60, 60)
+print(df.loc[invalid, ["train_id", "temp"]])
+# T06  850.0
+```
+
+**Que faire ?** Vérifier la source. Faute de correction fiable dans ce jeu fictif, convertir la mesure invalide en valeur manquante. Ne pas remplacer 850 par 85 ou par une moyenne calculée sur l'ensemble du tableau.
+
+**Appliquer au tableau.**
+
+
+```python
+df.loc[invalid, "temp"] = float("nan")
+assert df["temp"].dropna().between(-60, 60).all()
+print(df["temp"].isna().sum())  # 2
+```
+
+<div class="de-case-result" markdown="1">
+
+<div class="de-case-before" markdown="1">
+
+**AVANT**
+
+T06 : 850 °C ; T03 : température déjà absente.
+
+</div>
+
+<div class="de-case-after" markdown="1">
+
+**APRÈS / DÉCISION**
+
+T06 et T03 : NaN. L'imputation attendra la séparation.
+
+</div>
+
+</div>
+
+### 2.4 Cas 4 — Information future : incident_futur
+
+**Détecter.** Cette colonne décrit un incident constaté après le départ. Elle est indisponible lorsque nous devons prédire.
+
+**Que faire ?** Exclure cette variable des entrées. Conserver la cible retard dans le tableau historique pour l'entraînement supervisé, puis la séparer de X.
+
+**Appliquer au tableau.**
+
+
+```python
+df = df.drop(columns="incident_futur")
+assert "incident_futur" not in df.columns
+print(df.shape)  # (8, 9)
+```
+
+<div class="de-case-result" markdown="1">
+
+<div class="de-case-before" markdown="1">
+
+**AVANT**
+
+10 colonnes, dont une information future.
+
+</div>
+
+<div class="de-case-after" markdown="1">
+
+**APRÈS / DÉCISION**
+
+9 colonnes dans le tableau de travail ; la cible est conservée à part lors de la construction de X et y.
+
+</div>
+
+</div>
 
 ![Nettoyage, séparation puis imputation](../../assets/diagrams/jour-01/data/nettoyage.svg)
 
 ## 3. Séparer avant d’imputer
 
-Dans les exemples suivants, nous n’utilisons que les six trajets T01–T06 pour calculer des statistiques. T07 et T08 sont réservés à la validation et au test. Le chapitre Séparation et pipelines détaillera le protocole.
+Dans les exemples suivants, nous n’utilisons que les six trajets T01–T06 pour calculer des statistiques. T07 et T08 sont réservés à la validation et au test.
+
+
+```python
+train = df[df["date"] < "2026-10-15"].copy()
+val = df[df["date"] == "2026-10-15"].copy()
+test = df[df["date"] >= "2026-10-16"].copy()
+assert (len(train), len(val), len(test)) == (6, 1, 1)
+# Vue pédagogique : ne pas écraser les données avant le fit du pipeline.
+train_impute = train.copy()
+```
+
+Le chapitre Séparation et pipelines détaillera ce protocole.
 
 ## 4. Traiter les données manquantes
 
@@ -78,11 +251,72 @@ $$
 
 $n$ est le nombre de valeurs disponibles. Nous imputons T03 et T06 à 13 °C. La moyenne est simple, mais sensible aux valeurs extrêmes.
 
+**Détecter :** T03 et T06 sont manquants dans temp. **Décider :** utiliser la moyenne des quatre températures valides d'entraînement. **Appliquer :**
+
+
+```python
+mu = train["temp"].mean()
+train_impute["temp"] = train["temp"].fillna(mu)
+assert mu == 13
+print(train_impute.loc[train_impute.train_id.isin(["T03", "T06"]),
+                       ["train_id", "temp"]])
+```
+
+<div class="de-case-result" markdown="1">
+
+<div class="de-case-before" markdown="1">
+
+**AVANT**
+
+T03 : NaN ; T06 : NaN.
+
+</div>
+
+<div class="de-case-after" markdown="1">
+
+**APRÈS / DÉCISION**
+
+T03 : 13 °C ; T06 : 13 °C (estimations, pas mesures).
+
+</div>
+
+</div>
+
 ### 4.2 Imputation par la médiane (median)
 
 On trie les retards historiques : 0, 5, **10**, 15, 90. La médiane est la valeur du milieu (ou la moyenne des deux centrales pour un effectif pair). Elle vaut 10 min, contre une moyenne de 24 min. On impute T03 à 10.
 
 ![Comparaison moyenne et médiane et boîte à moustaches](../../assets/diagrams/jour-01/data/outliers.svg)
+
+**Détecter :** T03 ne possède pas de retard historique. **Décider :** choisir la médiane, car 90 minutes influence fortement la moyenne. **Appliquer :**
+
+
+```python
+med = train["hist"].median()
+train_impute["hist"] = train["hist"].fillna(med)
+assert med == 10
+print(train_impute.loc[train_impute.train_id.eq("T03"), "hist"].iloc[0])
+```
+
+<div class="de-case-result" markdown="1">
+
+<div class="de-case-before" markdown="1">
+
+**AVANT**
+
+T03 : historique absent.
+
+</div>
+
+<div class="de-case-after" markdown="1">
+
+**APRÈS / DÉCISION**
+
+T03 : 10 min imputées ; T06 conserve 90 min.
+
+</div>
+
+</div>
 
 ### 4.3 Imputation par le mode (most frequent)
 
@@ -94,6 +328,38 @@ Pour l’alerte, les catégories connues sont faible, faible, fort, faible, moye
 | Imputation retenue | 13 °C | 10 min | faible |
 
 L’imputation est une approximation, pas une observation réelle. On peut ajouter un indicateur de manquant si cela apporte une information utile, à vérifier sur validation.
+
+**Détecter :** le niveau de T03 est absent. **Décider :** dans cet exemple, prendre la modalité la plus fréquente du train. **Appliquer :**
+
+
+```python
+mode = train["niveau"].mode().iloc[0]
+train_impute["niveau"] = train["niveau"].fillna(mode)
+assert mode == "faible"
+assert not train_impute[["temp", "hist", "niveau"]].isna().any().any()
+```
+
+<div class="de-case-result" markdown="1">
+
+<div class="de-case-before" markdown="1">
+
+**AVANT**
+
+T03 : alerte non renseignée.
+
+</div>
+
+<div class="de-case-after" markdown="1">
+
+**APRÈS / DÉCISION**
+
+T03 : faible (valeur imputée).
+
+</div>
+
+</div>
+
+Pour validation, test et inférence, réutiliser mu, med et mode appris sur train ; ne pas recalculer ces valeurs. Dans le chapitre pipelines, SimpleImputer automatisera cette opération.
 
 ### 4.4 Pourquoi les données manquent-elles ?
 
@@ -127,7 +393,42 @@ $$
 
 90 dépasse 30 : c’est un signal à examiner, mais un gros retard peut être réel. On le conserve dans ce scénario. La température 850, en revanche, viole une règle physique/métier explicite. Attention à ne pas supprimer les retards importants simplement parce qu’ils sont rares : c’est précisément ce que l’application doit apprendre à anticiper.
 
-### 5.1 Trois décisions possibles
+### 5.1 Cas pratique — Valeur extrême T06
+
+**Détecter :** calculer les quartiles sur les valeurs historiques observées de train, avant imputation. **Décider :** examiner les observations hors bornes. Le dépassement est un signal, pas une justification de suppression.
+
+
+```python
+q1, q3 = train["hist"].quantile([0.25, 0.75])
+iqr = q3 - q1
+extremes = train["hist"].lt(q1 - 1.5 * iqr) | train["hist"].gt(q3 + 1.5 * iqr)
+print(train.loc[extremes, ["train_id", "hist"]])
+# T06  90.0
+# Décision : conserver cette valeur plausible.
+assert train_impute.loc[train_impute.train_id.eq("T06"), "hist"].iloc[0] == 90
+```
+
+<div class="de-case-result" markdown="1">
+
+<div class="de-case-before" markdown="1">
+
+**AVANT**
+
+T06 : 90 min, au-dessus du seuil IQR de 30 min.
+
+</div>
+
+<div class="de-case-after" markdown="1">
+
+**APRÈS / DÉCISION**
+
+T06 : 90 min conservées ; signalement documenté. Le retard réel de 95 min de T04 est également conservé.
+
+</div>
+
+</div>
+
+### 5.2 Trois décisions possibles
 
 <div class="de-recap" markdown="1">
 
@@ -184,6 +485,30 @@ print(train.temp.mean())       # 13
 print(train['hist'].median())     # 10
 print(train.niveau.mode()[0])  # faible
 ```
+
+### 6.1 Bilan de toutes les corrections
+
+| Cas | Observation | Action appliquée | Contrôle |
+|---|---|---|---|
+| T02 | Doublon exact | Suppression de la répétition | 8 trajets uniques |
+| T05 | ` laval ` | Normalisation | Laval |
+| T06 | 850 °C | NaN, puis moyenne de train | 13 °C imputées |
+| T03 | Température absente | Moyenne de train | 13 °C imputées |
+| T03 | Historique absent | Médiane de train | 10 min imputées |
+| T03 | Niveau absent | Mode de train | faible |
+| T06 | Historique extrême | Conservation après examen | 90 min |
+| T04 | Cible extrême | Conservation | 95 min |
+| Tous | Incident futur | Exclusion | Colonne absente de X |
+
+
+```python
+assert train_impute.shape == (6, 9)
+assert not train_impute.isna().any().any()
+print(train_impute[["train_id", "gare", "temp", "hist", "niveau"]])
+```
+
+
+Cette vue pédagogique permet de vérifier chaque correction. Le pipeline du chapitre 04 sera ajusté sur train non imputé, pour apprendre lui-même les paramètres.
 
 ## 7. Expérimenter et vérifier
 

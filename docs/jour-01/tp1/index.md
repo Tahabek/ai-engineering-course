@@ -137,7 +137,24 @@ Travaillez sur une copie de raw, sans écraser le fichier original.
 - Retirer incident_futur du tableau de préparation.
 - Ne pas supprimer un gros retard ou un historique élevé uniquement parce qu'il est rare.
 
-### 2.2 Vérifications
+### 2.2 Cas à traiter un par un
+
+Pour chaque cas, exécutez d'abord une commande de détection, écrivez votre décision, appliquez la transformation, puis démontrez le résultat avec un contrôle avant/après. Le [chapitre de nettoyage](../01-data-engineering/nettoyage.md) fournit les exemples corrigés sur le petit jeu du cours.
+
+| Anomalie ou situation | Décision attendue | Preuve à fournir dans le notebook |
+|---|---|---|
+| Doublons exacts | Retirer seulement les répétitions identiques | Nombre de lignes avant/après ; unicité de la clé |
+| Gare avec casse ou espaces incohérents | Harmoniser les catégories | Modalités distinctes avant/après |
+| Température hors contrat | Convertir en manquant si aucune correction fiable | Lignes signalées ; aucune température invalide restante |
+| Cellules numériques manquantes | Après séparation, ajuster moyenne ou médiane sur train | Statistiques apprises et exemples imputés |
+| Alerte manquante | Après séparation, ajuster le mode sur train | Catégorie apprise et résultat de transformation |
+| Retard historique rare | Vérifier et documenter, conserver si plausible | Bornes IQR et observations signalées sur train |
+| Incident futur | Écarter des entrées | Liste de features autorisées |
+| Gare inconnue en validation ou test | Encoder sans réajuster | Vecteur produit et dimensions conservées |
+
+Ne donnez pas seulement le code final : gardez les étapes intermédiaires et expliquez les décisions. Les statistiques apprises restent propres au TP1 ; ne recopiez pas les nombres du mini-exemple du cours.
+
+### 2.3 Vérifications
 
 Écrire des assertions pour la clé, la cible, les heures et les températures restantes. Justifier chaque règle dans le notebook.
 

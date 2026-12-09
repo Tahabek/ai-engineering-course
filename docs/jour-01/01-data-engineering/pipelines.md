@@ -97,6 +97,42 @@ Par exemple, la moyenne de température apprise est 13 °C. Même si la validati
 
 [Ouvrir le schéma en grand format ↗](../../assets/diagrams/jour-01/data/fit-transform.svg)
 
+### 3.2 Cas pratique — Corriger une fuite de prétraitement
+
+**Mauvaise approche :** calculer une moyenne de température sur les huit trajets avant séparation. Elle vaut environ 14,17 °C après retrait des valeurs invalides. Elle intègre la validation et le test.
+
+**Bonne approche :** apprendre sur les six trajets train uniquement, puis réutiliser le même transformateur.
+
+
+```python
+from sklearn.impute import SimpleImputer
+imp = SimpleImputer(strategy="mean")
+imp.fit(train[["temp"]])
+print(imp.statistics_)  # [13.]
+nouveau = pd.DataFrame({"temp": [float("nan")]})
+print(imp.transform(nouveau))  # [[13.]]
+```
+
+<div class="de-case-result" markdown="1">
+
+<div class="de-case-before" markdown="1">
+
+**AVANT**
+
+Moyenne globale : utilise des observations futures.
+
+</div>
+
+<div class="de-case-after" markdown="1">
+
+**APRÈS / DÉCISION**
+
+Moyenne apprise : 13 °C. Toute température absente est imputée avec cette valeur tant que le préprocesseur n'est pas réentraîné.
+
+</div>
+
+</div>
+
 ## 4. Construire un pipeline avec scikit-learn
 
 ### 4.1 Définir les branches de transformation

@@ -157,6 +157,39 @@ Le doublon sur la clé est un signal à examiner, même si les lignes sont ident
 `read_csv` lit le tableau ; `shape` indique lignes et colonnes ; `dtypes` indique les types inférés, et `head()` présente les premières lignes. Pour un grand fichier, l’aperçu ne remplace pas l’audit de l’ensemble.
 
 
+### 6.3 Appliquer le contrat au fichier brut
+
+**Cas :** vérifier qu'une température est valide, repérer un doublon et détecter les champs incomplets avant de corriger quoi que ce soit.
+
+
+```python
+print(df.loc[df.duplicated(keep=False), ["train_id", "date"]])
+invalid = df["temp"].notna() & ~df["temp"].between(-60, 60)
+print(df.loc[invalid, ["train_id", "temp"]])
+print(df.loc[df.isna().any(axis=1), ["train_id", "temp", "hist", "niveau"]])
+```
+
+<div class="de-case-result" markdown="1">
+
+<div class="de-case-before" markdown="1">
+
+**AVANT**
+
+Le CSV contient 9 lignes et des anomalies non traitées.
+
+</div>
+
+<div class="de-case-after" markdown="1">
+
+**APRÈS / DÉCISION**
+
+Audit : doublon T02, température 850 °C de T06, trois cellules absentes de T03. Les règles de correction sont appliquées dans le chapitre suivant.
+
+</div>
+
+</div>
+L'audit ne modifie pas les données. [Passer à l'application des corrections](nettoyage.md).
+
 ## 7. Vérifier sa compréhension
 
 <div class="de-recap" markdown="1">

@@ -200,3 +200,11 @@ body.ae-projecting .md-typeset h1 {font-size:2rem;}
 .md-typeset .de-focus p,.md-typeset .de-recap p {margin:.35rem 0;}
 .md-typeset .de-diagram {display:block;width:100%;height:auto;border-radius:.55rem;border:1px solid #d5dfeb;}
 @media(max-width:600px){.de-hero-steps{grid-template-columns:repeat(2,minmax(0,1fr));}.de-grid,.de-recap{grid-template-columns:1fr;}.de-card{padding:.75rem;}}
+
+/* Applied anomaly cases — before / after evidence */
+.de-case-result {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.9rem 0 1.3rem;}
+.de-case-result>div {min-width:0;padding:.75rem;border-radius:.45rem;background:var(--md-code-bg-color);border:1px solid var(--md-default-fg-color--lightest);border-top:3px solid #c17b38;}
+.de-case-result>.de-case-after {border-top-color:#159b8c;}
+.md-typeset .de-case-result p {margin:.3rem 0;overflow-wrap:anywhere;}
+.md-typeset .de-case-result p:first-child {font-size:.64rem;letter-spacing:.07em;}
+@media(max-width:600px){.de-case-result{grid-template-columns:1fr;}}
