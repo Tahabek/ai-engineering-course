@@ -181,7 +181,7 @@ Ce tableau est une **vue transformée de l’entraînement**, pas le fichier bru
 ```python
 train = df[df.date < "2026-10-15"].copy()
 print(train.temp.mean())       # 13
-print(train.hist.median())     # 10
+print(train['hist'].median())     # 10
 print(train.niveau.mode()[0])  # faible
 ```
 

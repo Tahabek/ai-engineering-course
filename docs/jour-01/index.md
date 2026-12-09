@@ -26,7 +26,7 @@
 
 -   **02 · [TP1 — Préparer les données](tp1/index.md)**
 
-    Explorer et nettoyer
+    TP disponible · CSV, notebook, EDA, pipeline et tests
 
 -   **03 · [Machine Learning](02-machine-learning/index.md)**
 
@@ -39,4 +39,4 @@
 </div>
 
 !!! info "État du contenu"
-    Les parties 0 et 1 sont rédigées. La partie 2 est rédigée ; les TP restent en préparation.
+    Les parties 0 et 1 sont rédigées. La partie 2 et le TP1 sont rédigés ; le TP2 reste en préparation.

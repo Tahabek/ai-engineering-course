@@ -139,6 +139,10 @@ Des variables numériques et catégorielles transformées dans un ordre stable.
 - [Ouvrir le laboratoire de nettoyage](../../assets/labs/data-cleaning.html){ .md-button .md-button--primary }
 - [Télécharger le script Python complet](../../assets/downloads/jour-01/data/railway_preparation_cours.py)
 
+## 6. Passer à la pratique
+
+[TP1 — Rail Intelligence : jeu de données, notebook, visualisations et tests](../tp1/index.md){ .md-button .md-button--primary }
+
 Le chapitre suivant commence par la collecte. Nous suivrons **le même tableau** jusqu’à la matrice numérique finale.
 
 [Commencer → Acquisition et sources](acquisition.md){ .md-button .md-button--primary }

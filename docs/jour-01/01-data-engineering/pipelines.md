@@ -268,4 +268,4 @@ Le script affiche l’audit, les statistiques et la matrice transformée. Il con
     - [Scikit-learn — Preprocessing data](https://scikit-learn.org/stable/modules/preprocessing.html)
     - [Pandas — Documentation](https://pandas.pydata.org/docs/)
 
-[Continuer → TP1 (en préparation)](../tp1/index.md){ .md-button .md-button--primary }
+[Continuer → TP1 — Préparer les données](../tp1/index.md){ .md-button .md-button--primary }

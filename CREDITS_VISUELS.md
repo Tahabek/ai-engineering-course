@@ -24,3 +24,7 @@ Ajouter les futures images externes ici avant intégration. Les dépendances tie
 - Partie 2 restructurée : 10 nouveaux graphiques scientifiques originaux (Matplotlib, Scikit-learn), données simulées, graines fixes. Les anciens visuels et crédits sont conservés.
 
 - Partie 1 enrichie : cinq nouvelles infographies SVG originales (cycle de préparation, disponibilité temporelle, audit qualité, vecteur de features, fit/transform). Exemples ferroviaires fictifs, conçus pour le cours.
+
+## Jour 1 · TP1
+
+- CSV ferroviaire entièrement synthétique (720 trajets uniques et 12 doublons), notebook de départ, vérificateur et trois schémas originaux ; exemples non issus d'un opérateur réel. Graphiques EDA calculés sur le CSV fourni.
