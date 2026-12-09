@@ -11,7 +11,17 @@ hide:
 <div class="ap-hero ap-neural ap-cinema" markdown="1">
 
 <div class="ap-visual ap-cinematic-space" aria-hidden="true">
-<div class="ap-neural-fallback" aria-hidden="true"></div>
+<div class="ap-neural-fallback" aria-hidden="true">
+<svg viewBox="0 0 760 640" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+<linearGradient id="ae-ribbon-fallback" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#293b7a"/><stop offset=".27" stop-color="#b6d7fc"/><stop offset=".48" stop-color="#576bea"/><stop offset=".72" stop-color="#72e0d9"/><stop offset="1" stop-color="#292e70"/></linearGradient>
+<linearGradient id="ae-ribbon-shadow" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#242b5a"/><stop offset=".5" stop-color="#9391ed"/><stop offset="1" stop-color="#b6f0e2"/></linearGradient>
+</defs>
+<g transform="translate(30 12) rotate(-17 380 320)">
+<path d="M383 125C170 5 65 235 220 375C380 526 650 469 617 285C583 107 320 107 231 286C158 435 280 587 480 517C660 453 685 238 501 180C338 129 163 252 241 400" stroke="url(#ae-ribbon-shadow)" stroke-width="48" stroke-linecap="round"/>
+<path d="M383 125C170 5 65 235 220 375C380 526 650 469 617 285C583 107 320 107 231 286C158 435 280 587 480 517C660 453 685 238 501 180C338 129 163 252 241 400" stroke="url(#ae-ribbon-fallback)" stroke-width="28" stroke-linecap="round"/>
+</g></svg>
+</div>
 <div class="ap-neural-stage"></div>
 </div>
 
@@ -19,13 +29,13 @@ hide:
 
 <div class="ap-hero-copy ap-cinema-copy" markdown="1">
 
-<p class="ap-brand"><span></span> THE INTELLIGENT SYSTEMS PLATFORM</p>
+<p class="ap-brand"><span></span> A FIELD GUIDE TO INTELLIGENT SYSTEMS</p>
 
 <p class="ap-title">AI<br>Engineering<span class="ap-period">.</span></p>
 
-<p class="ap-cinema-subtitle">From Data to Intelligent Systems.</p>
+<p class="ap-cinema-subtitle">From Data to<br>Intelligent Systems.</p>
 
-<p class="ap-intro">Explorez les fondations de l'intelligence artificielle, expérimentez ses architectures et concevez les systèmes intelligents de demain.</p>
+<p class="ap-intro">De la matière première des données à l’intelligence émergente. Explorez la science, les architectures et l’ingénierie qui rendent ces systèmes possibles.</p>
 
 <div class="ap-actions" markdown="1">
 
@@ -39,8 +49,8 @@ hide:
 </div>
 
 <div class="ap-cinema-hud">
-<div class="ap-cinema-hud-top"><span><i class="ap-live-dot"></i> DATA FLOW</span><span>LIVE / 3D</span></div>
-<div class="ap-cinema-hud-bottom"><span class="ap-neural-hint">VISUALISATION CONCEPTUELLE</span><button type="button" class="ap-neural-toggle" hidden aria-pressed="false">Pause</button></div>
+<div class="ap-cinema-hud-top"><span><i class="ap-live-dot"></i> THE INFINITY OF LEARNING</span><span>01 — GENERATIVE SCULPTURE</span></div>
+<div class="ap-cinema-hud-bottom"><span class="ap-neural-hint">SCULPTURE NUMÉRIQUE · INTERACTIVE</span><button type="button" class="ap-neural-toggle" hidden aria-pressed="false">Pause</button></div>
 </div>
 
 <div class="ap-cinema-nav" markdown="1">

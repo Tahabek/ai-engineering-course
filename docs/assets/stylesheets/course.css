@@ -216,3 +216,49 @@ body.ae-projecting .md-content__inner:has(.ap-cinema) { max-width:none; margin:0
   .md-typeset .ap-cinema { min-height:38rem; padding:13rem 1rem 8.5rem; }
   .md-typeset .ap-cinema .ap-title { font-size:clamp(2.65rem,12vw,3.8rem); }
 }
+
+
+/* Signature / Infinity of Learning — editorial digital sculpture */
+.md-typeset .ap-cinema { background:#090c17; min-height:clamp(30rem,83svh,47rem); padding-left:clamp(1.7rem,6.8vw,6.5rem); }
+.md-typeset .ap-cinema .ap-cinematic-space { background:radial-gradient(ellipse at 74% 40%,#29335b 0%,#11192e 30%,transparent 65%); }
+.ap-cinema-shade { background:linear-gradient(90deg,#090c17 0%,#090c17ed 19%,#090c1780 36%,transparent 64%),linear-gradient(0deg,#090c17 0%,#090c1760 15%,transparent 42%); }
+.ap-cinema-copy { width:min(48%,30rem); }
+.md-typeset .ap-cinema .ap-brand { color:#b5c3d6; font-size:.58rem; letter-spacing:.20em; }
+.md-typeset .ap-cinema .ap-title { font-size:clamp(3.2rem,6.3vw,6.7rem); font-weight:800; letter-spacing:-.085em; line-height:.91; color:#f4f3ef; }
+.ap-period { color:#b3d9d3; }
+.md-typeset .ap-cinema-subtitle { font-size:clamp(1.15rem,2.4vw,2rem); line-height:1.13; font-weight:500; color:#b9c9e6; margin:1.15rem 0 .7rem; letter-spacing:-.04em; }
+.md-typeset .ap-cinema .ap-intro { color:#c3cbd8; max-width:42ch; }
+.md-typeset .ap-cinema .ap-main-link { color:#101724; background:#e9eee9; border-radius:999px; padding:.78rem 1.15rem; box-shadow:none; }
+.md-typeset .ap-cinema .ap-main-link:hover { background:#c5f2e8; }
+.md-typeset .ap-cinema .ap-alt-link { color:#e1e6ef; text-decoration:none; }
+.md-typeset .ap-cinema .ap-alt-link:hover { text-decoration:underline; }
+.ap-cinema-hud { color:#aab8cf; font-size:.52rem; letter-spacing:.14em; }
+.ap-cinema-hud-top span:last-child { color:#7f90ac; }
+.ap-cinema-nav { bottom:1.4rem; }
+.md-typeset .ap-cinema-nav a { border:0; border-top:1px solid #8392af65; border-radius:0; background:#0b111c66; padding:.8rem .65rem; }
+.md-typeset .ap-cinema-nav a:hover,.md-typeset .ap-cinema-nav a:focus-visible { background:#a1b6e21a; border-color:#c3ede3; }
+.ap-cinema-nav a>span { color:#b3d9d3; }
+.ap-neural-fallback { background:none; right:-2%; left:auto; top:0; bottom:5%; width:65%; display:grid; place-items:center; opacity:.88; }
+.ap-neural-fallback::after { display:none; }
+.ap-neural-fallback svg { display:block; width:100%; height:100%; max-height:36rem; filter:drop-shadow(0 20px 50px #0006); }
+.md-typeset .ae-portal .grid.cards.ap-domains li { position:relative; overflow:hidden; min-height:14rem; padding:1.5rem!important; border:1px solid var(--ap-line); border-radius:.55rem; }
+.md-typeset .ae-portal .grid.cards.ap-domains li::before { content:""; position:absolute; pointer-events:none; top:-3.8rem; right:-3.8rem; width:9rem; height:9rem; border-radius:50%; background:radial-gradient(circle,#6e8df21a,transparent 70%); }
+.md-typeset .ae-portal .grid.cards.ap-domains li:nth-child(2)::before { background:radial-gradient(circle,#9675e82b,transparent 70%); }
+.md-typeset .ae-portal .grid.cards.ap-domains li:nth-child(3)::before { background:radial-gradient(circle,#39b6a52b,transparent 70%); }
+.md-typeset .ae-portal .grid.cards.ap-domains li:nth-child(4)::before { background:radial-gradient(circle,#d5a45e25,transparent 70%); }
+.md-typeset .ae-portal .ap-domains li h3 { font-size:1.3rem; letter-spacing:-.035em; }
+.md-typeset .ae-portal .ap-domains .ap-domain-link { text-decoration:none; }
+.md-typeset .ae-portal .ap-domains .ap-domain-link:hover { text-decoration:underline; }
+@media(max-width:850px) {
+  .md-typeset .ap-cinema { min-height:42rem; padding:17rem 1.5rem 9rem; }
+  .ap-cinema-copy { width:100%; }
+  .ap-cinema-shade { background:linear-gradient(0deg,#090c17 8%,#090c17ef 31%,#090c1760 60%,transparent 90%); }
+  .ap-neural-fallback { width:100%; height:47%; top:0; right:0; bottom:auto; }
+  .md-typeset .ap-cinema .ap-title { font-size:clamp(3.2rem,10vw,5.1rem); }
+}
+@media(max-width:480px) {
+  .md-typeset .ap-cinema { min-height:40rem; padding:14rem 1rem 9rem; }
+  .md-typeset .ap-cinema .ap-title { font-size:clamp(2.65rem,12vw,3.8rem); }
+  .ap-cinema-hud-top { gap:.4rem; }
+  .ap-cinema-hud { font-size:.42rem; }
+}
