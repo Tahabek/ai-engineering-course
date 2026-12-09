@@ -11,9 +11,7 @@ hide:
 <div class="ap-hero ap-neural ap-cinema" markdown="1">
 
 <div class="ap-visual ap-cinematic-space" aria-hidden="true">
-<div class="ap-orbit ap-orbit-a"></div><div class="ap-orbit ap-orbit-b"></div><div class="ap-orbit ap-orbit-c"></div>
-<div class="ap-axis ap-axis-x"></div><div class="ap-axis ap-axis-y"></div>
-<div class="ap-core"><span>AI</span><small>ENGINEERING</small></div>
+<div class="ap-neural-fallback" aria-hidden="true"></div>
 <div class="ap-neural-stage"></div>
 </div>
 
@@ -41,8 +39,8 @@ hide:
 </div>
 
 <div class="ap-cinema-hud">
-<div class="ap-cinema-hud-top"><span><i class="ap-live-dot"></i> NEURAL FIELD</span><span>INTERACTIVE / 3D</span></div>
-<div class="ap-cinema-hud-bottom"><span class="ap-neural-hint">EXPLORE THE SYSTEM</span><button type="button" class="ap-neural-toggle" hidden aria-pressed="false">Pause</button></div>
+<div class="ap-cinema-hud-top"><span><i class="ap-live-dot"></i> DATA FLOW</span><span>LIVE / 3D</span></div>
+<div class="ap-cinema-hud-bottom"><span class="ap-neural-hint">VISUALISATION CONCEPTUELLE</span><button type="button" class="ap-neural-toggle" hidden aria-pressed="false">Pause</button></div>
 </div>
 
 <div class="ap-cinema-nav" markdown="1">

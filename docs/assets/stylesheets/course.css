@@ -177,3 +177,42 @@ body.ae-projecting .md-content__inner:has(.ap-cinema) { max-width:none; margin:0
 }
 @media(max-width:480px) { .md-typeset .ap-cinema { min-height:43rem; padding:15rem 1rem 9rem; }.md-typeset .ap-cinema .ap-title { font-size:clamp(2.65rem,12vw,3.8rem); }.md-typeset .ae-portal:has(.ap-cinema)>:not(.ap-cinema) { width:calc(100% - 1.5rem); }.ap-cinema-author { display:none; }.ap-cinema-hud { font-size:.46rem; }.ap-cinema-nav small { font-size:.43rem; }.ap-cinema-nav a>span { right:.45rem; bottom:.55rem; } }
 @media(prefers-reduced-motion:reduce) { .ap-cinema * { transition:none!important; } }
+
+
+/* Two-column domain layout: Zensical applies the grid to the outer wrapper,
+   not necessarily to the inner list. Normalize both structures. */
+.md-typeset .ae-portal .grid.cards.ap-domains,
+.md-typeset .ae-portal .grid.cards.ap-resources {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:1rem!important;
+  align-items:stretch;
+}
+.md-typeset .ae-portal .grid.cards.ap-domains>ul,
+.md-typeset .ae-portal .grid.cards.ap-resources>ul { display:contents!important; }
+.md-typeset .ae-portal .ap-domains li { min-width:0; margin:0!important; padding:1.35rem!important; }
+.md-typeset .ae-portal .ap-domains li h3 { font-size:1.2rem; }
+.md-typeset .ae-portal .ap-domains li p:last-child { padding-top:.9rem; }
+.md-typeset .ae-portal #explorer-les-domaines { scroll-margin-top:6rem; }
+
+/* Art direction: flowing computational landscape, not a wireframe ball. */
+.md-typeset .ap-cinema { background:#080c19; min-height:clamp(29rem,79svh,43rem); }
+.md-typeset .ap-cinema .ap-cinematic-space { background:radial-gradient(ellipse at 75% 48%,#182b52 0%,transparent 60%); }
+.ap-cinema-shade { background:linear-gradient(90deg,#080c19 0%,#080c19f0 18%,#080c1988 37%,#080c1910 64%,transparent 100%),linear-gradient(0deg,#080c19 0%,#080c1970 15%,transparent 40%); }
+.ap-neural-fallback { position:absolute; inset:0; background:radial-gradient(ellipse at 76% 43%,#8bbcff30,transparent 35%),radial-gradient(ellipse at 68% 60%,#7356b329,transparent 42%); }
+.ap-neural-fallback::after { content:""; position:absolute; right:-8%; top:20%; width:76%; height:58%; border-radius:50%; transform:rotate(-15deg); background:repeating-radial-gradient(ellipse at 50% 70%,transparent 0 15px,#88b4ff24 16px 17px,transparent 18px 26px); mask-image:radial-gradient(ellipse,#000 20%,transparent 73%); }
+.ap-cinema.is-ready .ap-neural-fallback { opacity:0; }
+.md-typeset .ap-cinema .ap-title { font-size:clamp(3.2rem,6.1vw,6.2rem); }
+.ap-cinema .ap-cinema-nav a { border-color:#8194bf38; background:#0b1528d9; }
+.ap-cinema-hud { color:#b0c5e0; }
+@media(max-width:850px) {
+  .md-typeset .ap-cinema { min-height:40rem; padding:15rem 1.5rem 8.5rem; }
+  .ap-cinema-shade { background:linear-gradient(0deg,#080c19 10%,#080c19f5 35%,#080c1966 62%,transparent 90%); }
+  .md-typeset .ap-cinema .ap-title { font-size:clamp(3.2rem,10vw,5.2rem); }
+  .ap-neural-fallback::after { top:0; right:0; width:100%; height:45%; }
+}
+@media(max-width:600px) {
+  .md-typeset .ae-portal .grid.cards.ap-domains,.md-typeset .ae-portal .grid.cards.ap-resources { grid-template-columns:minmax(0,1fr)!important; }
+  .md-typeset .ap-cinema { min-height:38rem; padding:13rem 1rem 8.5rem; }
+  .md-typeset .ap-cinema .ap-title { font-size:clamp(2.65rem,12vw,3.8rem); }
+}
