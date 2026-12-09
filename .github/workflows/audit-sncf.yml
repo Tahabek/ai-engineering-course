@@ -1,0 +1,25 @@
+name: Auditer les données SNCF réelles
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit_sncf.py'
+      - '.github/workflows/audit-sncf.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python scripts/audit_sncf.py --out audit_sncf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-sncf
+          path: audit_sncf/
+          retention-days: 7
