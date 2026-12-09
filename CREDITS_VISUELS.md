@@ -22,3 +22,5 @@ Ajouter les futures images externes ici avant intégration. Les dépendances tie
 - `docs/assets/labs/data-cleaning.html` : laboratoire original sans collecte de données.
 
 - Partie 2 restructurée : 10 nouveaux graphiques scientifiques originaux (Matplotlib, Scikit-learn), données simulées, graines fixes. Les anciens visuels et crédits sont conservés.
+
+- Partie 1 enrichie : cinq nouvelles infographies SVG originales (cycle de préparation, disponibilité temporelle, audit qualité, vecteur de features, fit/transform). Exemples ferroviaires fictifs, conçus pour le cours.
