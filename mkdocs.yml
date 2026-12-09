@@ -154,4 +154,5 @@ extra_css:
 extra_javascript:
 - assets/javascript/mathjax.js
 - assets/javascript/pedagogy.js
+- assets/javascript/neural-core.js
 - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js

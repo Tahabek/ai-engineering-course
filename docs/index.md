@@ -14,7 +14,7 @@ hide:
 
 <p class="ap-brand"><span></span> AI ENGINEERING / KNOWLEDGE PLATFORM</p>
 
-<p class="ap-title">L'intelligence<br>artificielle,<br><em>côté ingénieur.</em></p>
+<p class="ap-title">AI Engineering.<br><em>From Data to<br>Intelligent Systems.</em></p>
 
 <p class="ap-intro">Comprendre ce qui se passe derrière les modèles. Relier la théorie à la pratique. Concevoir des systèmes intelligents qui fonctionnent dans le monde réel.</p>
 
@@ -26,16 +26,17 @@ hide:
 </div>
 </div>
 
-<div class="ap-visual" aria-hidden="true">
-<div class="ap-visual-caption"><span>SYSTEM ARCHITECTURE</span><span>AI / 001</span></div>
-<div class="ap-orbit ap-orbit-a"></div><div class="ap-orbit ap-orbit-b"></div><div class="ap-orbit ap-orbit-c"></div>
-<div class="ap-axis ap-axis-x"></div><div class="ap-axis ap-axis-y"></div>
-<div class="ap-core"><span>AI</span><small>ENGINEERING</small></div>
-<div class="ap-satellite ap-sat-data"><i></i> DATA</div>
-<div class="ap-satellite ap-sat-model"><i></i> MODELS</div>
-<div class="ap-satellite ap-sat-agent"><i></i> AGENTS</div>
-<div class="ap-satellite ap-sat-trust"><i></i> TRUST</div>
-<div class="ap-visual-footer"><span>FROM DATA</span><span>TO INTELLIGENT SYSTEMS</span></div>
+<div class="ap-visual ap-neural" aria-label="Exploration de l'écosystème IA">
+<div class="ap-visual-caption"><span><i class="ap-live-dot"></i> NEURAL CORE</span><span>3D / EXPLORER</span></div>
+<div class="ap-orbit ap-orbit-a" aria-hidden="true"></div><div class="ap-orbit ap-orbit-b" aria-hidden="true"></div><div class="ap-orbit ap-orbit-c" aria-hidden="true"></div>
+<div class="ap-axis ap-axis-x" aria-hidden="true"></div><div class="ap-axis ap-axis-y" aria-hidden="true"></div>
+<div class="ap-core" aria-hidden="true"><span>AI</span><small>ENGINEERING</small></div>
+<div class="ap-neural-stage" aria-hidden="true"></div>
+<a class="ap-satellite ap-sat-data" href="jour-01/" aria-label="Explorer Data et Machine Learning"><i></i> DATA <span>↗</span></a>
+<a class="ap-satellite ap-sat-model" href="jour-02/" aria-label="Explorer Deep Learning et IA générative"><i></i> MODELS <span>↗</span></a>
+<a class="ap-satellite ap-sat-agent" href="jour-03/" aria-label="Explorer Agentic AI et MLOps"><i></i> AGENTS <span>↗</span></a>
+<a class="ap-satellite ap-sat-trust" href="jour-04/" aria-label="Explorer Responsible AI et sécurité"><i></i> TRUST <span>↗</span></a>
+<div class="ap-visual-footer"><span class="ap-neural-hint">EXPLORE THE SYSTEM</span><button type="button" class="ap-neural-toggle" hidden aria-pressed="false">Pause</button></div>
 </div>
 </div>
 
