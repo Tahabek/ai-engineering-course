@@ -129,3 +129,51 @@ body.ae-projecting .md-typeset h1 {font-size:2rem;}
 @media(max-width:760px){.final-hero{grid-template-columns:1fr;gap:.75rem;}.final-art{width:100%;max-width:25rem;justify-self:center;}.final-title{font-size:clamp(2rem,7vw,3rem)!important;}.final-chip-svg{max-height:13rem;}.final-lab,.final-start{grid-template-columns:1fr;}}
 @media(max-width:580px){.md-typeset .final-grid{grid-template-columns:minmax(0,1fr);}.final-hero{padding:1rem;}.final-card-art{min-height:4.3rem;}.final-card-art svg{height:3.2rem;}.final-art-caption,.final-art-footer{font-size:.43rem;}.final-credit{font-size:.45rem!important;}}
 @media(prefers-reduced-motion:reduce){.ae-pulse,.ae-chip-float{animation:none!important;}.md-typeset .ae-final *{transition:none!important;}}
+
+
+/* Part 00 — visual foundations, scoped lesson components. */
+.anatomy-hero {display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:1rem;padding:clamp(1rem,3vw,1.8rem);border-radius:.65rem;background:radial-gradient(ellipse at 90% 30%,#234564,#0c192b 75%);color:#dce7f5;border:1px solid #334a63;margin:0 0 1rem;}
+.md-typeset .anatomy-kicker {color:#8de5d2;font-size:.57rem;letter-spacing:.11em;font-weight:800;margin:0 0 .6rem;}
+.md-typeset .anatomy-title {font-size:clamp(1.5rem,3vw,2.25rem);font-weight:800;line-height:1.13;letter-spacing:-.04em;color:#fff;margin:.2rem 0 .5rem;}
+.md-typeset .anatomy-lead {font-size:.77rem;line-height:1.65;color:#c7d7e9;margin:.3rem 0;}
+.anatomy-hero-art svg {width:100%;height:auto;display:block;}
+.anatomy-map {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--md-default-fg-color--lightest);border-radius:.5rem;margin:1rem 0;overflow:hidden;}
+.anatomy-map>div {padding:.6rem;min-width:0;}
+.anatomy-map>div+div {border-left:1px solid var(--md-default-fg-color--lightest);}
+.anatomy-map span,.anatomy-map small,.anatomy-map strong {display:block;}
+.anatomy-map span {font-weight:800;font-size:.57rem;color:var(--md-typeset-a-color);}
+.anatomy-map strong {font-size:.8rem;margin:.13rem 0;}
+.anatomy-map small {font-size:.61rem;color:var(--md-default-fg-color--light);}
+.anatomy-compare {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0;}
+.anatomy-panel {min-width:0;border:1px solid var(--md-default-fg-color--lightest);border-top:3px solid #4487c8;border-radius:.45rem;padding:.8rem;background:var(--md-code-bg-color);}
+.anatomy-panel:nth-child(2) {border-top-color:#159b8c;}
+.md-typeset .anatomy-tag {font-size:.57rem;font-weight:800;letter-spacing:.085em;color:var(--md-typeset-a-color);margin:0 0 .4rem;}
+.anatomy-lab {background:#0e1c2e;border:1px solid #36506c;border-radius:.6rem;padding:1rem;color:#d4e2f2;margin:1rem 0;}
+.anatomy-lab-head {display:flex;justify-content:space-between;gap:.4rem;font-size:.55rem;letter-spacing:.08em;font-weight:800;color:#9bd9dc;}
+.md-typeset .anatomy-lab-title {font-size:1.1rem;font-weight:750;color:#f5f8ff;margin:.55rem 0;}
+.anatomy-lab-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+.anatomy-lab-panel {min-width:0;border:1px solid #405776;background:#16273e;border-radius:.4rem;padding:.6rem;}
+.anatomy-lab-panel strong {display:block;font-size:.72rem;color:#f2f7ff;margin-bottom:.5rem;}
+.anatomy-lab-panel label {display:flex;align-items:center;justify-content:space-between;gap:.25rem;flex-wrap:wrap;font-size:.63rem;margin:.45rem 0;}
+.anatomy-lab input,.anatomy-lab select {background:#0c1929;color:#f3f8ff;border:1px solid #6884a2;border-radius:.25rem;padding:.25rem;font:inherit;min-height:1.5rem;}
+.anatomy-lab input {width:3.1rem;appearance:auto;}
+.anatomy-lab select {appearance:auto;max-width:100%;}
+.anatomy-lab button {font:inherit;font-size:.65rem;font-weight:700;background:#a6e8d9;color:#142938;border-radius:.25rem;padding:.4rem .55rem;cursor:pointer;margin:.35rem 0;min-height:1.65rem;}
+.anatomy-lab button:disabled {opacity:.45;cursor:not-allowed;}
+.anatomy-learned {display:flex;justify-content:space-between;align-items:center;gap:.3rem;font-size:.63rem;border-bottom:1px solid #405776;padding:.5rem 0;}
+.anatomy-learned output {font-weight:800;color:#a6e8d9;}
+.anatomy-lab [data-model-state],.anatomy-lab-foot {font-size:.62rem;color:#bed0e6;}
+.anatomy-prediction {text-align:center;padding:.3rem;}
+.anatomy-prediction output {display:block;font-size:1.7rem;font-weight:800;line-height:1.15;color:#a6e8d9;}
+.anatomy-prediction span {font-size:.62rem;color:#bed0e6;}
+.anatomy-lab-foot {display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
+.anatomy-lab-foot button {color:#d4e2f2;border:1px solid #6983a1;background:transparent;flex:none;}
+.anatomy-reflex {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:1rem 0;}
+.anatomy-reflex>div {border:1px solid var(--md-default-fg-color--lightest);border-radius:.4rem;padding:.7rem;min-width:0;}
+.anatomy-reflex p {margin:.3rem 0;}
+.anatomy-summary {display:flex;align-items:stretch;gap:.3rem;margin:1rem 0;}
+.anatomy-summary>div {flex:1;min-width:0;padding:.6rem;background:var(--md-code-bg-color);border:1px solid var(--md-default-fg-color--lightest);border-radius:.35rem;}
+.anatomy-summary strong,.anatomy-summary small {display:block;}
+.anatomy-summary strong {font-size:.74rem;}.anatomy-summary small {font-size:.59rem;}.anatomy-summary>i {align-self:center;color:var(--md-typeset-a-color);font-style:normal;}
+@media(max-width:850px){.anatomy-lab-grid{grid-template-columns:1fr;}.anatomy-lab-panel label{justify-content:flex-start;gap:.5rem;}}
+@media(max-width:600px){.anatomy-hero,.anatomy-compare,.anatomy-reflex{grid-template-columns:1fr;}.anatomy-hero-art{max-width:13rem;margin:auto;}.anatomy-map{grid-template-columns:repeat(2,minmax(0,1fr));}.anatomy-map>div:nth-child(3){border-left:0;}.anatomy-map>div:nth-child(n+3){border-top:1px solid var(--md-default-fg-color--lightest);}.anatomy-summary{flex-direction:column;}.anatomy-summary>i{transform:rotate(90deg);}.anatomy-lab-foot{flex-wrap:wrap;}}

@@ -1,9 +1,35 @@
 # Partie 0 — Anatomie de l’intelligence artificielle
 
-<div class="course-hero ae-day ae-day-1">
-<p class="course-kicker">JOUR 01 · PARTIE 00 · B4C9</p>
-<p class="course-heading">Comment une machine apprend-elle ?</p>
-<p>Du problème réel aux données, puis des données au modèle.</p>
+<div class="anatomy-hero" markdown="1">
+
+<div markdown="1">
+
+<p class="anatomy-kicker">FOUNDATIONS / 00 · JOUR 1</p>
+
+<p class="anatomy-title">Comment une machine<br>apprend-elle ?</p>
+
+<p class="anatomy-lead">Du problème réel à la prédiction : comprendre les mécanismes fondamentaux qui donnent naissance à un système d'intelligence artificielle.</p>
+
+</div>
+
+<div class="anatomy-hero-art" aria-hidden="true">
+<svg viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs><linearGradient id="anatomy-flow"><stop stop-color="#83a9ff"/><stop offset="1" stop-color="#83ead3"/></linearGradient></defs>
+<g stroke="#9eb8de" stroke-opacity=".25"><path d="M22 30H258M22 75H258M22 120H258M50 15V135M140 15V135M230 15V135" stroke-dasharray="3 5"/></g>
+<g stroke="url(#anatomy-flow)" stroke-width="1.5" opacity=".65"><path d="M43 40L140 35 237 55M43 40L140 75 237 55M43 75L140 35M43 75L140 75 237 95M43 75L140 115M43 110L140 75M43 110L140 115 237 95M140 115L237 55"/></g>
+<g fill="#83a9ff"><circle cx="43" cy="40" r="6"/><circle cx="43" cy="75" r="6"/><circle cx="43" cy="110" r="6"/></g><g fill="#b0bcff"><circle cx="140" cy="35" r="7"/><circle cx="140" cy="75" r="9"/><circle cx="140" cy="115" r="7"/></g><g fill="#83ead3"><circle cx="237" cy="55" r="8"/><circle cx="237" cy="95" r="8"/></g>
+<g font-family="system-ui,sans-serif" font-size="9" fill="#c0d0e7" text-anchor="middle" letter-spacing="1"><text x="43" y="146">DATA</text><text x="140" y="146">MODEL</text><text x="237" y="146">OUTPUT</text></g></svg>
+</div>
+
+</div>
+
+<div class="anatomy-map" markdown="1">
+
+<div><span>01</span><strong>Observer</strong><small>Problème et données</small></div>
+<div><span>02</span><strong>Apprendre</strong><small>Règles et modèles</small></div>
+<div><span>03</span><strong>Prédire</strong><small>Entraînement et inférence</small></div>
+<div><span>04</span><strong>Évaluer</strong><small>Généralisation et pipeline</small></div>
+
 </div>
 
 !!! info "Objectifs pédagogiques"
@@ -35,6 +61,46 @@ Ces deux problèmes utilisent des informations sur les trains, mais ne demandent
 
 ??? success "Proposition de réponse"
     Horaire prévu, gare, nombre d’arrêts, incidents déjà signalés, météo connue à 8 h, retards historiques. L’arrivée réelle du train n’est pas encore connue : elle ne peut pas servir d’entrée à cet instant.
+
+### Du besoin au problème mathématique
+
+<div class="anatomy-compare" markdown="1">
+
+<div class="anatomy-panel" markdown="1">
+
+<p class="anatomy-tag">CLASSIFICATION</p>
+
+**Une catégorie à prédire**
+
+Le retard dépassera-t-il 10 minutes ?
+
+$
+y\in\{0,1\}
+$
+
+Sortie possible : **oui** (1) ou **non** (0).
+
+</div>
+
+<div class="anatomy-panel" markdown="1">
+
+<p class="anatomy-tag">RÉGRESSION</p>
+
+**Une quantité à estimer**
+
+Combien de minutes de retard ?
+
+$
+y\in\mathbb{R}
+$
+
+Sortie possible : **15 minutes**.
+
+</div>
+
+</div>
+
+Le choix entre ces deux formulations dépend de la décision à prendre. Une classification peut déclencher une alerte, tandis qu'une régression permet d'estimer le temps disponible pour une correspondance.
 
 ## 2. Programmer des règles ou apprendre ?
 
@@ -73,6 +139,39 @@ print(retard_estime)  # 21.5
 
 !!! tip "L’idée essentielle"
     L’algorithme d’apprentissage est programmé par des humains. Ce qui change, c’est que certains paramètres ou règles du modèle sont déterminés à partir des données, plutôt qu’écrits manuellement. Un logiciel peut combiner les deux approches.
+
+### Expérience interactive — Construire votre premier modèle
+
+<div class="anatomy-lab" data-anatomy-lab>
+<div class="anatomy-lab-head"><span>LIVE EXPERIMENT / 01</span><span>DONNÉES FICTIVES</span></div>
+<p class="anatomy-lab-title">Entraînez un modèle en trois étapes.</p>
+<p>Modifiez les retards historiques. Entraînez le modèle, choisissez les caractéristiques d'un nouveau train puis lancez une prédiction.</p>
+<div class="anatomy-lab-grid">
+<div class="anatomy-lab-panel">
+<strong>01 · Données historiques</strong>
+<label>Train A · incident <input type="number" min="0" max="180" step="1" value="25" data-delay="a"> min</label>
+<label>Train B · aucun incident <input type="number" min="0" max="180" step="1" value="2" data-delay="b"> min</label>
+<label>Train C · incident <input type="number" min="0" max="180" step="1" value="18" data-delay="c"> min</label>
+<button type="button" data-train disabled>Entraîner le modèle</button>
+</div>
+<div class="anatomy-lab-panel">
+<strong>02 · Modèle appris</strong>
+<div class="anatomy-learned"><span>Avec incident</span><output data-mean="yes">—</output></div>
+<div class="anatomy-learned"><span>Sans incident</span><output data-mean="no">—</output></div>
+<p data-model-state role="status">En attente d'entraînement.</p>
+</div>
+<div class="anatomy-lab-panel">
+<strong>03 · Nouvelle observation</strong>
+<label>Incident signalé <select data-incident><option value="yes">Oui</option><option value="no">Non</option></select></label>
+<button type="button" data-predict disabled>Prédire le retard</button>
+<div class="anatomy-prediction"><output data-result aria-live="polite">—</output><span>minutes estimées</span></div>
+</div>
+</div>
+<div class="anatomy-lab-foot"><p data-explanation role="status">Le modèle ne connaît pas encore le retard réel du nouveau train.</p><button type="button" data-reset disabled>Réinitialiser</button></div>
+<noscript><p>Activez JavaScript pour manipuler cette expérience. Avec les valeurs initiales, les moyennes sont 21,5 min et 2 min.</p></noscript>
+</div>
+
+**À expérimenter :** entraînez le modèle, puis changez la valeur du train A sans réentraîner. Observez que la prédiction ne change pas. Réentraînez ensuite : le modèle prend en compte les nouvelles observations. Cette expérience distingue l'état appris des données qui servent à le construire.
 
 ## 3. Se repérer dans le paysage de l’IA
 
@@ -141,6 +240,34 @@ Si la valeur réelle est 18 min et la prédiction vaut 15 min, le résidu (conve
 </fieldset><button type="submit">Vérifier</button><button type="reset">Réessayer</button><p class="ae-feedback" role="status" aria-live="polite"></p>
 </form>
 
+### Une prédiction n'est pas une certitude
+
+<div class="anatomy-compare" markdown="1">
+
+<div class="anatomy-panel" markdown="1">
+
+<p class="anatomy-tag">ENTRAÎNEMENT</p>
+
+**Apprendre à partir du passé**
+
+Entrées historiques + cibles connues → algorithme d'apprentissage → état du modèle.
+
+</div>
+
+<div class="anatomy-panel" markdown="1">
+
+<p class="anatomy-tag">INFÉRENCE</p>
+
+**Appliquer le modèle au présent**
+
+Nouvelle observation → modèle déjà entraîné → estimation. La cible réelle ne sera connue que plus tard.
+
+</div>
+
+</div>
+
+Même si le modèle fournit une estimation de 15 minutes, le retard réel peut être différent. L'évaluation sur des observations inédites permet de quantifier les erreurs et de déterminer si le système est suffisamment fiable pour l'usage envisagé.
+
 ## 6. Le pipeline du Machine Learning
 
 ![Neuf étapes : définir, collecter, explorer, préparer, choisir, entraîner, évaluer, intégrer, surveiller](../../assets/diagrams/jour-01/anatomie/pipeline-ml.svg)
@@ -164,6 +291,36 @@ Dans le Jour 1, nous nous concentrons sur les étapes 1 à 7. Les étapes 8 et 9
 !!! info "Lien avec B4C9"
     Nous travaillons la démarche de collecte et de qualification des données, le choix, l’entraînement et l’évaluation du modèle en vue d’une intégration exploitable. Le respect du RGPD est une contrainte à prendre en compte dès la préparation des données.
 
+### Trois réflexes d'ingénieur
+
+<div class="anatomy-reflex" markdown="1">
+
+<div markdown="1">
+
+**Disponibilité**
+
+Une variable doit être connue au moment où le système produit la prédiction.
+
+</div>
+
+<div markdown="1">
+
+**Généralisation**
+
+Une bonne performance sur les exemples historiques ne garantit pas la qualité sur de nouveaux cas.
+
+</div>
+
+<div markdown="1">
+
+**Utilité**
+
+Un résultat doit répondre à une décision concrète, avec un niveau d'erreur acceptable pour cet usage.
+
+</div>
+
+</div>
+
 ## Vérifier sa compréhension
 
 Les questions suivantes sont formatives, sans note. Elles peuvent aussi servir à réviser après le cours.
@@ -183,6 +340,10 @@ Les questions suivantes sont formatives, sans note. Elles peuvent aussi servir �
 
 !!! success "À retenir"
     Un système d’apprentissage repose sur deux piliers : les données et le modèle. L’entraînement construit le modèle ; l’inférence l’utilise. La performance doit être évaluée avant l’intégration dans une application.
+
+### Synthèse visuelle
+
+<div class="anatomy-summary"><div><strong>Problème</strong><small>Quoi prédire ?</small></div><i aria-hidden="true">→</i><div><strong>Données</strong><small>Quoi observer ?</small></div><i aria-hidden="true">→</i><div><strong>Modèle</strong><small>Quoi apprendre ?</small></div><i aria-hidden="true">→</i><div><strong>Évaluation</strong><small>Peut-on lui faire confiance ?</small></div></div>
 
 Nous avons maintenant la carte du parcours. Avant de choisir un algorithme, nous allons nous concentrer sur le premier pilier : les données.
 
