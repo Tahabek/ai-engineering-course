@@ -6,191 +6,240 @@ hide:
 
 # AI Engineering
 
-<div class="ae-portal" markdown="1">
+<div class="ae-final" markdown="1">
 
-<div class="ap-compact ap-neural" markdown="1">
+<div class="final-hero" markdown="1">
 
-<div class="ap-compact-copy" markdown="1">
+<div class="final-hero-copy" markdown="1">
 
-<p class="ap-brand"><span></span> AI ENGINEERING / KNOWLEDGE PLATFORM</p>
+<p class="final-kicker"><span></span> AI ENGINEERING · KNOWLEDGE PLATFORM</p>
 
-<p class="ap-compact-title">AI Engineering<span>.</span></p>
+<p class="final-title">AI Engineering<span>.</span></p>
 
-<p class="ap-compact-subtitle">From Data to Intelligent Systems.</p>
+<p class="final-subtitle">From Data to Intelligent Systems.</p>
 
-<p class="ap-intro">Comprendre les modèles, explorer leurs architectures et concevoir des systèmes intelligents. Une approche scientifique, expérimentale et orientée ingénierie.</p>
+Comprendre les modèles. Maîtriser les architectures. Concevoir des systèmes intelligents fiables.
 
-<div class="ap-actions" markdown="1">
+<div class="final-actions" markdown="1">
 
-[Explorer les cours →](#explorer-les-domaines){ .ap-main-link }
-[Laboratoires interactifs ↗](laboratoires/index.md){ .ap-alt-link }
-
-</div>
-
-<p class="ap-compact-author">TAHA BEKBACHI <span>·</span> INGÉNIEUR IA &amp; DATA SCIENCE</p>
+[Explorer les cours →](#explorer-les-domaines){ .final-button }
+[Laboratoires interactifs ↗](laboratoires/index.md){ .final-text-button }
 
 </div>
 
-<div class="ap-compact-visual">
-<div class="ap-compact-caption"><span><i class="ap-live-dot"></i> INSIDE A NEURAL NETWORK</span><span>CONCEPT / 01</span></div>
-<div class="ap-compact-fallback"><svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true"><path d="M76 58l58 20v181l-58 -20z" fill="#86a9ff" fill-opacity=".06" stroke="#86a9ff" stroke-opacity=".35"/><path d="M206 58l58 20v181l-58 -20z" fill="#a6a4ff" fill-opacity=".06" stroke="#a6a4ff" stroke-opacity=".35"/><path d="M336 58l58 20v181l-58 -20z" fill="#80dacf" fill-opacity=".06" stroke="#80dacf" stroke-opacity=".35"/><path d="M466 58l58 20v181l-58 -20z" fill="#b1f1d8" fill-opacity=".06" stroke="#b1f1d8" stroke-opacity=".35"/><path d="M97 120C147 120,173 100,223 100" stroke="#86a9ff" stroke-opacity=".23"/><path d="M97 120C147 120,181 140,231 140" stroke="#86a9ff" stroke-opacity=".23"/><path d="M97 120C147 120,189 180,239 180" stroke="#86a9ff" stroke-opacity=".23"/><path d="M97 120C147 120,197 220,247 220" stroke="#86a9ff" stroke-opacity=".23"/><path d="M105 160C155 160,173 100,223 100" stroke="#86a9ff" stroke-opacity=".23"/><path d="M105 160C155 160,181 140,231 140" stroke="#86a9ff" stroke-opacity=".23"/><path d="M105 160C155 160,189 180,239 180" stroke="#86a9ff" stroke-opacity=".23"/><path d="M105 160C155 160,197 220,247 220" stroke="#86a9ff" stroke-opacity=".23"/><path d="M113 200C163 200,173 100,223 100" stroke="#86a9ff" stroke-opacity=".23"/><path d="M113 200C163 200,181 140,231 140" stroke="#86a9ff" stroke-opacity=".23"/><path d="M113 200C163 200,189 180,239 180" stroke="#86a9ff" stroke-opacity=".23"/><path d="M113 200C163 200,197 220,247 220" stroke="#86a9ff" stroke-opacity=".23"/><path d="M223 100C273 100,303 100,353 100" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M223 100C273 100,311 140,361 140" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M223 100C273 100,319 180,369 180" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M223 100C273 100,327 220,377 220" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M231 140C281 140,303 100,353 100" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M231 140C281 140,311 140,361 140" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M231 140C281 140,319 180,369 180" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M231 140C281 140,327 220,377 220" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M239 180C289 180,303 100,353 100" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M239 180C289 180,311 140,361 140" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M239 180C289 180,319 180,369 180" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M239 180C289 180,327 220,377 220" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M247 220C297 220,303 100,353 100" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M247 220C297 220,311 140,361 140" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M247 220C297 220,319 180,369 180" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M247 220C297 220,327 220,377 220" stroke="#a6a4ff" stroke-opacity=".23"/><path d="M353 100C403 100,437 120,487 120" stroke="#80dacf" stroke-opacity=".23"/><path d="M353 100C403 100,445 160,495 160" stroke="#80dacf" stroke-opacity=".23"/><path d="M353 100C403 100,453 200,503 200" stroke="#80dacf" stroke-opacity=".23"/><path d="M361 140C411 140,437 120,487 120" stroke="#80dacf" stroke-opacity=".23"/><path d="M361 140C411 140,445 160,495 160" stroke="#80dacf" stroke-opacity=".23"/><path d="M361 140C411 140,453 200,503 200" stroke="#80dacf" stroke-opacity=".23"/><path d="M369 180C419 180,437 120,487 120" stroke="#80dacf" stroke-opacity=".23"/><path d="M369 180C419 180,445 160,495 160" stroke="#80dacf" stroke-opacity=".23"/><path d="M369 180C419 180,453 200,503 200" stroke="#80dacf" stroke-opacity=".23"/><path d="M377 220C427 220,437 120,487 120" stroke="#80dacf" stroke-opacity=".23"/><path d="M377 220C427 220,445 160,495 160" stroke="#80dacf" stroke-opacity=".23"/><path d="M377 220C427 220,453 200,503 200" stroke="#80dacf" stroke-opacity=".23"/><circle cx="97" cy="120" r="12" fill="#86a9ff" fill-opacity=".09"/><circle cx="97" cy="120" r="4.3" fill="#86a9ff"/><circle cx="105" cy="160" r="12" fill="#86a9ff" fill-opacity=".09"/><circle cx="105" cy="160" r="4.3" fill="#86a9ff"/><circle cx="113" cy="200" r="12" fill="#86a9ff" fill-opacity=".09"/><circle cx="113" cy="200" r="4.3" fill="#86a9ff"/><circle cx="223" cy="100" r="12" fill="#a6a4ff" fill-opacity=".09"/><circle cx="223" cy="100" r="4.3" fill="#a6a4ff"/><circle cx="231" cy="140" r="12" fill="#a6a4ff" fill-opacity=".09"/><circle cx="231" cy="140" r="4.3" fill="#a6a4ff"/><circle cx="239" cy="180" r="12" fill="#a6a4ff" fill-opacity=".09"/><circle cx="239" cy="180" r="4.3" fill="#a6a4ff"/><circle cx="247" cy="220" r="12" fill="#a6a4ff" fill-opacity=".09"/><circle cx="247" cy="220" r="4.3" fill="#a6a4ff"/><circle cx="353" cy="100" r="12" fill="#80dacf" fill-opacity=".09"/><circle cx="353" cy="100" r="4.3" fill="#80dacf"/><circle cx="361" cy="140" r="12" fill="#80dacf" fill-opacity=".09"/><circle cx="361" cy="140" r="4.3" fill="#80dacf"/><circle cx="369" cy="180" r="12" fill="#80dacf" fill-opacity=".09"/><circle cx="369" cy="180" r="4.3" fill="#80dacf"/><circle cx="377" cy="220" r="12" fill="#80dacf" fill-opacity=".09"/><circle cx="377" cy="220" r="4.3" fill="#80dacf"/><circle cx="487" cy="120" r="12" fill="#b1f1d8" fill-opacity=".09"/><circle cx="487" cy="120" r="4.3" fill="#b1f1d8"/><circle cx="495" cy="160" r="12" fill="#b1f1d8" fill-opacity=".09"/><circle cx="495" cy="160" r="4.3" fill="#b1f1d8"/><circle cx="503" cy="200" r="12" fill="#b1f1d8" fill-opacity=".09"/><circle cx="503" cy="200" r="4.3" fill="#b1f1d8"/></svg></div>
-<div class="ap-neural-stage" aria-hidden="true"></div>
-<div class="ap-compact-labels" aria-hidden="true"><span><b>01</b> INPUT</span><span><b>02</b> FEATURES</span><span><b>03</b> HIDDEN</span><span><b>04</b> OUTPUT</span></div>
-<div class="ap-compact-footer"><span class="ap-neural-hint">SCHÉMA CONCEPTUEL · FLUX D'INFORMATION</span><button type="button" class="ap-neural-toggle" hidden aria-pressed="false">Pause</button></div>
-</div>
+<p class="final-credit">TAHA BEKBACHI · INGÉNIEUR IA &amp; DATA SCIENCE</p>
 
 </div>
 
-<div class="ap-strip" markdown="1">
-
-<span>**Comprendre.** Les principes scientifiques.</span>
-<span>**Expérimenter.** Le comportement des modèles.</span>
-<span>**Construire.** Des systèmes de bout en bout.</span>
-
+<div class="final-art">
+<div class="final-art-caption"><span><i></i> INTELLIGENCE IN MOTION</span><button type="button" class="final-motion" aria-pressed="false" hidden>Pause</button></div>
+<svg class="final-chip-svg" viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration isométrique animée d'une puce IA parcourue par des signaux de données">
+<defs>
+<linearGradient id="ae-chip-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#324b70"/><stop offset=".45" stop-color="#172b45"/><stop offset="1" stop-color="#0e2031"/></linearGradient>
+<linearGradient id="ae-chip-left" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#274465"/><stop offset="1" stop-color="#0b1628"/></linearGradient>
+<linearGradient id="ae-chip-right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b4660"/><stop offset="1" stop-color="#102231"/></linearGradient>
+<linearGradient id="ae-chip-die" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5e3ff"/><stop offset=".32" stop-color="#6995b8"/><stop offset=".65" stop-color="#26475e"/><stop offset="1" stop-color="#79e3d6"/></linearGradient>
+<radialGradient id="ae-chip-glow"><stop stop-color="#428fcb" stop-opacity=".24"/><stop offset="1" stop-color="#428fcb" stop-opacity="0"/></radialGradient>
+<filter id="ae-chip-light"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="320" cy="178" rx="262" ry="140" fill="url(#ae-chip-glow)"/>
+<g fill="none" stroke="#7195c4" stroke-opacity=".08"><path d="M-115 118l220 -112M-115 338l220 112"/><path d="M-72 140l220 -112M-72 316l220 112"/><path d="M-29 162l220 -112M-29 294l220 112"/><path d="M14 184l220 -112M14 272l220 112"/><path d="M57 206l220 -112M57 250l220 112"/><path d="M100 228l220 -112M100 228l220 112"/><path d="M143 250l220 -112M143 206l220 112"/><path d="M186 272l220 -112M186 184l220 112"/><path d="M229 294l220 -112M229 162l220 112"/><path d="M272 316l220 -112M272 140l220 112"/><path d="M315 338l220 -112M315 118l220 112"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 170H99L154 142H206L254 166" stroke="#78a9ff" opacity=".28" stroke-width="1.5"/><path class="ae-pulse" d="M18 170H99L154 142H206L254 166" pathLength="100" stroke="#78a9ff" stroke-width="2.4" style="--delay:0s;--speed:3.2s"/><path d="M10 214H95L165 178H215L254 194" stroke="#78a9ff" opacity=".28" stroke-width="1.5"/><path class="ae-pulse" d="M10 214H95L165 178H215L254 194" pathLength="100" stroke="#78a9ff" stroke-width="2.4" style="--delay:-0.62s;--speed:3.85s"/><path d="M70 282L155 239H202L258 211" stroke="#78a9ff" opacity=".28" stroke-width="1.5"/><path class="ae-pulse" d="M70 282L155 239H202L258 211" pathLength="100" stroke="#78a9ff" stroke-width="2.4" style="--delay:-1.24s;--speed:4.5s"/><path d="M112 80L187 118H239L277 140" stroke="#78a9ff" opacity=".28" stroke-width="1.5"/><path class="ae-pulse" d="M112 80L187 118H239L277 140" pathLength="100" stroke="#78a9ff" stroke-width="2.4" style="--delay:-1.8599999999999999s;--speed:3.2s"/><path d="M622 115H550L477 152H426L371 126" stroke="#68e9d8" opacity=".28" stroke-width="1.5"/><path class="ae-pulse" d="M622 115H550L477 152H426L371 126" pathLength="100" stroke="#68e9d8" stroke-width="2.4" style="--delay:-2.48s;--speed:3.85s"/><path d="M635 185H548L480 218H422L371 190" stroke="#68e9d8" opacity=".28" stroke-width="1.5"/><path class="ae-pulse" d="M635 185H548L480 218H422L371 190" pathLength="100" stroke="#68e9d8" stroke-width="2.4" style="--delay:-3.1s;--speed:4.5s"/><path d="M571 289L495 250H437L371 216" stroke="#68e9d8" opacity=".28" stroke-width="1.5"/><path class="ae-pulse" d="M571 289L495 250H437L371 216" pathLength="100" stroke="#68e9d8" stroke-width="2.4" style="--delay:-3.7199999999999998s;--speed:3.2s"/><path d="M530 62L467 95H410L369 117" stroke="#68e9d8" opacity=".28" stroke-width="1.5"/><path class="ae-pulse" d="M530 62L467 95H410L369 117" pathLength="100" stroke="#68e9d8" stroke-width="2.4" style="--delay:-4.34s;--speed:3.85s"/></g>
+<g class="ae-chip-float">
+<path d="M320 89L459 158 320 228 181 158Z" fill="#050c17" opacity=".8" transform="translate(0 26)"/>
+<path d="M181 143L320 212V237L181 168Z" fill="url(#ae-chip-left)" stroke="#527c9b" stroke-opacity=".55"/>
+<path d="M459 143L320 212V237L459 168Z" fill="url(#ae-chip-right)" stroke="#5da4b1" stroke-opacity=".5"/>
+<path d="M320 73L459 143 320 212 181 143Z" fill="url(#ae-chip-top)" stroke="#83a6ce" stroke-width="1.4"/>
+<path d="M320 84L437 143 320 201 203 143Z" fill="#102238" stroke="#6386ac" stroke-opacity=".55"/>
+<path d="M238 174l-20 10v7l20 -10z" fill="#8aadc9" opacity=".85"/><path d="M357 115l20 -10v7l-20 10z" fill="#80c7c7" opacity=".85"/><path d="M253 181.5l-20 10v7l20 -10z" fill="#8aadc9" opacity=".85"/><path d="M372 122.5l20 -10v7l-20 10z" fill="#80c7c7" opacity=".85"/><path d="M268 189l-20 10v7l20 -10z" fill="#8aadc9" opacity=".85"/><path d="M387 130l20 -10v7l-20 10z" fill="#80c7c7" opacity=".85"/><path d="M283 196.5l-20 10v7l20 -10z" fill="#8aadc9" opacity=".85"/><path d="M402 137.5l20 -10v7l-20 10z" fill="#80c7c7" opacity=".85"/><path d="M298 204l-20 10v7l20 -10z" fill="#8aadc9" opacity=".85"/><path d="M417 145l20 -10v7l-20 10z" fill="#80c7c7" opacity=".85"/><path d="M313 211.5l-20 10v7l20 -10z" fill="#8aadc9" opacity=".85"/><path d="M432 152.5l20 -10v7l-20 10z" fill="#80c7c7" opacity=".85"/><path d="M328 219l-20 10v7l20 -10z" fill="#8aadc9" opacity=".85"/><path d="M447 160l20 -10v7l-20 10z" fill="#80c7c7" opacity=".85"/><path d="M343 226.5l-20 10v7l20 -10z" fill="#8aadc9" opacity=".85"/><path d="M462 167.5l20 -10v7l-20 10z" fill="#80c7c7" opacity=".85"/>
+<path d="M320 102L402 143 320 184 238 143Z" fill="#0b192c" stroke="#7eaad1" stroke-opacity=".7"/>
+<path d="M320 100L393 136 320 173 247 136Z" fill="url(#ae-chip-die)" stroke="#bce8f9" stroke-width="1.1"/>
+<path d="M247 136L320 173V181L247 144Z" fill="#243f58"/><path d="M393 136L320 173V181L393 144Z" fill="#32666c"/>
+<g transform="translate(320 136) matrix(1 .5 -1 .5 0 0)">
+<rect x="-45" y="-45" width="90" height="90" rx="7" fill="#142d47" stroke="#96d7dc" stroke-width="1.5"/>
+<rect x="-38" y="-38" width="76" height="76" rx="4" fill="#203d57" stroke="#91b9d1" stroke-opacity=".7"/>
+<text x="0" y="13" fill="#f3f9ff" font-family="system-ui,sans-serif" font-size="35" font-weight="800" text-anchor="middle" letter-spacing="-2">AI</text>
+<path d="M-30 -26h13m34 0h13M-30 26h13m34 0h13" stroke="#7ee7d6" stroke-width="2"/>
+</g>
+<path d="M320 237L459 168M181 168L320 237" stroke="#7ce7d7" opacity=".6" stroke-width="1.3"/>
+<circle cx="320" cy="237" r="2" fill="#b9fff0" filter="url(#ae-chip-light)"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="10" letter-spacing="2" fill="#a5bdd6"><text x="20" y="155">DATA</text><text x="620" y="100" text-anchor="end">INTELLIGENCE</text></g>
+</svg>
+<div class="final-art-footer"><span>INPUT / COMPUTE / OUTPUT</span><span>CONCEPTUAL VISUAL</span></div>
+</div>
 </div>
 
-<div class="ap-section-head" markdown="1">
+<div class="final-section" markdown="1">
 
-<p class="ap-label">01 / KNOWLEDGE BASE</p>
+<p class="final-eyebrow">01 / KNOWLEDGE BASE</p>
 
 ## Explorer les domaines
 
-Une approche de l'IA par ses fondations, ses architectures et ses usages.
+Des fondamentaux scientifiques aux systèmes intelligents en production.
 
 </div>
 
-<div class="grid cards ap-domains" markdown="1">
+<div class="final-grid" markdown="1">
 
--   <span class="ap-domain-no">01 / FOUNDATIONS</span>
+<div class="final-card" markdown="1">
 
-    <span class="ap-symbol ap-symbol-data" aria-hidden="true">▦</span>
+<div class="final-card-art" style="--art:#72d8ff" aria-hidden="true"><span>01 / FOUNDATIONS</span><svg viewBox="0 0 210 140" xmlns="http://www.w3.org/2000/svg"><path d="M22 104L54 77 86 91 118 42 150 62 182 24" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="currentColor"><circle cx="22" cy="104" r="4"/><circle cx="54" cy="77" r="4"/><circle cx="86" cy="91" r="4"/><circle cx="118" cy="42" r="4"/><circle cx="150" cy="62" r="4"/><circle cx="182" cy="24" r="4"/></g><path d="M22 119V20M22 119H194" fill="none" stroke="currentColor" opacity=".3"/></svg></div>
 
-    ### Data & Machine Learning
+<div class="final-card-body" markdown="1">
 
-    Des données à la prédiction : représentation, apprentissage, optimisation et généralisation.
+### Data & Machine Learning
 
-    <span class="ap-topics">DATA PIPELINES · SUPERVISED LEARNING · METRICS</span>
+Des données à la prédiction : représentation, apprentissage, optimisation et généralisation.
 
-    [Ingénierie des données](jour-01/01-data-engineering/index.md) · [Machine Learning](jour-01/02-machine-learning/index.md)
+<div class="final-card-topics" markdown="1">
 
-    [Explorer le domaine ↗](jour-01/index.md){ .ap-domain-link }
-
--   <span class="ap-domain-no">02 / GENERATIVE SYSTEMS</span>
-
-    <span class="ap-symbol ap-symbol-gen" aria-hidden="true">✳</span>
-
-    ### Deep Learning & Generative AI
-
-    Des réseaux de neurones aux modèles génératifs et aux systèmes enrichis par la connaissance.
-
-    <span class="ap-topics">NEURAL NETWORKS · TRANSFORMERS · LLM · RAG</span>
-
-    [Deep Learning](jour-02/03-deep-learning/index.md) · [LLM Engineering](jour-02/05-llm-engineering/index.md) · [RAG](jour-02/06-rag/index.md)
-
-    [Explorer le domaine ↗](jour-02/index.md){ .ap-domain-link }
-
--   <span class="ap-domain-no">03 / INTELLIGENT SYSTEMS</span>
-
-    <span class="ap-symbol ap-symbol-agent" aria-hidden="true">⌘</span>
-
-    ### Agentic AI & Production
-
-    Des modèles aux systèmes capables d'utiliser des outils, de coordonner des agents et de s'intégrer en production.
-
-    <span class="ap-topics">AGENTS · MULTI-AGENT SYSTEMS · MLOPS</span>
-
-    [Agentic AI](jour-03/07-agentic-ai/index.md) · [Multi-agents](jour-03/08-multi-agents/index.md) · [MLOps](jour-03/10-mlops/index.md)
-
-    [Explorer le domaine ↗](jour-03/index.md){ .ap-domain-link }
-
--   <span class="ap-domain-no">04 / TRUSTWORTHY AI</span>
-
-    <span class="ap-symbol ap-symbol-trust" aria-hidden="true">◎</span>
-
-    ### Responsible AI & Security
-
-    Évaluer la fiabilité, comprendre les décisions, maîtriser les risques et créer de la valeur.
-
-    <span class="ap-topics">EXPLAINABILITY · SECURITY · GOVERNANCE</span>
-
-    [Explicabilité](jour-04/11-explicabilite/index.md) · [Sécurité](jour-04/12-securite/index.md) · [Réglementation](jour-04/13-reglementation/index.md)
-
-    [Explorer le domaine ↗](jour-04/index.md){ .ap-domain-link }
+[Ingénierie des données](jour-01/01-data-engineering/index.md) · [Machine Learning](jour-01/02-machine-learning/index.md)
 
 </div>
 
-<div class="ap-section-head" markdown="1">
+[Explorer le domaine →](jour-01/index.md){ .final-card-link }
 
-<p class="ap-label">02 / EXPERIMENTATION</p>
+</div>
+</div>
 
-## Le laboratoire de l'ingénieur
+<div class="final-card" markdown="1">
 
-Une autre façon d'apprendre : observer, modifier, mesurer et expliquer.
+<div class="final-card-art" style="--art:#b9a2ff" aria-hidden="true"><span>02 / GENERATIVE SYSTEMS</span><svg viewBox="0 0 210 140" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" fill="none" opacity=".45"><path d="M35 44L105 25 174 47M35 44L105 70 174 47M35 96L105 115 174 47M35 96L105 70 174 93M35 44L105 115 174 93M35 96L105 25 174 93"/></g><g fill="currentColor"><circle cx="35" cy="44" r="7"/><circle cx="35" cy="96" r="7"/><circle cx="105" cy="25" r="6"/><circle cx="105" cy="70" r="9"/><circle cx="105" cy="115" r="6"/><circle cx="174" cy="47" r="7"/><circle cx="174" cy="93" r="7"/></g></svg></div>
+
+<div class="final-card-body" markdown="1">
+
+### Deep Learning & Generative AI
+
+Des réseaux de neurones aux modèles génératifs et aux systèmes enrichis par la connaissance.
+
+<div class="final-card-topics" markdown="1">
+
+[Deep Learning](jour-02/03-deep-learning/index.md) · [LLM Engineering](jour-02/05-llm-engineering/index.md) · [RAG](jour-02/06-rag/index.md)
 
 </div>
 
-<div class="ap-lab" markdown="1">
+[Explorer le domaine →](jour-02/index.md){ .final-card-link }
 
-<div class="ap-lab-copy" markdown="1">
+</div>
+</div>
 
-<p class="ap-label">INTERACTIVE PLAYGROUND</p>
+<div class="final-card" markdown="1">
 
-### La théorie prend vie.
+<div class="final-card-art" style="--art:#6ce4cc" aria-hidden="true"><span>03 / INTELLIGENT SYSTEMS</span><svg viewBox="0 0 210 140" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" fill="none" stroke-width="1.5"><path d="M105 69L43 28M105 69L167 28M105 69L43 112M105 69L167 112"/><rect x="22" y="12" width="42" height="32" rx="6"/><rect x="146" y="12" width="42" height="32" rx="6"/><rect x="22" y="96" width="42" height="32" rx="6"/><rect x="146" y="96" width="42" height="32" rx="6"/></g><rect x="84" y="48" width="42" height="42" rx="9" fill="currentColor"/><circle cx="105" cy="69" r="8" fill="#13243a"/></svg></div>
 
-Explorez la descente de gradient, la régression et les comportements des algorithmes de Machine Learning à travers des expériences interactives.
+<div class="final-card-body" markdown="1">
 
-[Accéder au laboratoire ↗](laboratoires/index.md){ .ap-main-link }
+### Agentic AI & Production
+
+Des modèles aux systèmes capables d'utiliser des outils, de coordonner des agents et de s'intégrer en production.
+
+<div class="final-card-topics" markdown="1">
+
+[Agentic AI](jour-03/07-agentic-ai/index.md) · [Multi-agents](jour-03/08-multi-agents/index.md) · [MLOps](jour-03/10-mlops/index.md)
 
 </div>
 
-<div class="ap-chart" aria-hidden="true">
-<div class="ap-chart-heading"><span>MODEL / LEARNING DYNAMICS</span><span>ILLUSTRATION</span></div>
-<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" fill="none">
-<path d="M25 15V125H285M25 40H285M25 68H285M25 96H285M75 15V125M125 15V125M175 15V125M225 15V125M275 15V125" stroke="#93a7c2" stroke-opacity=".22"/>
-<path d="M30 28C65 32 65 75 110 86S183 111 275 114" stroke="#67e8d5" stroke-width="3" stroke-linecap="round"/>
-<path d="M30 52C70 55 95 92 135 97S218 120 275 120" stroke="#8495ff" stroke-width="2" stroke-dasharray="5 5"/>
-<circle cx="110" cy="86" r="4" fill="#67e8d5"/><circle cx="275" cy="114" r="4" fill="#67e8d5"/>
-</svg>
-<div class="ap-chart-heading"><span>LOSS ↓</span><span>ITERATIONS →</span></div>
+[Explorer le domaine →](jour-03/index.md){ .final-card-link }
+
+</div>
+</div>
+
+<div class="final-card" markdown="1">
+
+<div class="final-card-art" style="--art:#f1c88c" aria-hidden="true"><span>04 / TRUSTWORTHY AI</span><svg viewBox="0 0 210 140" xmlns="http://www.w3.org/2000/svg"><path d="M105 12L152 31V68C152 92 128 117 105 130C82 117 58 92 58 68V31Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity=".09"/><path d="M84 70L99 86 128 51" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="105" cy="70" r="52" stroke="currentColor" stroke-opacity=".23" stroke-dasharray="3 7" fill="none"/></svg></div>
+
+<div class="final-card-body" markdown="1">
+
+### Responsible AI & Security
+
+Évaluer la fiabilité, comprendre les décisions, maîtriser les risques et créer de la valeur.
+
+<div class="final-card-topics" markdown="1">
+
+[Explicabilité](jour-04/11-explicabilite/index.md) · [Sécurité](jour-04/12-securite/index.md) · [Réglementation](jour-04/13-reglementation/index.md)
+
+</div>
+
+[Explorer le domaine →](jour-04/index.md){ .final-card-link }
+
+</div>
 </div>
 
 </div>
 
-<div class="grid cards ap-resources" markdown="1">
+<div class="final-section" markdown="1">
 
--   <span class="ap-label">APPLIED ENGINEERING</span>
+<p class="final-eyebrow">02 / EXPERIMENTATION</p>
 
-    ### Projet Rail Intelligence
-
-    Un cas d'application proposé, de la donnée ferroviaire au système intelligent.
-
-    [Découvrir le projet →](projet/index.md)
-
--   <span class="ap-label">LEARNING RESOURCES</span>
-
-    ### Bibliothèque technique
-
-    Références, glossaire et formulaire pour approfondir les concepts.
-
-    [Explorer les ressources →](ressources/index.md)
+## La théorie prend vie
 
 </div>
 
-<div class="ap-guide" markdown="1">
+<div class="final-lab" markdown="1">
 
 <div markdown="1">
 
-<p class="ap-label">03 / START HERE</p>
+<p class="final-eyebrow">INTERACTIVE PLAYGROUND</p>
 
-### Prêt à explorer ?
+### Le laboratoire de l'ingénieur
 
-Retrouvez la méthode de travail, les prérequis et le programme détaillé.
+Visualisez la régression, la descente de gradient et le comportement des algorithmes. Manipulez les paramètres et testez vos hypothèses.
 
-[Bien démarrer ↗](introduction/bien-demarrer.md){ .ap-main-link }
+[Accéder aux laboratoires ↗](laboratoires/index.md){ .final-button }
 
 </div>
 
-<div class="ap-guide-links" markdown="1">
+<div class="final-lab-art" aria-hidden="true">
+<svg viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M20 15V120H285M20 42H285M20 68H285M20 94H285M70 15V120M120 15V120M170 15V120M220 15V120M270 15V120" stroke="#a1bddc" stroke-opacity=".16"/><path d="M26 26C65 32 67 72 112 86S183 111 275 114" stroke="#78e5d2" stroke-width="2.6"/><path d="M26 51C70 55 95 92 135 97S218 120 275 120" stroke="#879bfb" stroke-width="2" stroke-dasharray="4 5"/><circle cx="112" cy="86" r="4" fill="#78e5d2"/><circle cx="275" cy="114" r="4" fill="#78e5d2"/></svg>
+<span>LOSS ↓ <i></i> ITERATIONS →</span>
+</div>
+
+</div>
+
+<div class="final-grid final-small-grid" markdown="1">
+
+<div class="final-resource" markdown="1">
+
+<p class="final-eyebrow">APPLIED ENGINEERING</p>
+
+### Projet Rail Intelligence
+
+Un cas d'application proposé, de la donnée ferroviaire au système intelligent.
+
+[Découvrir le projet →](projet/index.md)
+
+</div>
+
+<div class="final-resource" markdown="1">
+
+<p class="final-eyebrow">LEARNING RESOURCES</p>
+
+### Bibliothèque technique
+
+Références, glossaire et formulaire pour approfondir les concepts.
+
+[Explorer les ressources →](ressources/index.md)
+
+</div>
+
+</div>
+
+<div class="final-start" markdown="1">
+
+<div markdown="1">
+
+<p class="final-eyebrow">03 / START HERE</p>
+
+### Commencer le parcours
+
+Retrouvez les prérequis, la méthode de travail et le programme.
+
+[Bien démarrer →](introduction/bien-demarrer.md){ .final-button }
+
+</div>
+
+<div class="final-start-links" markdown="1">
 
 - [Programme et objectifs](introduction/programme.md)
 - [Installation des outils](introduction/installation.md)
@@ -200,21 +249,14 @@ Retrouvez la méthode de travail, les prérequis et le programme détaillé.
 </div>
 </div>
 
-<div class="ap-author" markdown="1">
+<div class="final-author" markdown="1">
 
-<div markdown="1">
-
-<p class="ap-label">DESIGNED &amp; TAUGHT BY</p>
-
-**Taha Bekbachi**  
-Ingénieur IA &amp; Data Science
-
-</div>
+**Taha Bekbachi** · Ingénieur IA &amp; Data Science
 
 [À propos de l'auteur ↗](introduction/enseignant.md)
 
 </div>
 
-<p class="ap-disclaimer">Plateforme pédagogique en développement. Certains contenus et travaux pratiques restent à compléter ; le projet et les modalités d'évaluation restent à valider avec l'équipe pédagogique.</p>
+<p class="final-note">Plateforme pédagogique en développement. Certains contenus et travaux pratiques restent à compléter ; le projet et les modalités d'évaluation restent à valider avec l'équipe pédagogique.</p>
 
 </div>
