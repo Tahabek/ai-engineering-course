@@ -1,0 +1,52 @@
+[
+  {
+    "question": "Où consulter le retard annoncé du train ?",
+    "relevant": [
+      "D01"
+    ]
+  },
+  {
+    "question": "Un billet Flex est-il échangeable avant le départ ?",
+    "relevant": [
+      "D02"
+    ]
+  },
+  {
+    "question": "Comment demander le remboursement d'un train supprimé ?",
+    "relevant": [
+      "D03"
+    ]
+  },
+  {
+    "question": "Que faire pour une correspondance manquée ?",
+    "relevant": [
+      "D04"
+    ]
+  },
+  {
+    "question": "Comment signaler un objet oublié ?",
+    "relevant": [
+      "D05"
+    ]
+  },
+  {
+    "question": "Où demander une assistance en gare ?",
+    "relevant": [
+      "D06"
+    ]
+  },
+  {
+    "question": "Où sont annoncés les travaux sur la ligne ?",
+    "relevant": [
+      "D07"
+    ]
+  },
+  {
+    "question": "Quel est le numéro de téléphone du service ?",
+    "relevant": []
+  },
+  {
+    "question": "Quelle est la météo actuelle à Laval ?",
+    "relevant": []
+  }
+]

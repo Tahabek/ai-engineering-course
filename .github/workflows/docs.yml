@@ -12,6 +12,14 @@ on:
       - 'docs/jour-01/index.md'
       - 'docs/jour-01/tp1/index.md'
       - 'docs/jour-01/tp2/**'
+      - 'docs/jour-02/**'
+      - 'docs/assets/diagrams/jour-02/**'
+      - 'docs/assets/downloads/jour-02/**'
+      - 'docs/assets/javascript/jour-02.js'
+      - 'docs/assets/stylesheets/course.css'
+      - 'docs/index.md'
+      - 'docs/introduction/programme.md'
+      - 'scripts/prepare_tp3.py'
       - 'docs/assets/downloads/jour-01/tp2/**'
       - 'docs/projet/**'
       - 'docs/jour-01/02-machine-learning/index.md'
@@ -41,6 +49,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python scripts/prepare_tp1.py
       - run: python scripts/prepare_tp2.py
+      - run: python scripts/prepare_tp3.py
       - run: python scripts/check_structure.py
       - run: python scripts/check_tp1.py
       - run: zensical build --clean --strict

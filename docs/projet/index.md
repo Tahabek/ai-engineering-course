@@ -112,7 +112,7 @@ Les exemples sont des pistes : validez le besoin, l'accessibilité des données 
 | Journée | Jalon du binôme |
 |---|---|
 | J1 | Cadrer le besoin, choisir les données, préparer le pipeline, expérimenter un premier modèle et définir les métriques |
-| J2 | Définir l'intégration logicielle ; ajouter une brique générative ou un RAG si le besoin le justifie |
+| J2 | [Définir l'intégration logicielle](integration.md) ; ajouter une brique générative ou un RAG si le besoin le justifie |
 | J3 | Construire l'interface et l'API, connecter le modèle, tester et prévoir le suivi |
 | J4 | Vérifier les risques et les limites, expliquer la valeur métier, finaliser la documentation et présenter le produit |
 

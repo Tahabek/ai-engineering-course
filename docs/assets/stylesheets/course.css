@@ -247,3 +247,25 @@ body.ae-projecting .md-typeset h1 {font-size:2rem;}
 .de-history-table th:last-child,.de-history-table td:last-child {border-right:0!important;}
 .de-history-table tbody tr:last-child>* {border-bottom:0!important;}
 .de-history-table [class*="de-cell-"] code {color:inherit!important;background:transparent!important;}
+
+/* Jour 2 : illustrations et laboratoires pédagogiques, compatibles mobile et thèmes. */
+.md-typeset .j2-lab{border:1px solid var(--md-default-fg-color--lightest);border-radius:.65rem;background:var(--md-code-bg-color);padding:clamp(.65rem,2vw,1.15rem);margin:1rem 0;}
+.md-typeset .j2-lab h3{margin:.1rem 0 .45rem;font-weight:750;}
+.md-typeset .j2-lab label{display:block;font-weight:650;margin:.7rem 0;font-size:.8rem;}
+.j2-lab input[type=range]{display:block;width:100%;margin:.45rem 0;accent-color:#287dbb;min-height:26px;}
+.j2-lab output{font-variant-numeric:tabular-nums;}
+.j2-bar-row{display:grid;grid-template-columns:4.5rem minmax(0,1fr) 3.3rem;gap:.45rem;align-items:center;margin:.45rem 0;font-size:.75rem;}
+.j2-bar-track{height:1.15rem;background:#8396aa25;border-radius:.2rem;overflow:hidden;}
+.j2-bar-track div{height:100%;background:#437fc8;transition:width .14s linear;}
+.j2-bar-row:nth-of-type(even) .j2-bar-track div{background:#159b8c;}
+.j2-result{font-weight:650;font-size:.75rem;}
+.j2-vector svg{display:block;width:min(100%,440px);margin:auto;height:auto;}
+.j2-token-example{display:flex;flex-wrap:wrap;gap:.35rem;background:#102035;padding:.8rem;border-radius:.45rem;}
+.j2-token-example span{padding:.35rem .5rem;border-radius:.2rem;color:#eaf3ff;background:#26527a;font:600 .85rem monospace;white-space:pre;}
+.j2-token-example span:nth-child(3n){background:#205f58}.j2-token-example span:nth-child(3n+2){background:#514675}
+.j2-chunk-view{overflow:auto;padding:.35rem 0;}
+.j2-chunk-row{display:grid;grid-template-columns:4rem repeat(12,minmax(1.2rem,1fr));gap:.15rem;min-width:330px;margin:.2rem 0;align-items:center;font-size:.62rem;}
+.j2-chunk-row span{text-align:center;border-radius:.15rem;padding:.3rem 0;background:#94a3b820;color:var(--md-default-fg-color--light);}
+.j2-chunk-row span.active{background:#216ab6;color:white;}
+.j2-chunk-row span.overlap{background:#087f82;color:white;}
+@media(prefers-reduced-motion:reduce){.j2-bar-track div{transition:none}}

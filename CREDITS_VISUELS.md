@@ -28,3 +28,8 @@ Ajouter les futures images externes ici avant intégration. Les dépendances tie
 ## Jour 1 · TP1
 
 - CSV ferroviaire entièrement synthétique (720 trajets uniques et 12 doublons), notebook de départ, vérificateur et trois schémas originaux ; exemples non issus d'un opérateur réel. Graphiques EDA calculés sur le CSV fourni.
+
+## Jour 2 · IA générative et RAG
+
+- `docs/assets/diagrams/jour-02/` : neuf illustrations SVG originales, exemples fictifs, création pédagogique pour AI Engineering.
+- `docs/assets/javascript/jour-02.js` : simulations originales de température, similarité cosinus et chunking, calculs locaux sans collecte.

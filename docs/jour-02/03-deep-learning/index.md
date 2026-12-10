@@ -1,10 +1,63 @@
-# Deep Learning
+# 03 · Modèles pré-entraînés
 
-!!! note "Plan — à rédiger"
-    Ce chapitre est réservé dans le sommaire. Son contenu détaillé, ses exemples et ses exercices restent à produire.
+<div class="de-hero" markdown="1">
 
-## Notions prévues
+<p class="de-kicker">JOUR 02 / PARTIE 03 · B4C9</p>
 
-- Neurone, activation, réseau
-- Propagation avant et rétropropagation
-- Modèles pré-entraînés et Hugging Face
+<p class="de-title">03 · Modèles pré-entraînés</p>
+
+<p class="de-lead">Exploiter des poids déjà appris plutôt que recommencer l'entraînement.</p>
+
+</div>
+
+## 1. Pourquoi partir d'un modèle existant ?
+
+Au Jour 1, nous avons entraîné des modèles à partir d'un dataset ferroviaire. Si nous voulons analyser un avis en français, il serait coûteux de collecter puis d'annoter des millions de phrases. Un modèle pré-entraîné dispose déjà de représentations utiles. Nous devons néanmoins vérifier qu'il correspond au besoin.
+
+
+![Pré-entraînement, adaptation et inférence](../../assets/diagrams/jour-02/modeles.svg)
+
+*Pré-entraînement, adaptation et inférence — illustration originale, données d'exemple fictives.*
+
+## 2. Trois façons de travailler
+
+| Approche | Poids du modèle | Exemple |
+|---|---|---|
+| Inférence | Inchangés | Classer un avis voyageur |
+| Fine-tuning | Ajustés sur des exemples ciblés | Adapter un classifieur aux catégories du support |
+| Entraînement initial | Appris depuis le début | Construire un modèle sur un grand corpus |
+
+Le transfer learning consiste à réutiliser ce qui a été appris ailleurs. Le fine-tuning en est une modalité. L'inférence seule ne modifie pas les poids. Le RAG apporte un contexte externe sans modifier les poids.
+
+## 3. Parcours
+<div class="de-grid" markdown="1">
+
+<div class="de-card" markdown="1">
+
+### 03.1 · Apprendre ou réutiliser ?
+
+Comparer les approches et décider selon le besoin.
+
+[Explorer](neurones.md)
+
+</div>
+
+<div class="de-card" markdown="1">
+
+### 03.2 · Hugging Face
+
+Lire une Model Card et exécuter un pipeline.
+
+[Explorer](hugging-face.md)
+
+</div>
+
+</div>
+
+
+## Vérifier sa compréhension
+
+??? question "Un modèle qui lit un PDF dans son prompt apprend-il de nouveaux poids ?"
+    Non : il utilise un contexte pendant l'inférence. Les paramètres restent inchangés.
+
+[Continuer →](neurones.md){ .md-button .md-button--primary }

@@ -109,13 +109,13 @@ Des données à la prédiction : représentation, apprentissage, optimisation et
 
 <div class="final-card-body" markdown="1">
 
-### Deep Learning & Generative AI
+### Generative AI & LLM Engineering
 
 Des réseaux de neurones aux modèles génératifs et aux systèmes enrichis par la connaissance.
 
 <div class="final-card-topics" markdown="1">
 
-[Deep Learning](jour-02/03-deep-learning/index.md) · [LLM Engineering](jour-02/05-llm-engineering/index.md) · [RAG](jour-02/06-rag/index.md)
+[Modèles pré-entraînés](jour-02/03-deep-learning/index.md) · [LLM Engineering](jour-02/05-llm-engineering/index.md) · [RAG](jour-02/06-rag/index.md)
 
 </div>
 

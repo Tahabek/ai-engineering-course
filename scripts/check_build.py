@@ -87,3 +87,16 @@ for forbidden in ['Barème indicatif', 'Durée indicative', 'Temps cible']:
 assert 'Projet personnel' in (site/'projet/index.html').read_text(encoding='utf-8')
 assert (site/'projet/cadrage/index.html').is_file() and (site/'projet/soutenance/index.html').is_file()
 print('TP2 et projet personnel : pages et quatre téléchargements vérifiés.')
+
+# Jour 2 : contrôle des liens de téléchargement et des laboratoires publiés.
+tp3 = (site/'jour-02/tp3/index.html').read_text(encoding='utf-8')
+assert 'Construire un assistant documentaire RAG' in tp3
+p3 = TP1Links(); p3.feed(tp3)
+for name in ['TP3_Rail_Intelligence_Etudiant.zip','TP3_Rail_Intelligence.ipynb','corpus.json','questions.json','rail_rag.py','requirements.txt','requirements_optionnel.txt','LISEZ_MOI.txt']:
+    assert name in p3.downloads and unquote(urlsplit(p3.downloads[name]).path).endswith('/'+name), name
+    assert (site/'assets/downloads/jour-02/tp3'/name).is_file(), name
+for path, marker in [('04-generative-ai/generation','data-j2="temperature"'),('04-generative-ai/embeddings','data-j2="cosine"'),('06-rag/pipeline','data-j2="chunks"')]:
+    assert marker in (site/'jour-02'/path/'index.html').read_text(encoding='utf-8'), path
+assert (site/'assets/javascript/jour-02.js').is_file()
+assert (site/'projet/integration/index.html').is_file()
+print('Jour 2 : cours, trois simulations et huit téléchargements compilés.')

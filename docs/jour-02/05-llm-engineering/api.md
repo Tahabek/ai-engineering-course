@@ -1,8 +1,127 @@
-# API et sorties structurées
+# 05.1 · Utiliser une API LLM
 
-!!! note "Chapitre à rédiger"
-    Cette page définit uniquement le périmètre du futur cours.
+<div class="de-hero" markdown="1">
 
-**Notions prévues :** API, prompts, JSON, function calling, gestion des erreurs.
+<p class="de-kicker">JOUR 02 / PARTIE 05 · B4C9</p>
 
-[Retour au chapitre](index.md)
+<p class="de-title">05.1 · Utiliser une API LLM</p>
+
+<p class="de-lead">Comprendre la requête, la réponse et la frontière entre frontend et backend.</p>
+
+</div>
+
+## 1. Anatomie d'une requête
+
+Une requête comporte un modèle, une entrée (messages ou texte), éventuellement des instructions et des paramètres. Les trois fournisseurs ne partagent pas nécessairement les mêmes noms d'arguments ni les mêmes limites. Le backend conserve la clé dans une variable d'environnement et renvoie seulement le résultat utile au frontend.
+
+| Élément | Rôle |
+|---|---|
+| Modèle | Identifiant disponible sur le compte |
+| Instructions | Comportement souhaité |
+| Entrée | Question ou données autorisées |
+| Budget de sortie | Limite de génération selon l'API |
+| Réponse | Texte, éléments structurés, appels d'outils et usage |
+
+## 2. OpenAI — Responses API
+
+
+
+```bash
+python -m pip install openai
+```
+
+
+
+
+```python
+import os
+from openai import OpenAI
+
+# Configurer OPENAI_API_KEY et OPENAI_MODEL côté serveur.
+client = OpenAI(timeout=30.0, max_retries=1)
+response = client.responses.create(
+    model=os.environ["OPENAI_MODEL"],
+    instructions="Reformule en français, sans ajouter de fait.",
+    input="Train RI-42 : retard annoncé de 20 minutes.",
+    max_output_tokens=200
+)
+print(response.output_text)
+```
+
+
+## 3. Anthropic — Messages API
+
+
+
+```bash
+python -m pip install anthropic
+```
+
+
+
+
+```python
+import os
+from anthropic import Anthropic
+
+client = Anthropic()
+r = client.messages.create(
+    model=os.environ["ANTHROPIC_MODEL"],
+    max_tokens=200,
+    system="Reformule sans ajouter de fait.",
+    messages=[{"role":"user","content":"Train RI-42 : retard de 20 minutes."}]
+)
+print("".join(b.text for b in r.content if b.type == "text"))
+```
+
+
+## 4. Mistral — Chat Completions
+
+
+
+```bash
+python -m pip install mistralai
+```
+
+
+
+
+```python
+import os
+from mistralai import Mistral
+
+client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
+r = client.chat.complete(
+    model=os.environ["MISTRAL_MODEL"],
+    messages=[{"role":"system","content":"Reformule sans ajouter de fait."},
+              {"role":"user","content":"Train RI-42 : retard de 20 minutes."}],
+    max_tokens=200
+)
+print(r.choices[0].message.content)
+```
+
+
+Ces appels sont des alternatives, pas des dépendances cumulatives. Choisissez un fournisseur et renseignez un identifiant de modèle accessible. Le texte de sortie varie ; vérifiez qu'il ne transforme pas le fait fourni.
+
+## 5. Erreurs et intégration
+
+| Cas | Traitement |
+|---|---|
+| 401/403 | Vérifier les droits et la clé côté serveur |
+| 429 | Limiter le débit ; retries bornés avec backoff |
+| Timeout ou 5xx | Réessayer si approprié, afficher une erreur claire |
+| Réponse vide ou incomplète | Ne pas afficher un résultat inventé |
+
+N'affichez pas les clés ni les entrées sensibles dans les journaux. Le streaming améliore l'affichage progressif, mais ne supprime pas les coûts et ne dispense pas de valider la réponse.
+
+## Références officielles
+
+[OpenAI Responses API](https://developers.openai.com/api/reference/python/resources/responses/methods/create) · [Anthropic Messages](https://docs.anthropic.com/en/api/messages) · [Mistral Chat](https://docs.mistral.ai/api/endpoint/chat)
+
+
+## Vérifier sa compréhension
+
+??? question "Pourquoi ne faut-il pas placer la clé API dans le JavaScript du navigateur ?"
+    Le code et ses requêtes sont inspectables par l'utilisateur ; la clé doit rester côté serveur.
+
+[Continuer →](prompts.md){ .md-button .md-button--primary }

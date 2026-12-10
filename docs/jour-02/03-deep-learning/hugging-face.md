@@ -1,8 +1,68 @@
-# Modèles pré-entraînés
+# 03.2 · Hugging Face : du Hub au code
 
-!!! note "Chapitre à rédiger"
-    Cette page définit uniquement le périmètre du futur cours.
+<div class="de-hero" markdown="1">
 
-**Notions prévues :** Hugging Face, inférence, limites.
+<p class="de-kicker">JOUR 02 / PARTIE 03 · B4C9</p>
 
-[Retour au chapitre](index.md)
+<p class="de-title">03.2 · Hugging Face : du Hub au code</p>
+
+<p class="de-lead">Choisir un modèle, comprendre son contrat et exécuter une première inférence.</p>
+
+</div>
+
+## 1. Découvrir le Hub
+
+[Hugging Face Hub](https://huggingface.co/models) catalogue des modèles, datasets et espaces de démonstration. La Model Card décrit le modèle, sa tâche, ses usages, ses limites et sa licence. Vérifiez aussi l'identité de l'auteur, les fichiers, la révision, le coût mémoire et les langues.
+
+## 2. Un modèle concret
+
+Nous utilisons pour la démonstration [nlptown/bert-base-multilingual-uncased-sentiment](https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment). Il a été adapté à des avis produits en plusieurs langues, dont le français, avec des classes de 1 à 5 étoiles. Les avis ferroviaires constituent un autre domaine : c'est un exemple d'inférence, pas une validation métier.
+
+## 3. Pipeline Transformers
+
+
+
+```bash
+python -m pip install transformers torch
+```
+
+
+
+
+```python
+from transformers import pipeline
+
+analyse = pipeline(
+    "text-classification",
+    model="nlptown/bert-base-multilingual-uncased-sentiment",
+    device=-1  # CPU
+)
+avis = ["Trajet confortable, personnel aimable.",
+        "Train supprimé et aucune information."]
+for texte, sortie in zip(avis, analyse(avis, truncation=True)):
+    print(texte, sortie["label"], round(sortie["score"], 3))
+```
+
+
+Au premier lancement, les poids sont téléchargés. Le pipeline tokenize le texte, lance le modèle puis convertit les scores en labels. Les résultats exacts dépendent de la version et du modèle ; exécutez le code pour les observer.
+
+## 4. Tester avant d'intégrer
+
+| Entrée de test | Ce qu'on vérifie |
+|---|---|
+| « Excellent voyage » | Exemple clairement positif |
+| « Très mauvais service » | Exemple clairement négatif |
+| « Super, encore deux heures de retard… » | Ironie |
+| « Bien mais très cher » | Avis mixte |
+| Texte vide | Rejet par l'application |
+
+!!! warning "Précautions"
+    Ne chargez pas de code distant non vérifié. Respectez la licence, les droits sur les données et le matériel disponible. Pour une intégration stable, épinglez une révision du modèle après validation. Les données d'un utilisateur ne doivent pas être envoyées à un service externe sans cadre approprié.
+
+
+## Vérifier sa compréhension
+
+??? question "Le pipeline Hugging Face réentraîne-t-il le modèle à chaque phrase ?"
+    Non : il réalise une inférence à partir des poids chargés.
+
+[Continuer →](../04-generative-ai/index.md){ .md-button .md-button--primary }

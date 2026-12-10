@@ -58,20 +58,30 @@ nav:
   - TP2 — Construire les modèles: jour-01/tp2/index.md
 - Jour 2:
   - Vue d’ensemble: jour-02/index.md
-  - 03 · Deep Learning:
-    - Vue d’ensemble: jour-02/03-deep-learning/index.md
-    - Neurones et réseaux: jour-02/03-deep-learning/neurones.md
-    - Modèles pré-entraînés: jour-02/03-deep-learning/hugging-face.md
+  - 03 · Modèles pré-entraînés:
+    - Introduction: jour-02/03-deep-learning/index.md
+    - Pré-entraînement, adaptation et inférence: jour-02/03-deep-learning/neurones.md
+    - Hugging Face: jour-02/03-deep-learning/hugging-face.md
   - 04 · IA générative:
-    - Vue d’ensemble: jour-02/04-generative-ai/index.md
-    - LLM et Transformers: jour-02/04-generative-ai/transformers.md
+    - Introduction: jour-02/04-generative-ai/index.md
+    - Tokenisation: jour-02/04-generative-ai/tokens.md
+    - Embeddings: jour-02/04-generative-ai/embeddings.md
+    - Transformers et attention: jour-02/04-generative-ai/transformers.md
+    - Génération: jour-02/04-generative-ai/generation.md
   - 05 · LLM Engineering:
-    - Vue d’ensemble: jour-02/05-llm-engineering/index.md
-    - API et sorties structurées: jour-02/05-llm-engineering/api.md
-  - 06 · RAG:
-    - Vue d’ensemble: jour-02/06-rag/index.md
-    - Pipeline RAG: jour-02/06-rag/pipeline.md
+    - Introduction: jour-02/05-llm-engineering/index.md
+    - API LLM: jour-02/05-llm-engineering/api.md
+    - Prompt Engineering: jour-02/05-llm-engineering/prompts.md
+    - Structured Outputs: jour-02/05-llm-engineering/structured.md
+    - Function Calling: jour-02/05-llm-engineering/tools.md
+  - 06 · RAG Engineering:
+    - Introduction: jour-02/06-rag/index.md
+    - Documents et chunking: jour-02/06-rag/pipeline.md
+    - Bases vectorielles et recherche: jour-02/06-rag/vecteurs.md
+    - Orchestration: jour-02/06-rag/orchestration.md
+    - Évaluation: jour-02/06-rag/evaluation.md
   - TP3 — Assistant documentaire: jour-02/tp3/index.md
+  - Projet personnel — Jalon 2: projet/integration.md
 - Jour 3:
   - Vue d’ensemble: jour-03/index.md
   - 07 · Agentic AI:
@@ -157,4 +167,5 @@ extra_javascript:
 - assets/javascript/mathjax.js
 - assets/javascript/pedagogy.js
 - assets/javascript/neural-core.js
+- assets/javascript/jour-02.js
 - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js

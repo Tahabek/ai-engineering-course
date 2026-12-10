@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D01",
+    "title": "Retards et information",
+    "version": "simulation-v1",
+    "text": "Le service fictif Rail Intelligence affiche le retard annoncé sur la page du trajet. En cas de retard, consulter la fiche du train et la dernière heure estimée. Si une cause n'est pas publiée, elle reste inconnue."
+  },
+  {
+    "id": "D02",
+    "title": "Billet et échange",
+    "version": "simulation-v1",
+    "text": "Pour un billet fictif Flex, un échange est possible avant le départ prévu depuis la rubrique Mes voyages. Les billets Eco du scénario ne sont pas échangeables. Ces règles appartiennent uniquement au jeu de documents pédagogique."
+  },
+  {
+    "id": "D03",
+    "title": "Remboursement",
+    "version": "simulation-v1",
+    "text": "Dans cette simulation, une suppression de train ouvre une demande de remboursement via la rubrique Assistance. Joindre la référence du billet fictif. Le délai indicatif de traitement est de cinq jours ouvrés. Aucune règle réelle de transport n'est représentée."
+  },
+  {
+    "id": "D04",
+    "title": "Correspondance",
+    "version": "simulation-v1",
+    "text": "En cas de correspondance manquée dans le scénario, présenter la référence du voyage au guichet fictif. L'équipe propose le prochain trajet disponible si une place existe. Ne pas promettre de départ précis sans vérifier les disponibilités."
+  },
+  {
+    "id": "D05",
+    "title": "Bagages",
+    "version": "simulation-v1",
+    "text": "Le service simulé accepte un bagage principal et un petit sac par voyageur. Les objets oubliés doivent être signalés au formulaire Objets trouvés avec la date et le numéro de trajet. Ne pas transmettre de données personnelles dans le chatbot pédagogique."
+  },
+  {
+    "id": "D06",
+    "title": "Accessibilité",
+    "version": "simulation-v1",
+    "text": "Le dispositif fictif Access Rail permet de demander une assistance en gare via la rubrique Accessibilité. Indiquer la gare et le trajet du scénario. Une demande n'est confirmée qu'après la réponse du service."
+  },
+  {
+    "id": "D07",
+    "title": "Travaux",
+    "version": "simulation-v1",
+    "text": "Les travaux fictifs sont annoncés sur la fiche de la ligne. Les horaires prévus peuvent changer. Le voyageur doit vérifier la version datée de l'information avant le départ ; aucune donnée temps réel n'est disponible ici."
+  },
+  {
+    "id": "D08",
+    "title": "Règles de l'assistant",
+    "version": "simulation-v1",
+    "text": "L'assistant Rail Intelligence est une démonstration et non un service de transport réel. Il s'appuie exclusivement sur ces documents simulés. Il indique quand une information est absente et ne traite aucune réservation ni transaction."
+  }
+]

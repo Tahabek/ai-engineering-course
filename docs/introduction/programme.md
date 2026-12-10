@@ -5,7 +5,7 @@ Quatre journées de sept heures. Le parcours alterne explications, démonstratio
 | Journée | Objectif | Thèmes |
 |---|---|---|
 | [Jour 1](../jour-01/index.md) | Construire un modèle prédictif | Anatomie IA, Data Engineering, Machine Learning, évaluation |
-| [Jour 2](../jour-02/index.md) | Intégrer une fonctionnalité générative | Deep Learning, Hugging Face, LLM, API, RAG |
+| [Jour 2](../jour-02/index.md) | Intégrer une fonctionnalité générative | Modèles pré-entraînés, Hugging Face, LLM, API, RAG |
 | [Jour 3](../jour-03/index.md) | Déployer une fonctionnalité intelligente | Agents, multi-agents, développement assisté, FastAPI, monitoring |
 | [Jour 4](../jour-04/index.md) | Justifier et sécuriser la solution | Biais, LIME/SHAP, sécurité, RGPD, AI Act, ROI |
 

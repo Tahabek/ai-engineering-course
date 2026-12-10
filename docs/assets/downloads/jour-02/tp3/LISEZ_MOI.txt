@@ -1,0 +1,13 @@
+TP3 — Rail Intelligence Assistant
+Corpus et règles 100 % fictifs, sans lien avec les conditions réelles d'un transporteur.
+Python 3.10+ recommandé. Décompresser le ZIP dans un même dossier.
+python -m pip install -r requirements.txt
+jupyter lab
+Ouvrir TP3_Rail_Intelligence.ipynb. Compléter uniquement les cellules À COMPLÉTER.
+Le parcours local TF-IDF + Chroma + LangChain fonctionne après installation sans clé ni téléchargement de modèle. TF-IDF est une baseline lexicale ; la restitution locale cite des extraits et n'est pas une génération LLM.
+Pour les embeddings sémantiques et une génération réelle :
+python -m pip install -r requirements_optionnel.txt
+Configurer le mode semantic dans le notebook (téléchargement du modèle Hugging Face).
+Configurer OPENAI_API_KEY et OPENAI_MODEL côté serveur / terminal, puis GENERATION_LLM=True uniquement si un appel API est autorisé (coûts possibles).
+Ne jamais insérer une clé dans le notebook. Ne pas envoyer de données privées.
+Les sorties de contrôle sont pédagogiques, sans notation.
