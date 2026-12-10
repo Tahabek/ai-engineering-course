@@ -5,9 +5,9 @@ root=Path(__file__).resolve().parents[1]
 folder=root/'docs/assets/downloads/jour-01/tp1'
 # TP1 v2 : vérifier les sept fichiers originaux, le CSV et le notebook.
 import zipfile
-archive = folder/'TP1_Rail_Intelligence_Etudiant.zip'
+archive = folder/'TP1_Rail_Intelligence_75min_Etudiant.zip'
 if archive.is_file():
-    assert hashlib.sha256(archive.read_bytes()).hexdigest() == 'a14eec3cef526750cffe18df0c3b5c997539463ce70af87d0914515bb64d329d'
+    assert hashlib.sha256(archive.read_bytes()).hexdigest() == 'f82ced487488e47aa0a5790ca78daf9c0aadcca5eaa03dc00ccc76e9d3de88f8'
     with zipfile.ZipFile(archive) as z:
         mapping = {'TP1_Rail_Intelligence.ipynb':'TP1_Rail_Intelligence.ipynb',
                    'railway_raw.csv':'railway_raw.csv','autocorrection.py':'autocorrection.py',
@@ -24,12 +24,16 @@ if archive.is_file():
     assert len({r['trajet_id'] for r in rows}) == 10000
     nb = json.loads((folder/'TP1_Rail_Intelligence.ipynb').read_text(encoding='utf-8'))
     assert nb['nbformat'] == 4 and len(nb['cells']) == 71
+    assert sum('raise NotImplementedError' in ''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'code') == 11, 'Nombre de cellules à compléter inattendu'
+    assert all(not c.get('outputs') and c.get('execution_count') is None for c in nb['cells'] if c['cell_type']=='code'), 'Notebook étudiant préexécuté'
+    spec = json.loads((folder/'controles.json').read_text(encoding='utf-8'))
+    assert len(spec['frames']) + len(spec['objects']) == 27
     for cell in nb['cells']:
         if cell['cell_type'] == 'code':
             ast.parse(''.join(cell['source']))
     ast.parse((folder/'autocorrection.py').read_text(encoding='utf-8'))
     json.loads((folder/'controles.json').read_text(encoding='utf-8'))
-    print('TP1 v2 : 7 fichiers identiques au ZIP, 10 300 lignes, 25 variables et 71 cellules vérifiées.')
+    print('TP1 v2 : 7 fichiers identiques au ZIP, 10 300 lignes, 25 variables, 71 cellules, 11 TODO et 27 contrôles vérifiés.')
     raise SystemExit(0)
 
 raw=folder/'railway_tp1_raw.csv'

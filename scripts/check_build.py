@@ -32,9 +32,9 @@ assert 'Plan — à rédiger' not in tp, 'TP1: ancien contenu'
 parser = TP1Links()
 parser.feed(tp)
 from urllib.parse import urlsplit, unquote
-if (root/'docs/assets/downloads/jour-01/tp1/TP1_Rail_Intelligence_Etudiant.zip').is_file():
-    assert '10 300' in tp and '27' in tp, 'TP1 v2 : contenu incomplet'
-    expected_downloads = ['TP1_Rail_Intelligence_Etudiant.zip','TP1_Rail_Intelligence.ipynb','railway_raw.csv','autocorrection.py','controles.json','dictionnaire.txt','requirements.txt','LISEZ_MOI.txt']
+if (root/'docs/assets/downloads/jour-01/tp1/TP1_Rail_Intelligence_75min_Etudiant.zip').is_file():
+    assert '10 300' in tp and '27' in tp and '75 min' in tp and '11 exercices' in tp, 'TP1 guidé : contenu incomplet'
+    expected_downloads = ['TP1_Rail_Intelligence_75min_Etudiant.zip','TP1_Rail_Intelligence.ipynb','railway_raw.csv','autocorrection.py','controles.json','dictionnaire.txt','requirements.txt','LISEZ_MOI.txt']
 else:
     expected_downloads = ['railway_tp1_raw.csv', 'TP1_Rail_Intelligence.ipynb', 'verifier_tp1.py', 'requirements_tp1.txt']
 for name in expected_downloads:

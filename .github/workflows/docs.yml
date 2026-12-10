@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'docs/assets/downloads/jour-01/tp1/TP1_Rail_Intelligence_Etudiant.zip'
+      - 'docs/assets/downloads/jour-01/tp1/TP1_Rail_Intelligence_75min_Etudiant.zip'
 permissions:
   contents: read
   pages: write

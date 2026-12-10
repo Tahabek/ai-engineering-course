@@ -6,6 +6,19 @@
 <p>Comprendre → expérimenter → appliquer</p>
 </div>
 
+## Organisation de la journée — 7 heures
+
+| Activité | Durée indicative |
+|---|---:|
+| Anatomie de l'IA et Data Engineering | 1 h 30 |
+| TP1 — Rail Intelligence (commun) | 1 h 15 |
+| Machine Learning | 1 h |
+| TP2 — Machine Learning (commun) | 1 h 15 |
+| Projet personnel en binôme | 2 h |
+| **Total** | **7 h** |
+
+Les TP communs servent à expérimenter. Le projet personnel est une application propre à chaque binôme ; le premier jalon est le choix du sujet, du besoin métier, du dataset et des fonctionnalités IA. Les ressources détaillées du cours restent disponibles pour approfondir.
+
 ## Objectifs pédagogiques
 
 - Identifier les grandes familles d’IA et de ML.
