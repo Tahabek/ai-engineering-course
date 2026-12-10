@@ -16,9 +16,15 @@ Le planner propose un plan : une liste d'étapes, avec leurs objectifs et dépen
 
 **Exemple :** préparer un compte rendu de trajet nécessite de consulter le retard, retrouver la procédure, puis assembler les résultats. Ici, l'ordre général est connu à l'avance.
 
-![Planification, exécution et possibilité de réviser le plan](../../assets/diagrams/jour-03/plan.svg)
+### Schéma de référence publié
 
-*Le plan est préparé avant l'exécution. En cas d'échec, il peut être révisé et validé à nouveau.*
+<div style="background:#fff;border:1px solid #d5dce5;border-radius:10px;padding:12px;margin:12px 0;text-align:center;">
+<a href="https://www.langchain.com/blog/planning-agents" target="_blank" rel="noopener noreferrer"><img src="https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbb030c588d5fac7b85a9b_plan-and-execute.png" alt="Illustration de référence du pattern Plan-and-Execute publiée par LangChain" style="display:block;max-width:100%;height:auto;margin:auto;" loading="lazy" referrerpolicy="no-referrer"></a>
+</div>
+
+*Source : The LangChain Team, Plan-and-Execute Agents, 13 février 2024. [Consulter la publication originale](https://www.langchain.com/blog/planning-agents) · [Ouvrir l'image originale](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69cbb030c588d5fac7b85a9b_plan-and-execute.png).*
+
+**Comment lire le schéma ?** Le planner construit un plan composé d'étapes. L'executor réalise une étape en utilisant les outils disponibles. La replanification décide si le résultat suffit pour terminer ou si le plan doit être mis à jour. C'est cette séparation entre planification et exécution qui distingue le pattern de ReAct.
 
 ## 2. Exemple Python
 

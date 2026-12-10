@@ -19,9 +19,15 @@
 | Contrôle | Vérifier les champs et références | Statut |
 | Superviseur | Coordonner et synthétiser | Réponse contrôlée |
 
-![Superviseur et agents spécialisés](../../assets/diagrams/jour-03/superviseur.svg)
+### Schéma de référence publié
 
-*Les branches représentent des responsabilités, pas une obligation de paralléliser.*
+<div style="background:#fff;border:1px solid #d5dce5;border-radius:10px;padding:12px;margin:12px 0;text-align:center;">
+<a href="https://github.com/langchain-ai/langgraph-supervisor-py" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/langchain-ai/langgraph-supervisor-py/main/static/img/supervisor.png" alt="Figure LangGraph : superviseur, agents spécialisés, délégation et retour du résultat" style="display:block;max-width:100%;height:auto;margin:auto;" loading="lazy" referrerpolicy="no-referrer"></a>
+</div>
+
+*Source : LangChain, Inc., LangGraph Multi-Agent Supervisor, illustration du dépôt MIT (architecture de référence ; dépôt archivé en 2026). [Consulter la publication originale](https://github.com/langchain-ai/langgraph-supervisor-py) · [Ouvrir l'image originale](https://raw.githubusercontent.com/langchain-ai/langgraph-supervisor-py/main/static/img/supervisor.png).*
+
+**Comment lire le schéma ?** À gauche, le superviseur est relié à deux spécialistes, recherche et calcul. À droite, le superviseur transmet une tâche à un agent (handoff), puis récupère son résultat (agent output). Le zoom montre qu'un spécialiste peut lui-même utiliser un LLM et des outils. Le schéma illustre le pattern, pas une obligation d'utiliser cette ancienne bibliothèque.
 
 ## 2. Démonstration locale
 

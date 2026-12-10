@@ -16,9 +16,15 @@ ReAct associe décision et action : au lieu de choisir toutes les opérations à
 
 **Exemple :** un voyageur demande si son train est fortement retardé. Le système consulte le retard. Si celui-ci est supérieur ou égal à 15 minutes, il peut consulter une procédure fictive ; sinon il répond avec la seule mesure.
 
-![Boucle ReAct avec retour de l'observation](../../assets/diagrams/jour-03/react.svg)
+### Schéma de référence publié
 
-*La prochaine action dépend du résultat précédent. Le runtime limite les tours et valide les outils.*
+<div style="background:#fff;border:1px solid #d5dce5;border-radius:10px;padding:12px;margin:12px 0;text-align:center;">
+<a href="https://react-lm.github.io/" target="_blank" rel="noopener noreferrer"><img src="https://react-lm.github.io/files/diagram.png" alt="Figure originale ReAct : Reason Only, Act Only et ReAct combinant les deux boucles" style="display:block;max-width:100%;height:auto;margin:auto;" loading="lazy" referrerpolicy="no-referrer"></a>
+</div>
+
+*Source : Shunyu Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (ICLR 2023), site officiel des auteurs. [Consulter la publication originale](https://react-lm.github.io/) · [Ouvrir l'image originale](https://react-lm.github.io/files/diagram.png).*
+
+**Comment lire le schéma ?** LM signifie Language Model (modèle de langage) et Env signifie environnement. À gauche, le modèle raisonne sans consulter d'outil. Au centre, les actions donnent lieu à des observations. À droite, ReAct combine les deux : le modèle s'appuie sur les observations de l'environnement pour orienter ses prochaines actions. Les traces de raisonnement représentées dans l'article décrivent le protocole de recherche historique ; une application moderne peut conserver uniquement les actions, résultats et états nécessaires.
 
 ## 2. Exemple Python sans clé API
 

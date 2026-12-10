@@ -16,9 +16,15 @@ Imaginez une application qui doit estimer un retard, retrouver une procédure do
 
 Un agent spécialisé dispose d'un objectif, d'un contexte et d'outils adaptés. Une simple collection de fonctions Python n'est pas automatiquement un système multi-agents ; le rôle de décision du modèle compte.
 
-![Architecture superviseur et spécialistes](../../assets/diagrams/jour-03/superviseur.svg)
+### Schéma de référence publié
 
-*Le superviseur distribue les missions puis rassemble les résultats. Chaque spécialiste doit avoir un contrat clair.*
+<div style="background:#fff;border:1px solid #d5dce5;border-radius:10px;padding:12px;margin:12px 0;text-align:center;">
+<a href="https://github.com/langchain-ai/langgraph-supervisor-py" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/langchain-ai/langgraph-supervisor-py/main/static/img/supervisor.png" alt="Figure LangGraph : superviseur, agents spécialisés, délégation et retour du résultat" style="display:block;max-width:100%;height:auto;margin:auto;" loading="lazy" referrerpolicy="no-referrer"></a>
+</div>
+
+*Source : LangChain, Inc., LangGraph Multi-Agent Supervisor, illustration du dépôt MIT (architecture de référence ; dépôt archivé en 2026). [Consulter la publication originale](https://github.com/langchain-ai/langgraph-supervisor-py) · [Ouvrir l'image originale](https://raw.githubusercontent.com/langchain-ai/langgraph-supervisor-py/main/static/img/supervisor.png).*
+
+**Comment lire le schéma ?** À gauche, le superviseur est relié à deux spécialistes, recherche et calcul. À droite, le superviseur transmet une tâche à un agent (handoff), puis récupère son résultat (agent output). Le zoom montre qu'un spécialiste peut lui-même utiliser un LLM et des outils. Le schéma illustre le pattern, pas une obligation d'utiliser cette ancienne bibliothèque.
 
 ## 2. Pattern 3 — Supervisor / Orchestrator-Workers
 

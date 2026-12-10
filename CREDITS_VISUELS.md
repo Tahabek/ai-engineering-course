@@ -39,3 +39,13 @@ Ajouter les futures images externes ici avant intégration. Les dépendances tie
 ## Jour 3 · Agentic AI & MLOps
 
 - `docs/assets/diagrams/jour-03/` : dix SVG originaux créés pour le cours ; architectures et données fictives, exemples illustratifs.
+
+### Figures de référence externes (Jour 3)
+
+Les figures des trois patterns sont affichées depuis les sources d'origine, sans téléchargement ni copie dans le dépôt. Les illustrations pédagogiques SVG précédentes restent dans les ressources locales mais ne sont plus les figures principales des trois patterns.
+
+- ReAct : Shunyu Yao et al., ICLR 2023, https://react-lm.github.io/files/diagram.png ; source https://react-lm.github.io/. Aucun droit de redistribution distinct n'a été vérifié.
+- Plan-and-Execute : The LangChain Team, 13 février 2024, https://www.langchain.com/blog/planning-agents ; image liée depuis l'article. Aucun droit de redistribution distinct n'a été vérifié.
+- Superviseur : LangChain, Inc., https://github.com/langchain-ai/langgraph-supervisor-py/blob/main/static/img/supervisor.png ; licence du dépôt MIT, https://github.com/langchain-ai/langgraph-supervisor-py/blob/main/LICENSE. Illustration historique, pas une recommandation du package archivé.
+
+Les liens vers les publications restent disponibles si un hébergeur externe ne délivre plus son image. Les explications françaises sont rédigées pour le cours.
