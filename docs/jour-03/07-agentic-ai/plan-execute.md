@@ -46,7 +46,8 @@ if len(plan) > 5 or any(p not in outils for p in plan):
 
 # Exécuter dans l'ordre ; une exception arrête le traitement.
 for etape in plan:
-    etat[etape] = outils[etape](etat)
+    fonction = outils[etape]
+    etat[etape] = fonction(etat)
     print(etape, ":", etat[etape])
 ```
 
