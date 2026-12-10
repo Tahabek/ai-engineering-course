@@ -38,9 +38,13 @@ Les TP communs servent à expérimenter. Le projet personnel est une application
 
 -   **04 · [TP2 — Construire les modèles](tp2/index.md)**
 
-    Baseline
+    TP disponible · Régression, classification, clustering et modèles exportables
+
+-   **05 · [Projet personnel — Jalon 1](../projet/cadrage.md)**
+
+    Choisir le sujet, les données, la fonctionnalité et les métriques
 
 </div>
 
-!!! info "État du contenu"
-    Les parties 0 et 1 sont rédigées. La partie 2 et le TP1 sont rédigés ; le TP2 reste en préparation.
+!!! tip "Transposer les acquis"
+    Après les deux TP communs, commencez le projet personnel avec votre binôme. Réutilisez les méthodes du Jour 1 sur votre propre problème.

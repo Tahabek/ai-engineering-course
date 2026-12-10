@@ -73,3 +73,17 @@ rendered = CleaningTables()
 rendered.feed(cleaning)
 assert rendered.tables == 10 and rendered.colored >= 60
 print(f'Nettoyage : {rendered.tables} tableaux formatés et {rendered.colored} cellules colorées dans le HTML compilé.')
+
+
+# TP2 : vérifier les téléchargements, le notebook et le guide de projet.
+tp2 = (site/'jour-01/tp2/index.html').read_text(encoding='utf-8')
+assert 'Des données préparées aux modèles prédictifs' in tp2 and 'Plan — à rédiger' not in tp2
+p2 = TP1Links(); p2.feed(tp2)
+for name in ['TP2_Rail_Intelligence_Etudiant.zip','TP2_Rail_Intelligence.ipynb','requirements.txt','LISEZ_MOI.txt']:
+    assert name in p2.downloads and unquote(urlsplit(p2.downloads[name]).path).endswith('/'+name), name
+    assert (site/'assets/downloads/jour-01/tp2'/name).is_file(), name
+for forbidden in ['Barème indicatif', 'Durée indicative', 'Temps cible']:
+    assert forbidden not in tp2, forbidden
+assert 'Projet personnel' in (site/'projet/index.html').read_text(encoding='utf-8')
+assert (site/'projet/cadrage/index.html').is_file() and (site/'projet/soutenance/index.html').is_file()
+print('TP2 et projet personnel : pages et quatre téléchargements vérifiés.')

@@ -58,4 +58,6 @@ Dans la partie précédente, nous avons préparé les données. Nous allons main
 - Après les algorithmes : [Évaluation et généralisation](evaluation.md) et [optimisation et intégration](optimisation.md).
 
 !!! tip "Méthode"
-    Observe, formule une hypothèse, calcule, manipule, puis code. Les compléments mathématiques sont intégrés dans les encadrés dépliables. Les TP seront disponibles séparément.
+    Observe, formule une hypothèse, calcule, manipule, puis code. Les compléments mathématiques sont intégrés dans les encadrés dépliables. Le TP2 permet d’appliquer ces notions sur les données préparées au TP1.
+
+[Commencer le TP2 — Rail Intelligence](../tp2/index.md){ .md-button .md-button--primary }

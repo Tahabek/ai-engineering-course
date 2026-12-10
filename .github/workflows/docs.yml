@@ -11,6 +11,12 @@ on:
       - 'scripts/check_build.py'
       - 'docs/jour-01/index.md'
       - 'docs/jour-01/tp1/index.md'
+      - 'docs/jour-01/tp2/**'
+      - 'docs/assets/downloads/jour-01/tp2/**'
+      - 'docs/projet/**'
+      - 'docs/jour-01/02-machine-learning/index.md'
+      - 'scripts/prepare_tp2.py'
+      - 'mkdocs.yml'
       - '.github/workflows/docs.yml'
 permissions:
   contents: read
@@ -33,6 +39,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python scripts/prepare_tp1.py
+      - run: python scripts/prepare_tp2.py
       - run: python scripts/check_structure.py
       - run: python scripts/check_tp1.py
       - run: zensical build --clean --strict

@@ -102,7 +102,9 @@ nav:
   - TP5 — Audit: jour-04/tp5/index.md
 - Projet:
   - Présentation: projet/index.md
-  - Livrables proposés: projet/livrables.md
+  - Jalon 1 — Fiche de cadrage: projet/cadrage.md
+  - Livrables: projet/livrables.md
+  - Soutenance: projet/soutenance.md
 - Laboratoires:
   - Vue d’ensemble: laboratoires/index.md
   - Régression et gradient: laboratoires/regression.md
