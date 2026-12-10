@@ -5,9 +5,9 @@ root=Path(__file__).resolve().parents[1]
 folder=root/'docs/assets/downloads/jour-01/tp1'
 # TP1 v2 : vérifier les sept fichiers originaux, le CSV et le notebook.
 import zipfile
-archive = folder/'TP1_Rail_Intelligence_75min_Etudiant.zip'
+archive = folder/'TP1_Rail_Intelligence_Etudiant.zip'
 if archive.is_file():
-    assert hashlib.sha256(archive.read_bytes()).hexdigest() == 'f82ced487488e47aa0a5790ca78daf9c0aadcca5eaa03dc00ccc76e9d3de88f8'
+    assert hashlib.sha256((root/'scripts/tp1_student_source.zip').read_bytes()).hexdigest() == 'f82ced487488e47aa0a5790ca78daf9c0aadcca5eaa03dc00ccc76e9d3de88f8'
     with zipfile.ZipFile(archive) as z:
         mapping = {'TP1_Rail_Intelligence.ipynb':'TP1_Rail_Intelligence.ipynb',
                    'railway_raw.csv':'railway_raw.csv','autocorrection.py':'autocorrection.py',
@@ -24,6 +24,11 @@ if archive.is_file():
     assert len({r['trajet_id'] for r in rows}) == 10000
     nb = json.loads((folder/'TP1_Rail_Intelligence.ipynb').read_text(encoding='utf-8'))
     assert nb['nbformat'] == 4 and len(nb['cells']) == 71
+    prose = '\n'.join(''.join(c['source']) for c in nb['cells'] if c['cell_type']=='markdown')
+    for forbidden in ('Durée cible', 'Temps cible', 'Barème indicatif', '75 min', '1 h 15', 'Le temps est indicatif'):
+        assert forbidden.casefold() not in prose.casefold(), forbidden
+    assert 'pas une note officielle' not in (folder/'autocorrection.py').read_text(encoding='utf-8')
+    assert '75 min' not in (folder/'LISEZ_MOI.txt').read_text(encoding='utf-8')
     assert sum('raise NotImplementedError' in ''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'code') == 11, 'Nombre de cellules à compléter inattendu'
     assert all(not c.get('outputs') and c.get('execution_count') is None for c in nb['cells'] if c['cell_type']=='code'), 'Notebook étudiant préexécuté'
     spec = json.loads((folder/'controles.json').read_text(encoding='utf-8'))

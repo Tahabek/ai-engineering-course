@@ -4,7 +4,14 @@ on:
   push:
     branches: [main]
     paths:
-      - 'docs/assets/downloads/jour-01/tp1/TP1_Rail_Intelligence_75min_Etudiant.zip'
+      - 'scripts/tp1_student_source.zip'
+      - 'scripts/prepare_tp1.py'
+      - 'scripts/tp1_v2_page.md'
+      - 'scripts/check_tp1.py'
+      - 'scripts/check_build.py'
+      - 'docs/jour-01/index.md'
+      - 'docs/jour-01/tp1/index.md'
+      - '.github/workflows/docs.yml'
 permissions:
   contents: read
   pages: write

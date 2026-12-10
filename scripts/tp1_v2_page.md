@@ -2,7 +2,7 @@
 
 <div class="de-hero" markdown="1">
 
-<p class="de-kicker">JOUR 01 / LABORATOIRE COMMUN · 75 MINUTES</p>
+<p class="de-kicker">JOUR 01 / LABORATOIRE COMMUN</p>
 
 <p class="de-title">De la donnée brute au pipeline exploitable</p>
 
@@ -17,7 +17,7 @@
 
 ## 1. Télécharger le TP1
 
-[ Télécharger le dossier étudiant complet (.zip)](../../assets/downloads/jour-01/tp1/TP1_Rail_Intelligence_75min_Etudiant.zip){ .md-button .md-button--primary download="TP1_Rail_Intelligence_75min_Etudiant.zip" }
+[ Télécharger le dossier étudiant complet (.zip)](../../assets/downloads/jour-01/tp1/TP1_Rail_Intelligence_Etudiant.zip){ .md-button .md-button--primary download="TP1_Rail_Intelligence_Etudiant.zip" }
 
 Le ZIP est la méthode recommandée : il contient le notebook, le CSV, le dictionnaire, les deux fichiers d'autocorrection, les dépendances et la notice. Décompressez l'ensemble dans un même dossier. Les téléchargements séparés sont également disponibles.
 
@@ -42,21 +42,20 @@ jupyter lab
 
 Ouvrez TP1_Rail_Intelligence.ipynb dans JupyterLab ou VS Code. Exécutez les cellules dans l'ordre. Les 16 étapes fournies sont à exécuter telles quelles : lire la logique et observer les résultats. Complétez uniquement les 11 cellules TODO, en remplaçant raise NotImplementedError. Les 27 contrôles fournissent une validation ou une indication d'erreur. Ne modifiez pas le CSV brut, autocorrection.py ni controles.json.
 
-## 3. Parcours guidé — 1 h 15
+## 3. Parcours guidé
 
-| Séquence | Temps | Travail en autonomie |
-|---|---:|---|
-| Audit | 5 min | Observer les données, identifier la cible |
-| Nettoyage | 20 min | Doublon exact, catégorie, température, réservations |
-| Split et EDA | 15 min | Séparation chronologique et IQR |
-| Features | 5 min | Taux d'occupation |
-| Imputations | 12 min | Moyenne, médiane, mode |
-| Pipeline | 12 min | Fit sur train, transform sur chaque ensemble |
-| Export et bilan | 6 min | Exécuter les exports et rédiger une synthèse |
-| **Total** | **75 min** | **11 exercices à compléter** |
+| Séquence | Travail en autonomie |
+|---|---|
+| Audit | Observer les données, identifier la cible |
+| Nettoyage | Doublon exact, catégorie, température, réservations |
+| Split et EDA | Séparation chronologique et IQR |
+| Features | Taux d'occupation |
+| Imputations | Moyenne, médiane, mode |
+| Pipeline | Fit sur train, transform sur chaque ensemble |
+| Export et bilan | Exécuter les exports et rédiger une synthèse |
 
 !!! tip "Le code non essentiel est déjà développé"
-    Les transformations répétitives, les dates et heures, les conflits de clé, les autres valeurs invalides, les annulations, les six graphiques et les exports sont fournis. Le pipeline d'encodage et de standardisation est préconstruit : vous complétez son ajustement et sa transformation. Le but est de comprendre chaque opération, pas de réécrire toute l'infrastructure. Les contrôles et les extraits avant/après restent disponibles pour toutes les anomalies. Les temps sont indicatifs, hors installation.
+    Les transformations répétitives, les dates et heures, les conflits de clé, les autres valeurs invalides, les annulations, les six graphiques et les exports sont fournis. Le pipeline d'encodage et de standardisation est préconstruit : vous complétez son ajustement et sa transformation. Le but est de comprendre chaque opération, pas de réécrire toute l'infrastructure. Les contrôles et les extraits avant/après restent disponibles pour toutes les anomalies.
 
 ### Les étapes détaillées
 
@@ -163,18 +162,6 @@ Les 27 étapes contrôlent notamment les transformations successives, la cohére
 - Notebook complété avec vos explications et résultats.
 - Dossier outputs : X, y et index des trois ensembles, préprocesseur, journal des traitements, lignes exclues et figure EDA.
 - Synthèse courte (5–6 lignes) : une anomalie corrigée, une valeur rare conservée, le choix des imputations, le rôle de la séparation et une observation graphique.
-
-### Barème indicatif
-
-| Critère | Points |
-|---|---:|
-| Audit et compréhension métier | 3 |
-| Nettoyage et traçabilité | 5 |
-| Visualisations et interprétation | 4 |
-| Séparation et features | 3 |
-| Pipeline et exports | 4 |
-| Rapport | 1 |
-| **Total** | **20** |
 
 !!! success "La suite du TP commun"
     Les données préparées serviront à construire et comparer les modèles dans le TP2. Les données sont simulées : les résultats ne mesurent pas la performance réelle d'un service ferroviaire.

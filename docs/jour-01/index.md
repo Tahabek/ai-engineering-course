@@ -1,21 +1,12 @@
 # Jour 1 — Data Engineering & Machine Learning
 
 <div class="course-hero ae-day ae-day-1">
-<p class="course-kicker">JOUR 01 / 04 · 7 HEURES</p>
+<p class="course-kicker">JOUR 01 / 04</p>
 <p class="course-heading">Des données au modèle</p>
 <p>Comprendre → expérimenter → appliquer</p>
 </div>
 
-## Organisation de la journée — 7 heures
-
-| Activité | Durée indicative |
-|---|---:|
-| Anatomie de l'IA et Data Engineering | 1 h 30 |
-| TP1 — Rail Intelligence (commun) | 1 h 15 |
-| Machine Learning | 1 h |
-| TP2 — Machine Learning (commun) | 1 h 15 |
-| Projet personnel en binôme | 2 h |
-| **Total** | **7 h** |
+## Organisation de la journée
 
 Les TP communs servent à expérimenter. Le projet personnel est une application propre à chaque binôme ; le premier jalon est le choix du sujet, du besoin métier, du dataset et des fonctionnalités IA. Les ressources détaillées du cours restent disponibles pour approfondir.
 
@@ -39,7 +30,7 @@ Les TP communs servent à expérimenter. Le projet personnel est une application
 
 -   **02 · [TP1 — Préparer les données](tp1/index.md)**
 
-    TP disponible · CSV, notebook, EDA, pipeline et tests
+    TP disponible · 10 300 lignes · Notebook guidé et autocorrection
 
 -   **03 · [Machine Learning](02-machine-learning/index.md)**
 
