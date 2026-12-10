@@ -41,8 +41,71 @@ print("Nombre :", len(ids))
 print("Décodage :", tok.decode(ids))
 ```
 
+<div class="j2-console">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Format attendu · téléchargement requis</span></div>
+<pre><code>Tokens : [unités du vocabulaire GPT-2]
+IDs : [identifiants calculés]
+Nombre : [nombre de tokens calculé]
+Décodage : Le train arrive en retard.</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `AutoTokenizer.from_pretrained(...)` | Charge les règles de segmentation et le vocabulaire. |
+| `encode` | Transforme le texte en identifiants entiers. |
+| `convert_ids_to_tokens` | Affiche les unités correspondant aux IDs. |
+| `len(ids)` | Compte les tokens et non les mots. |
+| `decode` | Reconstitue une chaîne de caractères. |
+
+**Interprétation.** Les IDs exacts ne sont pas inventés : ils dépendent du tokenizer chargé.
+
+
 
 Le tokenizer GPT-2 sert ici d'exemple reproductible ; un modèle différent peut utiliser d'autres identifiants. Le premier lancement télécharge les fichiers du tokenizer. Le décodage permet de retrouver le texte dans la plupart des usages usuels.
+
+### Exemple local : vocabulaire miniature
+
+Un vocabulaire pédagogique attribue un ID à chaque unité. Il ne reproduit pas GPT-2 ; il montre la correspondance texte ↔ IDs.
+
+```python
+vocab = {"Le": 10, "train": 24, "arrive": 31,
+         "en": 7, "retard": 42, ".": 3}
+tokens = ["Le", "train", "arrive", "en", "retard", "."]
+ids = [vocab[token] for token in tokens]
+inverse = {value: key for key, value in vocab.items()}
+print("Tokens :", tokens)
+print("IDs :", ids)
+print("Nombre :", len(ids))
+print("Unités décodées :", [inverse[i] for i in ids])
+```
+
+<div class="j2-console" data-example="tokens-mini">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Sortie attendue · à vérifier à la compilation</span></div>
+<pre><code>Tokens : ['Le', 'train', 'arrive', 'en', 'retard', '.']
+IDs : [10, 24, 31, 7, 42, 3]
+Nombre : 6
+Unités décodées : ['Le', 'train', 'arrive', 'en', 'retard', '.']</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `vocab` | Dictionnaire unité → identifiant. |
+| `[vocab[token] ...]` | Convertit chaque token en ID. |
+| `inverse` | Construit la table ID → unité. |
+| `len(ids)` | Compte les unités. |
+
+**Interprétation.** Les IDs ne codent pas directement le sens ou l'ordre alphabétique. Ce sont des indices dans un vocabulaire.
+
+
+
+![Correspondance des tokens et identifiants](../../assets/diagrams/jour-02/tokens-ids.svg)
+
+*Schéma de l'exemple local : les six identifiants correspondent au vocabulaire miniature.*
+
 
 ## 3. Fenêtre de contexte et coût
 

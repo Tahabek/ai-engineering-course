@@ -48,8 +48,33 @@ print("Poids :", np.round(p, 3))
 print("Valeur agrégée :", np.round(p @ V, 3))
 ```
 
+<div class="j2-console" data-example="attention">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Sortie attendue · à vérifier à la compilation</span></div>
+<pre><code>Poids : [0.09  0.665 0.245]
+Valeur agrégée : [0.335 0.91 ]</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `scores` | Scores fictifs de compatibilité pour trois positions. |
+| `scores - scores.max()` | Stabilise numériquement l'exponentielle. |
+| `np.exp(...) / somme` | Transforme les scores en poids positifs dont la somme vaut 1. |
+| `V` | Trois vecteurs de valeurs de dimension 2. |
+| `p @ V` | Somme pondérée des valeurs : un nouveau vecteur. |
+
+**Interprétation.** La deuxième position reçoit environ 66,5 % du poids. Le résultat agrège les valeurs. Il s'agit d'une opération d'attention isolée, pas d'un Transformer complet.
+
+
 
 Résultat attendu : poids proches de [0.090, 0.665, 0.245] et vecteur agrégé [0.335, 0.910]. Ce calcul n'est pas un entraînement de Transformer : il isole une opération.
+
+
+![Poids d'attention calculés pour trois positions](../../assets/diagrams/jour-02/attention-calcul.svg)
+
+*Graphique calculé à partir du code : les longueurs des barres représentent les probabilités.*
+
 
 ## 4. Encoder, decoder et position
 

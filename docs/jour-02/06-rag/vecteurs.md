@@ -55,6 +55,26 @@ for i, dist in zip(r["ids"][0], r["distances"][0]):
     print(i, round(dist, 2))
 ```
 
+<div class="j2-console" data-example="chroma">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Sortie attendue · à vérifier à la compilation</span></div>
+<pre><code>A 0.0
+B 0.2</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `EphemeralClient` | Base locale temporaire. |
+| `create_collection` | Crée un index avec la métrique cosinus. |
+| `embedding_function=None` | Utilise les vecteurs explicitement fournis. |
+| `col.add` | Associe IDs, vecteurs, textes et métadonnées. |
+| `col.query` | Recherche les deux vecteurs les plus proches. |
+| `ids / distances` | Lit les résultats associés à la première requête. |
+
+**Interprétation.** A a une distance de 0 car son vecteur est identique à la requête. B a une distance de 0,2. Pour Chroma, une distance plus faible indique un résultat plus proche.
+
+
 
 Résultat théorique : A distance 0, B distance 0.2 (à l'arrondi près). Une collection réelle utiliserait des embeddings de textes, pas ces vecteurs inventés.
 

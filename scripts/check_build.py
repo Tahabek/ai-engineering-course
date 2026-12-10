@@ -100,3 +100,12 @@ for path, marker in [('04-generative-ai/generation','data-j2="temperature"'),('0
 assert (site/'assets/javascript/jour-02.js').is_file()
 assert (site/'projet/integration/index.html').is_file()
 print('Jour 2 : cours, trois simulations et huit téléchargements compilés.')
+
+# Jour 2 : vérifier les consoles issues des exécutions locales.
+for rel, ids in {"docs/jour-02/04-generative-ai/tokens.md":["tokens-mini"],"docs/jour-02/04-generative-ai/embeddings.md":["cosine"],"docs/jour-02/04-generative-ai/transformers.md":["attention"],"docs/jour-02/04-generative-ai/generation.md":["temperature"],"docs/jour-02/05-llm-engineering/prompts.md":["prompt"],"docs/jour-02/05-llm-engineering/structured.md":["pydantic"],"docs/jour-02/05-llm-engineering/tools.md":["dispatch"],"docs/jour-02/06-rag/pipeline.md":["split","langchain-split"],"docs/jour-02/06-rag/vecteurs.md":["chroma"],"docs/jour-02/06-rag/orchestration.md":["orchestration"],"docs/jour-02/06-rag/evaluation.md":["metrics"]}.items():
+    page = site / (Path(rel).relative_to('docs').with_suffix('')/'index.html')
+    rendered = page.read_text(encoding='utf-8')
+    for key in ids:
+        assert f'data-example="{key}"' in rendered, key
+    assert 'Sortie exécutée · calcul local' in rendered, rel
+print('Jour 2 : consoles locales exécutées et publiées.')

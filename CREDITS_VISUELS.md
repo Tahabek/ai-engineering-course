@@ -33,3 +33,5 @@ Ajouter les futures images externes ici avant intégration. Les dépendances tie
 
 - `docs/assets/diagrams/jour-02/` : neuf illustrations SVG originales, exemples fictifs, création pédagogique pour AI Engineering.
 - `docs/assets/javascript/jour-02.js` : simulations originales de température, similarité cosinus et chunking, calculs locaux sans collecte.
+
+- Jour 2 enrichi : six nouveaux SVG originaux (tokens-ids, attention-calcul, temperature-comparaison, json-validation, rag-metriques, prompt-anatomie). Graphiques d'attention et température calculés sur des scores fictifs ; autres schémas issus des exemples de cours.

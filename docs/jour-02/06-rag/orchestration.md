@@ -47,6 +47,24 @@ chain = RunnableLambda(retrieve) | RunnableLambda(context)
 print(chain.invoke("Quel retard ?"))
 ```
 
+<div class="j2-console" data-example="orchestration">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Sortie attendue · à vérifier à la compilation</span></div>
+<pre><code>{'question': 'Quel retard ?', 'context': '[D01] Retard annoncé : 20 minutes.'}</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `retrieve(question)` | Fournit une source fictive pour isoler l'orchestration. |
+| `context(data)` | Construit les extraits avec leurs IDs. |
+| `RunnableLambda` | Adapte une fonction au contrat Runnable. |
+| `RunnableLambda` | L'opérateur de composition pipe relie les étapes. |
+| `chain.invoke` | Exécute la chaîne locale. |
+
+**Interprétation.** Le résultat est un dictionnaire question + contexte. Il est prêt à être envoyé à un générateur ; la chaîne ne produit pas elle-même une réponse LLM.
+
+
 
 La sortie contient la question et le contexte sourcé. Ce code ne génère pas une réponse LLM : il prépare l'entrée. Le TP3 remplace le retriever fictif par Chroma et fournit une vraie étape de génération optionnelle.
 

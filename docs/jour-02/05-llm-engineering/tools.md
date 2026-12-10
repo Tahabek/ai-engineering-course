@@ -47,6 +47,24 @@ def dispatch(name, arguments):
 print(dispatch("get_delay", '{"train_id":"RI-42"}'))
 ```
 
+<div class="j2-console" data-example="dispatch">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Sortie attendue · à vérifier à la compilation</span></div>
+<pre><code>{'retard_min': 20}</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `Args` | Définit les arguments autorisés. |
+| `get_delay` | Fonction locale de lecture sur un dictionnaire fictif. |
+| `dispatch` | Vérifie le nom de l'outil avant l'exécution. |
+| `model_validate_json` | Vérifie types et format. |
+| `print(dispatch(...))` | Exécute réellement la fonction locale. |
+
+**Interprétation.** Le retard 20 vient de la donnée métier fictive, pas du LLM. Un nom d'outil inconnu est refusé.
+
+
 
 Sortie attendue : un dictionnaire avec retard_min égal à 20. Si le train n'existe pas ou si les arguments sont invalides, une erreur doit être traitée par l'application.
 
@@ -68,6 +86,35 @@ tool = {
     "strict": True
 }
 ```
+
+<div class="j2-console">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Objet déclaré · représentation JSON</span></div>
+<pre><code>{
+  &quot;type&quot;: &quot;function&quot;,
+  &quot;name&quot;: &quot;get_delay&quot;,
+  &quot;description&quot;: &quot;Consulter un retard annoncé fictif.&quot;,
+  &quot;parameters&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {&quot;train_id&quot;: {&quot;type&quot;: &quot;string&quot;}},
+    &quot;required&quot;: [&quot;train_id&quot;],
+    &quot;additionalProperties&quot;: false
+  },
+  &quot;strict&quot;: true
+}</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `type / name` | Identifient la fonction déclarée. |
+| `description` | Décrit l'usage de l'outil. |
+| `parameters` | Schéma des arguments. |
+| `required` | Champs indispensables. |
+| `additionalProperties / strict` | Restreignent le contrat ; le backend valide encore. |
+
+**Interprétation.** Le bloc crée un dictionnaire sans l'afficher. Cette représentation JSON n'est ni un appel ni une réponse.
+
 
 
 ### Boucle réelle OpenAI (un tour d'outil)
@@ -97,6 +144,26 @@ if calls:
 else:
     print(r.output_text)
 ```
+
+<div class="j2-console">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Exemple illustratif · non exécuté</span></div>
+<pre><code>Le train RI-42 a un retard annoncé de 20 minutes.</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `history` | Conserve la question et les éléments de réponse. |
+| `tools=[tool]` | Transmet le contrat au modèle. |
+| `item.type == 'function_call'` | Détecte une demande d'exécution. |
+| `call.arguments` | Arguments JSON à valider. |
+| `call.call_id` | Relie le résultat à la demande exacte. |
+| `function_call_output` | Renvoie le résultat pour synthèse. |
+| `final.output_text` | Texte final proposé. |
+
+**Interprétation.** Le modèle peut appeler l'outil ou répondre directement. Si une réponse exige des données métier, imposer l'outil et vérifier le résultat. Cette sortie est illustrative.
+
 
 
 Cet exemple limite volontairement la boucle à une demande d'outils. Une application agentique gère des itérations bornées, les autorisations, les erreurs, l'idempotence et les confirmations pour les actions sensibles. Nous reviendrons à ces sujets au Jour 3. Le modèle ne doit jamais pouvoir exécuter arbitrairement du code.

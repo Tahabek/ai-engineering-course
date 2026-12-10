@@ -40,6 +40,38 @@ Similarité = 0.8
 <p class="j2-result" aria-live="polite" data-result>cos(45°) = 0,707</p>
 </div>
 
+### Calcul Python avec deux vecteurs connus
+
+```python
+import numpy as np
+A = np.array([1., 0.])
+B = np.array([.8, .6])
+dot = np.dot(A, B)
+norms = np.linalg.norm(A) * np.linalg.norm(B)
+print(f"Produit scalaire : {dot:.2f}")
+print(f"Produit des normes : {norms:.2f}")
+print(f"Similarité cosinus : {dot / norms:.2f}")
+```
+
+<div class="j2-console" data-example="cosine">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Sortie attendue · à vérifier à la compilation</span></div>
+<pre><code>Produit scalaire : 0.80
+Produit des normes : 1.00
+Similarité cosinus : 0.80</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `np.array` | Représente les deux vecteurs. |
+| `np.dot(A, B)` | Calcule la somme des produits des coordonnées. |
+| `np.linalg.norm` | Calcule la norme euclidienne. |
+| `dot / norms` | Calcule le cosinus si les normes ne sont pas nulles. |
+
+**Interprétation.** Les vecteurs forment un angle d'environ 36,87°. L'indice 0,80 décrit leur orientation et n'est pas une probabilité.
+
+
 ## 3. Des embeddings réels
 
 
@@ -65,6 +97,28 @@ E = encoder.encode(phrases, normalize_embeddings=True)
 print("Dimensions :", E.shape)
 print("Similarités :", np.round(E @ E.T, 3))
 ```
+
+<div class="j2-console">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Exemple illustratif · non exécuté</span></div>
+<pre><code>Dimensions : (3, 384)
+Similarités : [[1.000, 0.850, 0.150],
+               [0.850, 1.000, 0.200],
+               [0.150, 0.200, 1.000]]</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `SentenceTransformer` | Charge l'encodeur multilingue pré-entraîné. |
+| `encoder.encode` | Produit un vecteur par phrase. |
+| `normalize_embeddings=True` | Ramène la norme de chaque vecteur à environ 1. |
+| `E.shape` | Nombre de phrases et dimension des embeddings. |
+| `E @ E.T` | Produit matriciel des vecteurs normalisés : matrice des cosinus. |
+| `np.round` | Arrondit uniquement pour l'affichage. |
+
+**Interprétation.** Les valeurs hors diagonale sont fictives et servent à illustrer le format. L'exécution du modèle fournit les similarités effectives.
+
 
 
 La multiplication matricielle donne le cosinus lorsque les vecteurs sont normalisés. Les scores ne sont pas des probabilités. Le premier téléchargement peut être volumineux ; préparez le cache en amont.

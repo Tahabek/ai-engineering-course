@@ -43,6 +43,26 @@ for texte, sortie in zip(avis, analyse(avis, truncation=True)):
     print(texte, sortie["label"], round(sortie["score"], 3))
 ```
 
+<div class="j2-console">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Exemple illustratif · non exécuté</span></div>
+<pre><code>Trajet confortable, personnel aimable. 5 stars [score calculé]
+Train supprimé et aucune information. 1 star [score calculé]</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `pipeline(...)` | Charge tokenizer et modèle adaptés à la classification. |
+| `model=` | Identifiant du dépôt Hugging Face : consulter la Model Card. |
+| `device=-1` | Force le CPU. |
+| `truncation=True` | Limite les textes à une taille compatible. |
+| `zip(...)` | Associe chaque avis à sa sortie. |
+| `label / score` | Classe proposée et score, pas nécessairement une probabilité calibrée. |
+
+**Interprétation.** Les classes sont des exemples possibles et non des prédictions mesurées. Les scores seront calculés lors de l'inférence réelle. Ce modèle est adapté à des avis produits, pas spécifiquement au ferroviaire.
+
+
 
 Au premier lancement, les poids sont téléchargés. Le pipeline tokenize le texte, lance le modèle puis convertit les scores en labels. Les résultats exacts dépendent de la version et du modèle ; exécutez le code pour les observer.
 

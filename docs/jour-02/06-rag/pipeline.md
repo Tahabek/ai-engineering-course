@@ -53,6 +53,25 @@ def split_words(text, size=6, overlap=2):
 print(split_words("un deux trois quatre cinq six sept huit neuf dix onze douze"))
 ```
 
+<div class="j2-console" data-example="split">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Sortie attendue · à vérifier à la compilation</span></div>
+<pre><code>['un deux trois quatre cinq six', 'cinq six sept huit neuf dix', 'neuf dix onze douze']</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `text.split()` | Découpe en mots. |
+| `size` | Nombre maximal de mots par chunk. |
+| `overlap` | Mots communs entre deux fenêtres successives. |
+| `size - overlap` | Pas entre deux débuts de fenêtres. |
+| `words[start:start + size]` | Extrait la fenêtre courante. |
+| `break` | Arrête après avoir couvert la fin. |
+
+**Interprétation.** Cinq et six sont présents dans les deux premiers chunks ; neuf et dix dans les deux derniers.
+
+
 
 Résultat : « un … six », « cinq … dix », « neuf … douze ». Cet exemple compte des mots, pas des tokens. Les splitters réels choisissent une unité de mesure configurable.
 
@@ -77,6 +96,24 @@ docs = splitter.create_documents(
 )
 print(docs[0].page_content, docs[0].metadata)
 ```
+
+<div class="j2-console" data-example="langchain-split">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Sortie attendue · à vérifier à la compilation</span></div>
+<pre><code>Le train RI-42 a un retard annoncé de 20 minutes. Les informations du scénario sont fictives. {'source': 'RI-42', 'version': 'demo-1'}</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `RecursiveCharacterTextSplitter` | Découpe en respectant les séparateurs autant que possible. |
+| `chunk_size=350` | Taille cible maximale en caractères avec la fonction de longueur par défaut. |
+| `chunk_overlap=60` | Recouvrement cible, variable selon le découpage. |
+| `create_documents` | Crée des objets Document avec le texte et les métadonnées. |
+| `page_content / metadata` | Accède au passage et à sa provenance. |
+
+**Interprétation.** Le texte est plus court que 350 caractères : il reste dans un seul chunk avec ses métadonnées.
+
 
 
 La taille et le recouvrement sont ici mesurés en caractères ; le splitter essaie de préserver les séparateurs. Les limites et valeurs adaptées se décident sur des questions représentatives.

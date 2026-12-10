@@ -82,6 +82,10 @@ Définir l'intégration et son contrat applicatif.
 
 Un voyageur demande : « Mon train est retardé, que puis-je faire ? ». Un modèle de classification peut reconnaître le sujet, un LLM peut rédiger une réponse et un RAG peut apporter une information tirée de documents. Le backend contrôle les données, les appels d'outils et les droits. Les exemples ferroviaires de cette journée sont entièrement fictifs.
 
+## Lire et exécuter les exemples
+
+Les blocs Python sont accompagnés d'une console, de la documentation des fonctions et d'une interprétation. Les sorties locales identifiées comme exécutées proviennent de l'exécution des exemples pendant la compilation du site. Les réponses d'API et les valeurs nécessitant le téléchargement de modèles sont explicitement illustratives ou présentées comme formats attendus.
+
 ## Méthode de travail
 
 Commencez par les explications, observez les schémas, manipulez les simulations, exécutez les exemples, puis transposez au TP et à votre projet. Les notions signalées comme approfondissement ne sont pas un prérequis.

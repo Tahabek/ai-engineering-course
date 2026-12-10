@@ -48,6 +48,25 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
+<div class="j2-console">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Exemple illustratif · non exécuté</span></div>
+<pre><code>Le train RI-42 présente un retard annoncé de 20 minutes.</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `OpenAI(...)` | Lit OPENAI_API_KEY dans l'environnement. |
+| `timeout / max_retries` | Bornent l'attente et les relances. |
+| `responses.create` | Envoie la demande de génération. |
+| `instructions / input` | Séparent les consignes du contenu. |
+| `max_output_tokens` | Limite le budget de sortie. |
+| `output_text` | Récupère le texte produit. |
+
+**Interprétation.** La reformulation doit conserver RI-42 et 20 minutes. Aucun appel facturé n'a été exécuté.
+
+
 
 ## 3. Anthropic — Messages API
 
@@ -74,6 +93,24 @@ r = client.messages.create(
 print("".join(b.text for b in r.content if b.type == "text"))
 ```
 
+<div class="j2-console">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Exemple illustratif · non exécuté</span></div>
+<pre><code>Le train RI-42 a un retard de 20 minutes.</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `Anthropic()` | Crée un client avec ANTHROPIC_API_KEY. |
+| `messages.create` | Appelle l'API Messages. |
+| `system` | Donne les instructions globales. |
+| `messages` | Transmet les messages et leurs rôles. |
+| `r.content` | Contient les blocs de réponse ; on assemble les blocs texte. |
+
+**Interprétation.** Le contrat et les champs varient selon le fournisseur. Ce texte est illustratif.
+
+
 
 ## 4. Mistral — Chat Completions
 
@@ -99,6 +136,23 @@ r = client.chat.complete(
 )
 print(r.choices[0].message.content)
 ```
+
+<div class="j2-console">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Exemple illustratif · non exécuté</span></div>
+<pre><code>Un retard de 20 minutes est annoncé pour le train RI-42.</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `Mistral(api_key=...)` | Lit la clé côté serveur. |
+| `client.chat.complete` | Exécute la requête Chat Completions. |
+| `messages` | Liste des messages système et utilisateur. |
+| `r.choices[0].message.content` | Accède au premier résultat ; vérifier qu'il est présent et exploitable. |
+
+**Interprétation.** La sortie exacte varie avec le modèle et la requête.
+
 
 
 Ces appels sont des alternatives, pas des dépendances cumulatives. Choisissez un fournisseur et renseignez un identifiant de modèle accessible. Le texte de sortie varie ; vérifiez qu'il ne transforme pas le fait fourni.

@@ -269,3 +269,16 @@ body.ae-projecting .md-typeset h1 {font-size:2rem;}
 .j2-chunk-row span.active{background:#216ab6;color:white;}
 .j2-chunk-row span.overlap{background:#087f82;color:white;}
 @media(prefers-reduced-motion:reduce){.j2-bar-track div{transition:none}}
+
+/* Jour 2 — console pédagogique : sortie, statut et documentation. */
+.md-typeset .j2-console{border-radius:.5rem;overflow:hidden;border:1px solid #354d65;background:#0e1b2c;color:#e3edf8;margin:.65rem 0 1.05rem;box-shadow:0 3px 12px #12213714;}
+.md-typeset .j2-console-head{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.45rem .7rem;border-bottom:1px solid #364b60;background:#192b40;font-size:.68rem;}
+.j2-console-head strong{color:#eaf3ff;font-weight:650;}
+.j2-console-dots{display:flex;gap:.18rem;}
+.j2-console-dots i{width:.42rem;height:.42rem;border-radius:50%;background:#a4b8ce;}
+.j2-console-dots i:first-child{background:#f29cbb}.j2-console-dots i:nth-child(2){background:#ffc779}.j2-console-dots i:nth-child(3){background:#8fe0cc}
+.md-typeset .j2-console-state{color:#b4cadf;margin-left:auto;font-size:.64rem;line-height:1.35;overflow-wrap:anywhere;}
+.md-typeset .j2-console[data-example] .j2-console-state{color:#8fe0cc;}
+.md-typeset .j2-console pre{margin:0;padding:.85rem 1rem;background:#0e1b2c;color:#c5f7df;font-size:.73rem;line-height:1.6;overflow-x:auto;white-space:pre;}
+.md-typeset .j2-console pre code{display:block;color:inherit;background:transparent;padding:0;white-space:pre;overflow:visible;font-size:inherit;}
+@media(max-width:600px){.md-typeset .j2-console-state{margin-left:0;flex-basis:100%;}.md-typeset .j2-console pre{font-size:.65rem;padding:.65rem;}}

@@ -44,6 +44,33 @@ for T in [0.2, 1., 2.]:
     print(T, np.round(softmax_temperature(z, T), 3))
 ```
 
+<div class="j2-console" data-example="temperature">
+<div class="j2-console-head"><span class="j2-console-dots"><i></i><i></i><i></i></span><strong>Console Python</strong><span class="j2-console-state">Sortie attendue · à vérifier à la compilation</span></div>
+<pre><code>0.2 [0.993 0.007 0.000 0.000]
+1.0 [0.621 0.228 0.113 0.038]
+2.0 [0.438 0.266 0.187 0.108]</code></pre>
+</div>
+
+**Documentation du code**
+
+| Élément | Rôle |
+|---|---|
+| `z` | Quatre logits fictifs. |
+| `T` | Température strictement positive. |
+| `(z - z.max()) / T` | Centre et redimensionne les scores. |
+| `np.exp(a)` | Convertit les scores en quantités positives. |
+| `e / e.sum()` | Normalise la somme à 1. |
+| `np.round` | Un zéro arrondi n'implique pas une probabilité exactement nulle. |
+
+**Interprétation.** Une faible température favorise le token de logit maximal. Une température élevée étale la distribution. Les valeurs sont calculées sur des logits fictifs.
+
+
+
+
+![Comparaison des probabilités à trois températures](../../assets/diagrams/jour-02/temperature-comparaison.svg)
+
+*Les barres sont calculées à partir des logits et de la formule softmax, sans appel de modèle.*
+
 
 ## 3. Stratégies de décodage
 
