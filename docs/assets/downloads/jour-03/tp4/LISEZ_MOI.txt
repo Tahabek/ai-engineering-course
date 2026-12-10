@@ -1,0 +1,17 @@
+TP4 — Rail Intelligence : serving et outil d'agent
+
+1. Décompresser l'archive dans un dossier.
+2. Copier regresseur.joblib et contrat_modele.json depuis outputs_tp2/ dans artefacts_tp2/.
+   Copier X_test.csv issu du TP1 dans data_tp1/.
+3. Vérifier version_sklearn dans contrat_modele.json. Utiliser le même environnement
+   que le TP2, ou installer la version exacte du contrat, puis les dépendances.
+   python -m pip install -r requirements.txt
+   Ne jamais charger un joblib inconnu.
+4. python -m unittest -v test_service
+   Les tests fournis utilisent un modèle entraîné sur une fixture fictive séparée.
+5. jupyter lab ; ouvrir TP4_Rail_Intelligence.ipynb. Compléter uniquement les TODO.
+6. Option réseau local : python -m uvicorn service:app_factory --factory --host 127.0.0.1 --port 8000
+   Documentation interactive : http://127.0.0.1:8000/docs
+   Le notebook utilise TestClient, donc aucun serveur réseau n'est requis.
+   Les features sont déjà transformées : ne pas appliquer un deuxième prétraitement.
+   L'appel d'outil est simulé en Python ; il n'appelle pas de LLM.

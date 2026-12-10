@@ -87,14 +87,19 @@ nav:
   - 07 · Agentic AI:
     - Vue d’ensemble: jour-03/07-agentic-ai/index.md
     - Anatomie et boucle: jour-03/07-agentic-ai/boucle.md
+    - Pattern 1 — ReAct: jour-03/07-agentic-ai/react.md
+    - Pattern 2 — Plan-and-Execute: jour-03/07-agentic-ai/plan-execute.md
+    - Introduction à MCP: jour-03/07-agentic-ai/mcp.md
   - 08 · Multi-agents:
     - Vue d’ensemble: jour-03/08-multi-agents/index.md
-    - Orchestration et contrôle: jour-03/08-multi-agents/orchestration.md
+    - Pattern 3 — Superviseur: jour-03/08-multi-agents/orchestration.md
   - 09 · Développement assisté: jour-03/09-ai-assisted-dev/index.md
   - 10 · MLOps:
     - Vue d’ensemble: jour-03/10-mlops/index.md
-    - Serving et suivi: jour-03/10-mlops/serving.md
+    - Serving FastAPI: jour-03/10-mlops/serving.md
+    - Monitoring et drift: jour-03/10-mlops/monitoring.md
   - TP4 — Intégration: jour-03/tp4/index.md
+  - Projet personnel — Jalon 3: projet/developpement.md
 - Jour 4:
   - Vue d’ensemble: jour-04/index.md
   - 11 · Explicabilité et équité:

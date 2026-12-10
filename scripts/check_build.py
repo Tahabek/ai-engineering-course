@@ -109,3 +109,14 @@ for rel, ids in {"docs/jour-02/04-generative-ai/tokens.md":["tokens-mini"],"docs
         assert f'data-example="{key}"' in rendered, key
     assert 'Sortie exécutée · calcul local' in rendered, rel
 print('Jour 2 : consoles locales exécutées et publiées.')
+
+# Jour 3 : verifier les pages, les consoles calculees et l'archive TP4.
+for rel,key in {"07-agentic-ai/boucle":"etat","07-agentic-ai/react":"react","07-agentic-ai/plan-execute":"plan","08-multi-agents/orchestration":"supervisor","09-ai-assisted-dev":"review","10-mlops/serving":"fastapi","10-mlops/monitoring":"monitoring"}.items():
+    rendered = (site/'jour-03'/rel/'index.html').read_text(encoding='utf-8')
+    assert f'data-j3-example="{key}"' in rendered and 'Sortie exécutée · calcul local' in rendered, rel
+p4 = TP1Links(); p4.feed((site/'jour-03/tp4/index.html').read_text(encoding='utf-8'))
+for name in ["TP4_Rail_Intelligence_Etudiant.zip","TP4_Rail_Intelligence.ipynb","service.py","client_tool.py","test_service.py","requirements.txt","LISEZ_MOI.txt"]:
+    assert name in p4.downloads and unquote(urlsplit(p4.downloads[name]).path).endswith('/'+name), name
+    assert (site/'assets/downloads/jour-03/tp4'/name).is_file(), name
+assert (site/'projet/developpement/index.html').is_file()
+print('Jour 3 : pages, consoles et telechargements compiles.')

@@ -35,3 +35,7 @@ Ajouter les futures images externes ici avant intégration. Les dépendances tie
 - `docs/assets/javascript/jour-02.js` : simulations originales de température, similarité cosinus et chunking, calculs locaux sans collecte.
 
 - Jour 2 enrichi : six nouveaux SVG originaux (tokens-ids, attention-calcul, temperature-comparaison, json-validation, rag-metriques, prompt-anatomie). Graphiques d'attention et température calculés sur des scores fictifs ; autres schémas issus des exemples de cours.
+
+## Jour 3 · Agentic AI & MLOps
+
+- `docs/assets/diagrams/jour-03/` : dix SVG originaux créés pour le cours ; architectures et données fictives, exemples illustratifs.
