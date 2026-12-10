@@ -12,9 +12,23 @@
 
 ## 1. Ingérer les sources
 
+### Qu'est-ce qu'un document pour un RAG ?
+
+Ce peut être le texte d'un PDF, d'une page web ou d'une fiche interne. L'ingestion consiste à récupérer son texte et les informations qui permettent de l'identifier. Ces informations supplémentaires s'appellent des **métadonnées** : par exemple le nom du document, sa version, sa date ou sa section.
+
+Pour notre assistant, un document fictif décrit les modalités de remboursement. Il est identifié par un code comme D03. Quand nous le découperons, chaque passage conservera ce code afin de retrouver le document d'origine.
+
 Collectez uniquement les documents autorisés, retirez les éléments parasites et conservez source, section, version et date. Pour des PDF scannés, l'extraction de texte peut nécessiter un traitement supplémentaire. Dans le TP3, les documents sont des textes ferroviaires synthétiques, sans données personnelles.
 
 ## 2. Pourquoi découper ?
+
+Imaginez un manuel de cent pages. Si la question porte uniquement sur les bagages, il n'est pas utile de transmettre toutes les pages au LLM. Nous divisons donc le document en petits passages appelés **chunks**. La taille d'un chunk peut être mesurée en mots, caractères ou tokens selon l'outil.
+
+### Comprendre le recouvrement (overlap)
+
+Si une information commence à la fin d'un chunk et se termine au début du suivant, un découpage sans recouvrement risque de séparer ces deux morceaux. L'overlap répète une partie du passage précédent dans le passage suivant. Observez les unités 5 et 6 qui se retrouvent dans les deux premières fenêtres du schéma.
+
+Manipulez le simulateur : avec une taille de 6 et un recouvrement de 2, le début du chunk suivant avance de 4 unités. Si vous supprimez le recouvrement, les fenêtres ne partagent plus d'unités.
 
 Un document long peut dépasser le contexte ou mélanger plusieurs sujets. Le chunking crée des extraits de taille raisonnable. L'overlap conserve une partie de la frontière entre extraits. Trop d'overlap répète les passages et peut remplir inutilement le contexte.
 
@@ -34,22 +48,34 @@ Un document long peut dépasser le contexte ou mélanger plusieurs sujets. Le ch
 
 ## 3. Exemple Python : découpage contrôlé
 
+Avant d'utiliser une bibliothèque spécialisée, nous reproduisons l'idée avec une phrase découpée en mots. Le programme construit une liste de morceaux : chaque morceau est une chaîne de caractères. Les valeurs 6 et 2 sont choisies uniquement pour illustrer le mécanisme.
+
 
 
 ```python
+# Découper un texte en fenêtres de mots avec recouvrement.
 def split_words(text, size=6, overlap=2):
+    # Vérifier que le pas entre les fenêtres restera strictement positif.
     if not 0 <= overlap < size:
         raise ValueError("0 <= overlap < size")
+    # Transformer le texte en liste de mots.
     words = text.split()
+    # Préparer la liste des passages à retourner.
     chunks = []
+    # Avancer de size - overlap mots à chaque fenêtre.
     for start in range(0, len(words), size - overlap):
+        # Extraire au maximum size mots depuis la position courante.
         part = words[start:start + size]
+        # Ignorer un passage vide et reconstruire le texte.
         if part:
             chunks.append(" ".join(part))
+        # Arrêter lorsque le dernier mot du document est couvert.
         if start + size >= len(words):
             break
+    # Retourner tous les morceaux construits.
     return chunks
 
+# Tester sur douze mots avec les paramètres par défaut.
 print(split_words("un deux trois quatre cinq six sept huit neuf dix onze douze"))
 ```
 
@@ -77,6 +103,11 @@ Résultat : « un … six », « cinq … dix », « neuf … douze ». Cet exem
 
 ## 4. LangChain : découpage récursif
 
+LangChain propose des outils permettant de découper des documents sans réécrire soi-même l'algorithme. Dans cet exemple, nous conservons aussi la source et la version du document. Ces métadonnées accompagneront le texte jusqu'à la recherche et aux citations.
+
+!!! tip "À retenir"
+    Une taille trop petite peut perdre le sens ; une taille trop grande peut mélanger plusieurs sujets. Il n'existe pas de taille idéale universelle. Commencez avec un réglage simple et testez quelques questions.
+
 
 
 ```bash
@@ -88,12 +119,16 @@ python -m pip install langchain-text-splitters
 
 ```python
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+# Configurer la taille et le recouvrement en caractères.
 splitter = RecursiveCharacterTextSplitter(chunk_size=350, chunk_overlap=60)
+# Créer des documents LangChain en conservant la provenance.
 docs = splitter.create_documents(
     ["Le train RI-42 a un retard annoncé de 20 minutes. "
      "Les informations du scénario sont fictives."],
+    # Associer la source et la version au texte d'entrée.
     metadatas=[{"source":"RI-42", "version":"demo-1"}]
 )
+# Afficher le contenu et les métadonnées du premier passage.
 print(docs[0].page_content, docs[0].metadata)
 ```
 

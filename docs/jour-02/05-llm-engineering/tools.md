@@ -12,6 +12,24 @@
 
 ## 1. Le principe
 
+### Pourquoi une fonction est-elle nécessaire ?
+
+Supposons que le voyageur demande « Quel est le retard du train RI-42 ? ». Le LLM ne connaît pas automatiquement l'état de notre application. En revanche, le backend possède une fonction capable de consulter cette information.
+
+Le **Function Calling** permet au modèle de proposer un appel de fonction sous forme structurée : nom de la fonction et arguments. Le backend garde le contrôle. Il vérifie que la fonction est autorisée, valide les arguments, l'exécute et transmet son résultat au modèle.
+
+### Lire le schéma étape par étape
+
+| Étape | Dans notre exemple |
+|---|---|
+| Question | Quel est le retard de RI-42 ? |
+| Demande du LLM | get_delay avec train_id = RI-42 |
+| Backend | Valide le nom et l'identifiant |
+| Fonction | Renvoie retard_min = 20 |
+| Synthèse | Le LLM reformule la donnée obtenue |
+
+L'appel de fonction ne signifie pas que le LLM a accès directement à la base de données. Le modèle propose ; le backend dispose des accès et décide.
+
 Une sortie structurée sert à produire des données. Le function calling demande l'exécution d'un outil déclaré. Le modèle propose un nom et des arguments ; l'application décide si elle exécute l'outil, puis renvoie le résultat au modèle.
 
 
@@ -21,26 +39,37 @@ Une sortie structurée sert à produire des données. Le function calling demand
 
 ## 2. Exemple local : aucune API nécessaire
 
+Pour comprendre ce mécanisme sans configuration externe, nous simulons seulement la demande que pourrait envoyer le modèle. La fonction Python, elle, est réellement exécutée. Le retard provient d'un dictionnaire de données fictives.
+
+Lisez le code en commençant par get_delay : c'est la fonction métier. La classe Args décrit les arguments ; dispatch vérifie le nom et les arguments avant d'appeler la fonction.
+
 
 
 ```python
 from pydantic import BaseModel, ConfigDict, Field
 import json
 
+# Définir les arguments que l'outil accepte.
 class Args(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
+    # Vérifier le format de l'identifiant avant l'appel.
     train_id: str = Field(pattern=r"^RI-\d+$")
 
+# Créer une fonction métier qui consulte les données fictives.
 def get_delay(train_id):
     # Donnée fictive et outil en lecture seule.
     return {"RI-42": {"retard_min": 20}}.get(
         train_id, {"error": "Train inconnu"}
     )
 
+# Créer un point d'entrée qui contrôle les demandes d'outil.
 def dispatch(name, arguments):
+    # Refuser toute fonction qui ne figure pas dans la liste autorisée.
     if name != "get_delay":
         raise ValueError("Outil interdit")
+    # Valider le JSON proposé avant de l'utiliser.
     args = Args.model_validate_json(arguments)
+    # Exécuter la fonction autorisée avec des arguments validés.
     return get_delay(args.train_id)
 
 # Exemple de demande qui pourrait provenir du LLM.
@@ -70,19 +99,28 @@ Sortie attendue : un dictionnaire avec retard_min égal à 20. Si le train n'exi
 
 ## 3. Déclaration auprès d'une API
 
+La déclaration est une fiche descriptive envoyée au modèle. Elle explique le nom de l'outil, son usage et les arguments acceptés. Elle ne contient pas le code de la fonction Python. Le modèle n'exécute donc pas cette déclaration lui-même.
+
+Pour une initiation, retenez la différence entre le **contrat** (ce que le modèle peut demander) et l'**implémentation** (ce que le backend exécute).
+
 
 
 ```python
+# Décrire l'outil au modèle : ce dictionnaire ne contient pas son implémentation.
 tool = {
     "type": "function",
     "name": "get_delay",
     "description": "Consulter un retard annoncé fictif.",
+    # Définir le schéma JSON des arguments autorisés.
     "parameters": {
         "type": "object",
         "properties": {"train_id": {"type": "string"}},
+        # Exiger la présence de l'identifiant du train.
         "required": ["train_id"],
+        # Interdire les arguments supplémentaires.
         "additionalProperties": False
     },
+    # Demander au fournisseur de respecter le schéma déclaré.
     "strict": True
 }
 ```
@@ -119,28 +157,44 @@ tool = {
 
 ### Boucle réelle OpenAI (un tour d'outil)
 
+!!! info "Approfondissement pratique"
+    Cet exemple montre comment relier les deux appels API et la fonction locale. Il n'est pas nécessaire de mémoriser le protocole. Pour comprendre la notion, le schéma et l'exemple sans API suffisent.
+
+Le premier appel peut renvoyer une demande d'outil. Le backend la traite et ajoute le résultat à l'historique. Le second appel peut produire la réponse finale à partir de ce résultat. Les éléments call_id et function_call_output relient les deux étapes.
+
 
 
 ```python
 import os
 from openai import OpenAI
+# Créer le client API et charger la configuration du modèle.
 client = OpenAI()
 model = os.environ["OPENAI_MODEL"]
+# Préparer la question de départ.
 history = [{"role":"user","content":"Quel est le retard du train RI-42 ?"}]
+# Premier appel : le modèle peut demander un outil.
 r = client.responses.create(model=model, input=history, tools=[tool])
+# Conserver les éléments renvoyés par le modèle pour le prochain appel.
 history += r.output
+# Sélectionner les demandes d'appel de fonction.
 calls = [item for item in r.output if item.type == "function_call"]
+# Traiter chaque demande si le modèle a choisi d'utiliser un outil.
 if calls:
     for call in calls:
+        # Valider puis exécuter l'outil dans le backend.
         try:
             result = dispatch(call.name, call.arguments)
+        # Retourner une erreur contrôlée si la demande n'est pas valide.
         except (ValueError, TypeError):
             result = {"error": "Appel invalide"}
+        # Associer le résultat de l'outil à l'identifiant exact de la demande.
         history.append({"type":"function_call_output",
                         "call_id":call.call_id,
                         "output":json.dumps(result, ensure_ascii=False)})
+    # Second appel : demander une réponse qui tient compte du résultat.
     final = client.responses.create(model=model, input=history)
     print(final.output_text)
+# Sans demande d'outil, le premier appel a déjà proposé une réponse.
 else:
     print(r.output_text)
 ```

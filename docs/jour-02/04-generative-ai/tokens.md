@@ -18,7 +18,15 @@ Un tokenizer transforme une chaîne de caractères en éléments d'un vocabulair
 
 *Découpage illustratif, non calculé par un tokenizer réel.*
 
+### Pourquoi découper le texte ?
+
+Un ordinateur ne manipule pas directement le sens d'une phrase. Il faut une représentation numérique. Un vocabulaire associe des unités de texte à des identifiants. Le modèle reçoit une séquence de ces identifiants et non le texte brut.
+
+Un même mot peut être découpé en plusieurs unités, par exemple un mot rare peut être composé de fragments connus. Les IDs sont des indices : 42 ne signifie pas un mot deux fois plus important que 21.
+
 ## 2. Une vraie tokenisation en Python
+
+Le programme suivant charge **uniquement le tokenizer**, pas le grand modèle complet. Il affiche les unités, leurs IDs, leur nombre et le décodage. Vous pouvez d'abord lire les sorties et le vocabulaire miniature sans rien installer.
 
 
 
@@ -32,11 +40,16 @@ python -m pip install transformers
 ```python
 from transformers import AutoTokenizer
 
+# Charger les règles de découpage et le vocabulaire du modèle GPT-2.
 tok = AutoTokenizer.from_pretrained("openai-community/gpt2")
+# Choisir une phrase de départ.
 phrase = "Le train arrive en retard."
+# Convertir la phrase en une liste d'identifiants entiers.
 ids = tok.encode(phrase)
+# Observer les unités du vocabulaire correspondant aux identifiants.
 print("Tokens :", tok.convert_ids_to_tokens(ids))
 print("IDs :", ids)
+# Compter les tokens, puis reconstruire le texte à partir des identifiants.
 print("Nombre :", len(ids))
 print("Décodage :", tok.decode(ids))
 ```
@@ -70,11 +83,16 @@ Le tokenizer GPT-2 sert ici d'exemple reproductible ; un modèle différent peut
 Un vocabulaire pédagogique attribue un ID à chaque unité. Il ne reproduit pas GPT-2 ; il montre la correspondance texte ↔ IDs.
 
 ```python
+# Définir un vocabulaire miniature : chaque token possède son propre identifiant.
 vocab = {"Le": 10, "train": 24, "arrive": 31,
          "en": 7, "retard": 42, ".": 3}
+# Utiliser des tokens déjà découpés pour isoler la conversion en nombres.
 tokens = ["Le", "train", "arrive", "en", "retard", "."]
+# Parcourir les tokens et récupérer leur identifiant dans le dictionnaire.
 ids = [vocab[token] for token in tokens]
+# Inverser le dictionnaire pour retrouver les unités à partir de leurs IDs.
 inverse = {value: key for key, value in vocab.items()}
+# Afficher les entrées, la représentation numérique et le décodage.
 print("Tokens :", tokens)
 print("IDs :", ids)
 print("Nombre :", len(ids))
@@ -110,6 +128,14 @@ Unités décodées : ['Le', 'train', 'arrive', 'en', 'retard', '.']</code></pre>
 ## 3. Fenêtre de contexte et coût
 
 La fenêtre de contexte limite la quantité de tokens traitables selon le modèle. Messages système, historique, extraits RAG et sortie consomment des ressources. Les tarifs et limites dépendent du fournisseur. Une longue requête peut être tronquée ou rejetée ; réservez une marge pour la réponse.
+
+### Ne pas confondre
+
+| Tokenisation | Embedding |
+|---|---|
+| Découper et obtenir des identifiants | Représenter les unités ou textes par des vecteurs |
+| Ex. ID 24 | Ex. [0.2, 0.8, ...] |
+| Dépend du vocabulaire | Dépend des paramètres appris |
 
 ## 4. Exercice de lecture
 

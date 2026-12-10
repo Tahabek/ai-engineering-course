@@ -16,6 +16,18 @@ Un développeur qui connaît déjà Python peut apprendre une nouvelle biblioth�
 
 ## 2. Pré-entraînement
 
+### Trois mots à connaître
+
+| Terme | En langage simple |
+|---|---|
+| Corpus | Ensemble de textes utilisé comme données |
+| Paramètres ou poids | Nombres internes ajustés pendant l'apprentissage |
+| Objectif d'apprentissage | Règle qui indique au modèle ce qu'il doit apprendre à prédire |
+
+### Exemple intuitif
+
+On montre au modèle des séquences telles que « Le train arrive en gare ». Pendant l'apprentissage auto-régressif, il doit notamment prédire des unités suivantes à partir de celles qui précèdent. Les erreurs servent à ajuster ses paramètres. À l'inférence, ses poids sont fixés : on lui fournit une nouvelle entrée.
+
 Le modèle ajuste ses paramètres à partir d'un objectif d'apprentissage et d'un grand corpus. Un modèle de langage auto-régressif apprend notamment à prédire les tokens suivants. Les données, l'architecture et l'objectif influencent ses compétences et ses biais. Un modèle pré-entraîné ne garantit ni l'exactitude ni l'actualité.
 
 ## 3. Fine-tuning et transfert
@@ -23,6 +35,8 @@ Le modèle ajuste ses paramètres à partir d'un objectif d'apprentissage et d'u
 Pour classer des tickets, on peut partir d'un modèle de langue puis adapter une tête de classification et éventuellement d'autres paramètres. Il faut un dataset adapté, une séparation rigoureuse et des métriques, exactement comme au Jour 1. Le fine-tuning n'est pas la meilleure solution pour mettre à jour des faits changeants : un RAG est souvent plus approprié.
 
 ## 4. Inférence et choix
+
+Le choix dépend du résultat recherché, et non de la popularité du modèle. Un classifieur renvoie une classe prédéfinie ; un modèle génératif construit une sortie plus libre. Le RAG recherche des documents au moment de la question. Nous détaillerons ces notions au fil de la journée.
 
 | Besoin | Premier essai | Pourquoi |
 |---|---|---|

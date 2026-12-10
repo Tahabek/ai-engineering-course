@@ -10,6 +10,23 @@
 
 </div>
 
+## Avant de commencer : que va-t-on apprendre ?
+
+Imaginez que vous développez une application de voyage. Hier, vous avez entraîné un modèle capable de prédire un retard. Aujourd'hui, un voyageur veut **poser une question en français**, obtenir une réponse lisible et retrouver la source de l'information.
+
+| Besoin | Brique étudiée | Résultat |
+|---|---|---|
+| Classer un avis | Modèle pré-entraîné | Une catégorie ou des étoiles |
+| Rédiger une réponse | LLM | Un texte |
+| Intégrer le modèle dans un logiciel | API | Une réponse exploitable par le backend |
+| Consulter une donnée métier | Function Calling | Un résultat fourni par une fonction |
+| Répondre à partir de documents | RAG | Une réponse accompagnée de sources |
+
+Vous n'avez pas besoin de connaître les réseaux neuronaux, les Transformers ou les API d'IA avant cette journée. Nous partirons de ce que vous connaissez déjà : des données, des fonctions Python et des applications web.
+
+!!! tip "Le parcours essentiel"
+    Comprendre les idées, savoir lire les exemples Python et distinguer les composants. Les calculs internes et les comparaisons de frameworks sont des approfondissements facultatifs. Il n'est pas demandé d'entraîner un LLM.
+
 ## Objectifs pédagogiques
 
 Après le Jour 1, vous savez construire et évaluer un modèle prédictif. Aujourd'hui, vous apprenez à réutiliser des modèles pré-entraînés et à intégrer un système génératif dans une application. Il n'est pas nécessaire de savoir entraîner un Transformer.

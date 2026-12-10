@@ -12,6 +12,19 @@
 
 ## 1. Quatre composants séparables
 
+### Pourquoi parler d'orchestration ?
+
+Notre RAG comporte plusieurs opérations. Une fonction cherche des passages, une autre les rassemble dans un contexte, puis un modèle peut produire une réponse. L'orchestration organise ces opérations dans le bon ordre et transmet le résultat de l'une à la suivante.
+
+| Composant | Entrée | Sortie |
+|---|---|---|
+| Retriever | Question | Passages retrouvés |
+| Constructeur de contexte | Passages | Texte avec sources |
+| Générateur | Question et contexte | Réponse |
+| Validation | Réponse et sources | Résultat exploitable ou rejet |
+
+Un retriever n'est donc pas un LLM : c'est le composant chargé de récupérer des informations.
+
 Le retriever renvoie des extraits. Le constructeur de contexte ajoute leurs identifiants et une limite de taille. Le générateur utilise ces extraits et la question. Le validateur vérifie le contrat de sortie et les références. Garder ces fonctions séparées facilite les tests.
 
 
@@ -20,6 +33,10 @@ Le retriever renvoie des extraits. Le constructeur de contexte ajoute leurs iden
 *Indexation et génération dans un RAG — illustration originale, données d'exemple fictives.*
 
 ## 2. LangChain : une chaîne minimaliste
+
+LangChain est une bibliothèque qui aide à relier des composants d'une application d'IA. Ici, nous utilisons deux fonctions Python simples. RunnableLambda permet de les intégrer dans une chaîne. L'opérateur de composition transmet la sortie de la première fonction à la seconde.
+
+Le passage est fourni fictivement par la première fonction pour isoler l'orchestration. Dans le TP, cette fonction sera reliée à la recherche Chroma. Le code local ne réalise aucune génération LLM.
 
 
 
@@ -34,16 +51,22 @@ python -m pip install langchain-core
 from langchain_core.runnables import RunnableLambda
 
 # Fonctions fictives pour isoler l'orchestration.
+# Simuler une recherche qui renvoie la question et une source connue.
 def retrieve(question):
     return {"question": question, "sources": [
         {"id":"D01","text":"Retard annoncé : 20 minutes."}
     ]}
 
+# Transformer les sources retrouvées en texte accompagné d'identifiants.
 def context(data):
+    # Assembler chaque source sur une ligne distincte.
     passages = "\n".join(f"[{s['id']}] {s['text']}" for s in data["sources"])
+    # Conserver la question initiale et le contexte préparé.
     return {"question":data["question"],"context":passages}
 
+# Relier les deux fonctions : la sortie de retrieve entre dans context.
 chain = RunnableLambda(retrieve) | RunnableLambda(context)
+# Lancer la chaîne sur un exemple de question.
 print(chain.invoke("Quel retard ?"))
 ```
 
@@ -69,6 +92,12 @@ print(chain.invoke("Quel retard ?"))
 La sortie contient la question et le contexte sourcé. Ce code ne génère pas une réponse LLM : il prépare l'entrée. Le TP3 remplace le retriever fictif par Chroma et fournit une vraie étape de génération optionnelle.
 
 ## 3. Génération et citations
+
+### Du contexte à la réponse finale
+
+Supposons que la recherche ait retrouvé le passage « [D01] Retard annoncé : 20 minutes ». Notre programme envoie au modèle la question, ce passage et une consigne de ne pas inventer d'information. Une réponse possible serait « Le retard annoncé est de 20 minutes [D01] ».
+
+Si le passage ne contient aucune cause du retard, la réponse doit le reconnaître. La référence D01 permet à l'utilisateur ou au backend de vérifier le texte d'origine. Une référence inventée ou une affirmation non étayée doit être traitée comme une erreur.
 
 Un prompt doit distinguer question, règles et extraits. Les identifiants de sources permettent d'associer une affirmation à un passage. Validez que les citations existent et que les passages étayent les affirmations. Une citation présente ne suffit pas à démontrer la fidélité.
 

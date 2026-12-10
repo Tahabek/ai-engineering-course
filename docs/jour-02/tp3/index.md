@@ -16,6 +16,12 @@ L'assistant doit retrouver les informations pertinentes et conserver leurs sourc
 
 ![Architecture du RAG](../../assets/diagrams/jour-02/rag.svg)
 
+### Avant de commencer
+
+Le TP vous accompagne étape par étape. Vous n'avez pas à écrire une base vectorielle, un modèle d'embeddings ou une interface web à partir de zéro : les composants sont fournis. Les fonctions marquées TODO permettent de pratiquer les cinq opérations essentielles. Lisez leurs commentaires, puis exécutez les cellules dans l'ordre.
+
+Le mode local par défaut utilise TF-IDF, une représentation fondée sur les mots du corpus, et restitue des extraits. Il permet de comprendre la recherche sans compte API. Le mode sémantique et la génération LLM réelle sont des extensions si les ressources nécessaires sont disponibles.
+
 ## 2. Ressources
 
 [ Télécharger le TP3 complet (.zip)](../../assets/downloads/jour-02/tp3/TP3_Rail_Intelligence_Etudiant.zip){ .md-button .md-button--primary download="TP3_Rail_Intelligence_Etudiant.zip" }

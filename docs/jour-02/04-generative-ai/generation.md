@@ -12,6 +12,12 @@
 
 ## 1. Logits et probabilités
 
+### Comment le modèle choisit-il un token ?
+
+Reprenons « Le train arrive en… ». À cette étape, le modèle a produit un score pour chaque token candidat. Le terme **logit** désigne ce score brut. Le softmax convertit les scores en valeurs positives dont la somme vaut 1 : une distribution de probabilités.
+
+Dans notre simulation, nous ne gardons que quatre candidats fictifs. Un vrai modèle calcule des scores sur son vocabulaire entier. La température change la répartition des probabilités, pas le contenu du contexte.
+
 Le modèle produit des scores (logits) sur son vocabulaire. Le softmax transforme ces scores en distribution de probabilités. La température T strictement positive divise les logits avant softmax. Une petite température concentre la distribution ; une grande l'aplatit. Certains fournisseurs n'exposent pas tous ces paramètres.
 
 <div class="j2-lab" data-j2="temperature">
@@ -27,19 +33,32 @@ Le modèle produit des scores (logits) sur son vocabulaire. Le softmax transform
 
 ## 2. Reproduire le calcul
 
+Essayez d'abord une température de 0,2 puis de 2 dans le simulateur. La barre du token « retard » devient plus ou moins dominante. À chaque température, la somme des probabilités reste égale à 100 %.
+
+### Code de démonstration
+
+Le code suivant reproduit ce calcul. Le détail mathématique est facultatif pour utiliser un LLM ; il explique le graphique.
+
 
 
 ```python
 import numpy as np
+# Définir quatre scores fictifs, un par candidat de token.
 z = np.array([3., 2., 1.3, .2])
 
+# Transformer les logits en probabilités à une température donnée.
 def softmax_temperature(z, T):
+    # Refuser une température invalide afin d'éviter une division par zéro.
     if T <= 0:
         raise ValueError("T doit être positive")
+    # Centrer les scores pour la stabilité numérique, puis appliquer la température.
     a = (z - z.max()) / T
+    # Transformer les scores en quantités positives.
     e = np.exp(a)
+    # Normaliser les valeurs pour obtenir une somme égale à 1.
     return e / e.sum()
 
+# Comparer la distribution pour trois températures différentes.
 for T in [0.2, 1., 2.]:
     print(T, np.round(softmax_temperature(z, T), 3))
 ```
@@ -82,6 +101,9 @@ for T in [0.2, 1., 2.]:
 | Top-p | Limiter au plus petit ensemble atteignant une masse cumulée p |
 
 Les paramètres et leurs interactions dépendent des API. Une température basse ne garantit pas des réponses justes ; une température nulle, lorsqu'elle est acceptée, ne garantit pas toujours une reproductibilité parfaite.
+
+!!! tip "Réglage de départ"
+    Pour une application qui reformule une information précise, on choisit généralement une génération peu aléatoire lorsque ce paramètre existe. Pour une tâche créative, davantage de diversité peut être utile. Il faut tester le résultat sur le cas métier ; aucun réglage ne garantit la véracité.
 
 ## 4. Hallucinations et limites
 

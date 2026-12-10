@@ -19,7 +19,15 @@ Une recherche exacte peut rater « arrivée tardive » si le document contient �
 
 *Projection pédagogique de vecteurs sémantiques — illustration originale, données d'exemple fictives.*
 
+### À quoi ressemble un embedding ?
+
+Imaginez une carte avec des points. Les phrases parlant du train sont plutôt proches les unes des autres ; un texte de cuisine se trouve ailleurs. Un embedding réel comporte souvent beaucoup plus que deux coordonnées. Le graphique précédent est une projection illustrative en deux dimensions, pas une représentation exacte du modèle.
+
+Un vecteur est simplement une liste de nombres. Un encodeur de phrases est le programme qui transforme un texte en cette liste. Nous pouvons ensuite comparer deux listes de nombres.
+
 ## 2. Similarité cosinus
+
+Le cosinus répond à une question simple : est-ce que les deux vecteurs pointent dans des directions proches ? Une valeur proche de 1 signifie que les directions se ressemblent ; une valeur proche de 0 signifie qu'elles sont presque perpendiculaires ; une valeur proche de -1 signifie qu'elles sont opposées.
 
 Pour deux vecteurs non nuls, le cosinus est le produit scalaire divisé par le produit de leurs normes. Il varie de -1 à 1. Deux vecteurs parallèles et de même orientation ont une similarité de 1. Un vecteur nul ne permet pas de définir ce cosinus.
 
@@ -44,10 +52,14 @@ Similarité = 0.8
 
 ```python
 import numpy as np
+# Créer deux vecteurs de deux coordonnées pour faciliter le calcul.
 A = np.array([1., 0.])
 B = np.array([.8, .6])
+# Calculer le produit scalaire : somme des produits des coordonnées.
 dot = np.dot(A, B)
+# Calculer le produit des longueurs des deux vecteurs non nuls.
 norms = np.linalg.norm(A) * np.linalg.norm(B)
+# Afficher les valeurs intermédiaires et la similarité cosinus.
 print(f"Produit scalaire : {dot:.2f}")
 print(f"Produit des normes : {norms:.2f}")
 print(f"Similarité cosinus : {dot / norms:.2f}")
@@ -74,6 +86,11 @@ Similarité cosinus : 0.80</code></pre>
 
 ## 3. Des embeddings réels
 
+Après les deux vecteurs de démonstration, nous utilisons un modèle déjà entraîné à représenter des phrases. Le programme fabrique trois vecteurs, puis compare toutes les paires. Chaque case de la matrice correspond à deux phrases : la diagonale compare une phrase avec elle-même. La matrice est symétrique.
+
+!!! tip "L'essentiel"
+    Pour rechercher des passages, on encode les textes de référence et la question avec le même modèle. On compare ensuite les vecteurs. Il ne faut pas apprendre par cœur leurs coordonnées.
+
 
 
 ```bash
@@ -87,14 +104,19 @@ python -m pip install sentence-transformers
 from sentence_transformers import SentenceTransformer
 import numpy as np
 
+# Charger le modèle pré-entraîné qui transforme une phrase en vecteur.
 encoder = SentenceTransformer(
     "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 )
+# Préparer deux phrases proches en sens et une phrase sur un autre sujet.
 phrases = ["Le train arrive en retard",
            "Le trajet a pris du retard",
            "Le restaurant sert des pâtes"]
+# Calculer un vecteur par phrase et normaliser chaque vecteur.
 E = encoder.encode(phrases, normalize_embeddings=True)
+# Observer le nombre de vecteurs et leurs dimensions.
 print("Dimensions :", E.shape)
+# Comparer toutes les paires par produit scalaire (cosinus car normalisées).
 print("Similarités :", np.round(E @ E.T, 3))
 ```
 
