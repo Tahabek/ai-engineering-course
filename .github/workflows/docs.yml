@@ -1,6 +1,10 @@
 name: Publier le cours
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/assets/downloads/jour-01/tp1/TP1_Rail_Intelligence_Etudiant.zip'
 permissions:
   contents: read
   pages: write
@@ -21,6 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - run: python scripts/prepare_tp1.py
       - run: python scripts/check_structure.py
       - run: python scripts/check_tp1.py
       - run: zensical build --clean --strict
