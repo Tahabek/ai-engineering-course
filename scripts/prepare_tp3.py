@@ -25,7 +25,7 @@ for name in ['modeles','llm','embeddings','attention','api','tool','rag','chunki
 for p in (root/'docs/jour-02').rglob('*.md'):
     text=p.read_text(encoding='utf-8')
     assert 'Plan — à rédiger' not in text and 'Chapitre à rédiger' not in text, p
-    for block in re.findall(r'(?ms)^```python\s*\n(.*?)^```", text):
+    for block in re.findall(r'(?ms)^```python\s*\n(.*?)^```', text):
         ast.parse(block)
 with zipfile.ZipFile(folder/'TP3_Rail_Intelligence_Etudiant.zip','w',zipfile.ZIP_DEFLATED) as z:
     for name in names:
