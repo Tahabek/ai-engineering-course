@@ -84,24 +84,39 @@ Le pipeline apprend les moyennes et écarts-types puis mémorise les exemples tr
 
 ## Sous-apprentissage, bon ajustement et surapprentissage
 
-![Comparaison des trois régimes sur les mêmes données](../../assets/diagrams/jour-01/ml/knn-trois-regimes.svg)
+Mêmes 80 points d’entraînement synthétiques (dont cinq labels bruités) et 240 points de validation indépendants. Les points sont les observations train ; le fond représente la classe prédite.
 
-[Voir le graphique en grand format ↗](../../assets/diagrams/jour-01/ml/knn-trois-regimes.svg)
+### 1. Sous-apprentissage
 
-| Régime | Comment le reconnaître ? |
-|---|---|
-| Sous-apprentissage (underfitting) | k trop grand : le vote lisse les groupes et ignore les particularités. |
-| Bon compromis | k intermédiaire : frontière stable et pertinente. |
-| Surapprentissage (overfitting) | k très petit, notamment 1 : le modèle suit les observations bruitées. |
+![Sous-apprentissage — knn](../../assets/diagrams/jour-01/ml/knn-sous.svg)
 
+**Diagnostic :** k trop grand : le vote lisse les groupes et ignore les particularités.
 
-### Que faire concrètement dans chacun des trois cas ?
+**Accuracy train / validation :** 51,2 % / 50,0 %.
 
-| Diagnostic | Actions correctives à tester |
-|---|---|
-| Sous-apprentissage | Réduire `n_neighbors` progressivement (79 → 21 → 11 → 7 par exemple). Vérifier que les distances sont pertinentes : normaliser les échelles, retirer les variables non informatives et choisir une distance adaptée. |
-| Surapprentissage | Augmenter `n_neighbors` (1 → 3 → 7 → 11). Tester `weights='uniform'` pour lisser les voisins ; la pondération par distance peut au contraire renforcer les points proches, donc la valider séparément. Corriger les labels bruités et enrichir les données représentatives. |
-| Bon compromis | Dans l'exemple, k=7 donne 88,8 % / 89,2 %, contre 100 % / 79,6 % avec k=1. Garder la valeur qui généralise et dont la latence reste acceptable. |
+**Correction à tester :** Réduire `n_neighbors` progressivement (79 → 21 → 11 → 7 par exemple). Vérifier que les distances sont pertinentes : normaliser les échelles, retirer les variables non informatives et choisir une distance adaptée.
+
+### 2. Bon ajustement — bon compromis
+
+![Bon ajustement — bon compromis — knn](../../assets/diagrams/jour-01/ml/knn-bon.svg)
+
+**Diagnostic :** k intermédiaire : frontière stable et pertinente.
+
+**Accuracy train / validation :** 88,8 % / 89,2 %.
+
+**Décision / correction :** Dans l'exemple, k=7 donne 88,8 % / 89,2 %, contre 100 % / 79,6 % avec k=1. Garder la valeur qui généralise et dont la latence reste acceptable.
+
+### 3. Surapprentissage
+
+![Surapprentissage — knn](../../assets/diagrams/jour-01/ml/knn-sur.svg)
+
+**Diagnostic :** k très petit, notamment 1 : le modèle suit les observations bruitées.
+
+**Accuracy train / validation :** 100,0 % / 79,6 %.
+
+**Correction à tester :** Augmenter `n_neighbors` (1 → 3 → 7 → 11). Tester `weights='uniform'` pour lisser les voisins ; la pondération par distance peut au contraire renforcer les points proches, donc la valider séparément. Corriger les labels bruités et enrichir les données représentatives.
+
+[Comparer les trois représentations côte à côte ↗](../../assets/diagrams/jour-01/ml/knn-trois-regimes.svg)
 
 **Réglages candidats :** `n_neighbors` dans `[1, 3, 5, 7, 11, 21]` (toutes les valeurs doivent être inférieures ou égales à la taille du plus petit pli train) ; `weights` uniform/distance ; distance euclidienne ou Manhattan.
 

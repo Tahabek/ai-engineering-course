@@ -7,21 +7,33 @@ La forêt réduit souvent la variance par agrégation, mais ses arbres peuvent r
 
 ## Trois comportements sur les mêmes données
 
-![Frontières de décision calculées avec trois configurations](../../assets/diagrams/jour-01/ml/foret-trois-regimes.svg)
+[Comparer les trois représentations côte à côte ↗](../../assets/diagrams/jour-01/ml/foret-trois-regimes.svg)
 
 Chaque modèle est ajusté sur les mêmes 80 points (dont 5 labels inversés volontairement). La validation indépendante contient 240 points avec le bruit des caractéristiques, sans inversion volontaire des labels. Les labels d’entraînement ont donc un bruit supplémentaire connu ; la baisse de validation illustre la sensibilité à ce bruit, et l’écart seul ne prouve pas un surapprentissage. Le fond représente la classe prédite ; les points dessinés sont les données train. Les scores de validation ne servent pas à ajuster les coefficients.
 
 ### 1. Sous-apprentissage
 
-Des arbres de profondeur 1 restent des modèles très simples, même agrégés. **Accuracy train : 87.5% ; validation : 83.8%.**
+![Sous-apprentissage — random-forest](../../assets/diagrams/jour-01/ml/random-forest-sous.svg)
+
+**Diagnostic :** Des arbres de profondeur 1 restent des modèles très simples, même agrégés. **Accuracy train : 87.5% ; validation : 83.8%.**
+
+**Correction / décision :** Augmenter la profondeur des arbres, réduire un `min_samples_leaf` trop élevé, revoir `max_features` si les arbres ne rencontrent pas assez de variables informatives. Augmenter `n_estimators` seulement si la moyenne est encore instable.
 
 ### 2. Bon compromis
 
-Des arbres de profondeur intermédiaire saisissent mieux les interactions. **Accuracy train : 90.0% ; validation : 89.6%.**
+![Bon ajustement — bon compromis — random-forest](../../assets/diagrams/jour-01/ml/random-forest-bon.svg)
+
+**Diagnostic :** Des arbres de profondeur intermédiaire saisissent mieux les interactions. **Accuracy train : 90.0% ; validation : 89.6%.**
+
+**Correction / décision :** Dans l'exemple, profondeur 2 : 90,0 % / 89,6 %, contre 100,0 % / 88,3 % pour les arbres libres. Comparer les moyennes et écarts-types sur plusieurs plis, ainsi que le coût de calcul.
 
 ### 3. Surapprentissage
 
-Des arbres libres peuvent encore capter le bruit ; la forêt réduit parfois l’écart par rapport à un arbre unique, mais pas toujours. **Accuracy train : 100.0% ; validation : 88.3%.**
+![Surapprentissage — random-forest](../../assets/diagrams/jour-01/ml/random-forest-sur.svg)
+
+**Diagnostic :** Des arbres libres peuvent encore capter le bruit ; la forêt réduit parfois l’écart par rapport à un arbre unique, mais pas toujours. **Accuracy train : 100.0% ; validation : 88.3%.**
+
+**Correction / décision :** Limiter la profondeur, augmenter `min_samples_leaf`, ajuster `max_features` pour favoriser la diversité si nécessaire, supprimer les variables à fuite ou les identifiants. Collecter davantage de données fiables.
 
 ## Courbe de validation
 
@@ -46,13 +58,7 @@ Le bon compromis désigne ici la configuration la mieux placée sur cette valida
 Augmenter n_estimators stabilise généralement la moyenne, avec un coût de calcul supplémentaire. Ce n’est pas le réglage principal pour contrôler la complexité de chaque arbre. max_features influence la diversité ; le nombre d’arbres ne doit pas être confondu avec la profondeur.
 
 
-## Que faire concrètement dans chacun des trois cas ?
-
-| Diagnostic | Actions correctives à tester |
-|---|---|
-| Sous-apprentissage | Augmenter la profondeur des arbres, réduire un `min_samples_leaf` trop élevé, revoir `max_features` si les arbres ne rencontrent pas assez de variables informatives. Augmenter `n_estimators` seulement si la moyenne est encore instable. |
-| Surapprentissage | Limiter la profondeur, augmenter `min_samples_leaf`, ajuster `max_features` pour favoriser la diversité si nécessaire, supprimer les variables à fuite ou les identifiants. Collecter davantage de données fiables. |
-| Bon compromis | Dans l'exemple, profondeur 2 : 90,0 % / 89,6 %, contre 100,0 % / 88,3 % pour les arbres libres. Comparer les moyennes et écarts-types sur plusieurs plis, ainsi que le coût de calcul. |
+## Régler et vérifier le modèle
 
 **Réglages candidats :** `max_depth` dans `[2, 5, 10, None]`, `min_samples_leaf` dans `[1, 5, 10]`, `max_features` dans `['sqrt', 0.5, 1.0]`, `n_estimators` dans `[100, 200]` ; commencer par un sous-ensemble des combinaisons.
 

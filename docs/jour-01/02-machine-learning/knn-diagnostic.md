@@ -7,21 +7,33 @@ Dans la reconnaissance de fruits, une observation atypique (fruit mal étiqueté
 
 ## Trois comportements sur les mêmes données
 
-![Frontières de décision calculées avec trois configurations](../../assets/diagrams/jour-01/ml/knn-trois-regimes.svg)
+[Comparer les trois représentations côte à côte ↗](../../assets/diagrams/jour-01/ml/knn-trois-regimes.svg)
 
 Chaque modèle est ajusté sur les mêmes 80 points (dont 5 labels inversés volontairement). La validation indépendante contient 240 points avec le bruit des caractéristiques, sans inversion volontaire des labels. Les labels d’entraînement ont donc un bruit supplémentaire connu ; la baisse de validation illustre la sensibilité à ce bruit, et l’écart seul ne prouve pas un surapprentissage. Le fond représente la classe prédite ; les points dessinés sont les données train. Les scores de validation ne servent pas à ajuster les coefficients.
 
 ### 1. Sous-apprentissage
 
-Un très grand k dilue les groupes locaux : presque tous les voisins votent ensemble. **Accuracy train : 51.2% ; validation : 50.0%.**
+![Sous-apprentissage — knn](../../assets/diagrams/jour-01/ml/knn-sous.svg)
+
+**Diagnostic :** Un très grand k dilue les groupes locaux : presque tous les voisins votent ensemble. **Accuracy train : 51.2% ; validation : 50.0%.**
+
+**Correction / décision :** Réduire `n_neighbors` progressivement (79 → 21 → 11 → 7 par exemple). Vérifier que les distances sont pertinentes : normaliser les échelles, retirer les variables non informatives et choisir une distance adaptée.
 
 ### 2. Bon compromis
 
-Un k intermédiaire lisse les fluctuations locales tout en respectant les groupes. **Accuracy train : 88.8% ; validation : 89.2%.**
+![Bon ajustement — bon compromis — knn](../../assets/diagrams/jour-01/ml/knn-bon.svg)
+
+**Diagnostic :** Un k intermédiaire lisse les fluctuations locales tout en respectant les groupes. **Accuracy train : 88.8% ; validation : 89.2%.**
+
+**Correction / décision :** Dans l'exemple, k=7 donne 88,8 % / 89,2 %, contre 100 % / 79,6 % avec k=1. Garder la valeur qui généralise et dont la latence reste acceptable.
 
 ### 3. Surapprentissage
 
-Avec k=1, chaque point train vote pour lui-même ; un label erroné crée une petite région parasite. **Accuracy train : 100.0% ; validation : 79.6%.**
+![Surapprentissage — knn](../../assets/diagrams/jour-01/ml/knn-sur.svg)
+
+**Diagnostic :** Avec k=1, chaque point train vote pour lui-même ; un label erroné crée une petite région parasite. **Accuracy train : 100.0% ; validation : 79.6%.**
+
+**Correction / décision :** Augmenter `n_neighbors` (1 → 3 → 7 → 11). Tester `weights='uniform'` pour lisser les voisins ; la pondération par distance peut au contraire renforcer les points proches, donc la valider séparément. Corriger les labels bruités et enrichir les données représentatives.
 
 ## Courbe de validation
 
@@ -46,13 +58,7 @@ Le bon compromis désigne ici la configuration la mieux placée sur cette valida
 Le choix de k dépend du nombre de points, de la métrique et de la distribution. Ajuster le scaler seulement sur train (dans chaque pli). Un k impair limite certaines égalités en binaire, sans éliminer tous les cas de distances égales.
 
 
-## Que faire concrètement dans chacun des trois cas ?
-
-| Diagnostic | Actions correctives à tester |
-|---|---|
-| Sous-apprentissage | Réduire `n_neighbors` progressivement (79 → 21 → 11 → 7 par exemple). Vérifier que les distances sont pertinentes : normaliser les échelles, retirer les variables non informatives et choisir une distance adaptée. |
-| Surapprentissage | Augmenter `n_neighbors` (1 → 3 → 7 → 11). Tester `weights='uniform'` pour lisser les voisins ; la pondération par distance peut au contraire renforcer les points proches, donc la valider séparément. Corriger les labels bruités et enrichir les données représentatives. |
-| Bon compromis | Dans l'exemple, k=7 donne 88,8 % / 89,2 %, contre 100 % / 79,6 % avec k=1. Garder la valeur qui généralise et dont la latence reste acceptable. |
+## Régler et vérifier le modèle
 
 **Réglages candidats :** `n_neighbors` dans `[1, 3, 5, 7, 11, 21]` (toutes les valeurs doivent être inférieures ou égales à la taille du plus petit pli train) ; `weights` uniform/distance ; distance euclidienne ou Manhattan.
 

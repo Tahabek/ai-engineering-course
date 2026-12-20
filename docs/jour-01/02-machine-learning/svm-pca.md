@@ -1,4 +1,7 @@
-# SVM et compléments facultatifs
+# Approfondissements facultatifs — SVM et PCA
+
+!!! info "Hors parcours obligatoire"
+    Le SVM et la PCA sont proposés uniquement pour aller plus loin en autonomie : ils ne sont exigés ni lors des contrôles ni pour le projet fil rouge.
 
 ## SVM — séparer deux classes avec une marge
 

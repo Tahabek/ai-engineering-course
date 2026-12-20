@@ -7,21 +7,33 @@ La régression logistique peut manquer une frontière courbe, ou devenir trop fl
 
 ## Trois comportements sur les mêmes données
 
-![Frontières de décision calculées avec trois configurations](../../assets/diagrams/jour-01/ml/logistique-trois-regimes.svg)
+[Comparer les trois représentations côte à côte ↗](../../assets/diagrams/jour-01/ml/logistique-trois-regimes.svg)
 
 Chaque modèle est ajusté sur les mêmes 80 points (dont 5 labels inversés volontairement). La validation indépendante contient 240 points avec le bruit des caractéristiques, sans inversion volontaire des labels. Les labels d’entraînement ont donc un bruit supplémentaire connu ; la baisse de validation illustre la sensibilité à ce bruit, et l’écart seul ne prouve pas un surapprentissage. Le fond représente la classe prédite ; les points dessinés sont les données train. Les scores de validation ne servent pas à ajuster les coefficients.
 
 ### 1. Sous-apprentissage
 
-Frontière linéaire : elle ne peut pas suivre la courbure des groupes. **Accuracy train : 85.0% ; validation : 84.2%.**
+![Sous-apprentissage — regression-logistique](../../assets/diagrams/jour-01/ml/regression-logistique-sous.svg)
+
+**Diagnostic :** Frontière linéaire : elle ne peut pas suivre la courbure des groupes. **Accuracy train : 85.0% ; validation : 84.2%.**
+
+**Correction / décision :** Si une frontière linéaire est insuffisante, ajouter des interactions ou des features polynomiales modestes (degré 2–3). Si la pénalité est excessive, augmenter `C` ; vérifier la convergence du solveur (augmenter `max_iter` uniquement si nécessaire).
 
 ### 2. Bon compromis
 
-Avec quelques interactions polynomiales, la frontière épouse la tendance sans suivre chaque erreur. **Accuracy train : 90.0% ; validation : 93.3%.**
+![Bon ajustement — bon compromis — regression-logistique](../../assets/diagrams/jour-01/ml/regression-logistique-bon.svg)
+
+**Diagnostic :** Avec quelques interactions polynomiales, la frontière épouse la tendance sans suivre chaque erreur. **Accuracy train : 90.0% ; validation : 93.3%.**
+
+**Correction / décision :** Retenir le modèle au meilleur score validation avec un seuil réglé sur validation, pas sur test. Dans l'exemple : degré 3, 90,0 % train et 93,3 % validation, plutôt que degré 12 (97,5 % / 85,4 %).
 
 ### 3. Surapprentissage
 
-Avec un degré élevé et une pénalité faible, la frontière peut se déformer pour suivre les labels bruités. **Accuracy train : 97.5% ; validation : 85.4%.**
+![Surapprentissage — regression-logistique](../../assets/diagrams/jour-01/ml/regression-logistique-sur.svg)
+
+**Diagnostic :** Avec un degré élevé et une pénalité faible, la frontière peut se déformer pour suivre les labels bruités. **Accuracy train : 97.5% ; validation : 85.4%.**
+
+**Correction / décision :** Simplifier les interactions, diminuer le degré, réduire `C` (régularisation plus forte), retirer les features qui mémorisent des identifiants ; garder le scaler dans le pipeline. Tester une pénalité L1 avec un solveur compatible si une sélection de variables est utile.
 
 ## Courbe de validation
 
@@ -46,13 +58,7 @@ Le bon compromis désigne ici la configuration la mieux placée sur cette valida
 Dans scikit-learn, C est l’inverse de la force de régularisation : C petit = pénalité forte. Modifier C et le degré séparément ou par recherche sur grille. Le seuil de décision contrôle les faux positifs et négatifs mais ne change pas les coefficients appris.
 
 
-## Que faire concrètement dans chacun des trois cas ?
-
-| Diagnostic | Actions correctives à tester |
-|---|---|
-| Sous-apprentissage | Si une frontière linéaire est insuffisante, ajouter des interactions ou des features polynomiales modestes (degré 2–3). Si la pénalité est excessive, augmenter `C` ; vérifier la convergence du solveur (augmenter `max_iter` uniquement si nécessaire). |
-| Surapprentissage | Simplifier les interactions, diminuer le degré, réduire `C` (régularisation plus forte), retirer les features qui mémorisent des identifiants ; garder le scaler dans le pipeline. Tester une pénalité L1 avec un solveur compatible si une sélection de variables est utile. |
-| Bon compromis | Retenir le modèle au meilleur score validation avec un seuil réglé sur validation, pas sur test. Dans l'exemple : degré 3, 90,0 % train et 93,3 % validation, plutôt que degré 12 (97,5 % / 85,4 %). |
+## Régler et vérifier le modèle
 
 **Réglages candidats :** Degré `[1, 2, 3, 5]`, `C` dans `[0.01, 0.1, 1, 10, 100]`. Comparer F1, rappel ou ROC-AUC selon le besoin.
 

@@ -49,24 +49,39 @@ Le score out-of-bag est une estimation interne possible avec bootstrap, mais ne 
 
 ## Sous-apprentissage, bon ajustement et surapprentissage
 
-![Comparaison des trois régimes sur les mêmes données](../../assets/diagrams/jour-01/ml/foret-trois-regimes.svg)
+Mêmes 80 points d’entraînement synthétiques (dont cinq labels bruités) et 240 points de validation indépendants. Les points sont les observations train ; le fond représente la classe prédite.
 
-[Voir le graphique en grand format ↗](../../assets/diagrams/jour-01/ml/foret-trois-regimes.svg)
+### 1. Sous-apprentissage
 
-| Régime | Comment le reconnaître ? |
-|---|---|
-| Sous-apprentissage (underfitting) | Arbres tous trop simples : biais élevé, même si on en agrège beaucoup. |
-| Bon compromis | Arbres divers et capacité réglée sur validation. |
-| Surapprentissage (overfitting) | Arbres très flexibles : bruit appris, malgré l'agrégation. |
+![Sous-apprentissage — random-forest](../../assets/diagrams/jour-01/ml/random-forest-sous.svg)
 
+**Diagnostic :** Arbres tous trop simples : biais élevé, même si on en agrège beaucoup.
 
-### Que faire concrètement dans chacun des trois cas ?
+**Accuracy train / validation :** 87,5 % / 83,8 %.
 
-| Diagnostic | Actions correctives à tester |
-|---|---|
-| Sous-apprentissage | Augmenter la profondeur des arbres, réduire un `min_samples_leaf` trop élevé, revoir `max_features` si les arbres ne rencontrent pas assez de variables informatives. Augmenter `n_estimators` seulement si la moyenne est encore instable. |
-| Surapprentissage | Limiter la profondeur, augmenter `min_samples_leaf`, ajuster `max_features` pour favoriser la diversité si nécessaire, supprimer les variables à fuite ou les identifiants. Collecter davantage de données fiables. |
-| Bon compromis | Dans l'exemple, profondeur 2 : 90,0 % / 89,6 %, contre 100,0 % / 88,3 % pour les arbres libres. Comparer les moyennes et écarts-types sur plusieurs plis, ainsi que le coût de calcul. |
+**Correction à tester :** Augmenter la profondeur des arbres, réduire un `min_samples_leaf` trop élevé, revoir `max_features` si les arbres ne rencontrent pas assez de variables informatives. Augmenter `n_estimators` seulement si la moyenne est encore instable.
+
+### 2. Bon ajustement — bon compromis
+
+![Bon ajustement — bon compromis — random-forest](../../assets/diagrams/jour-01/ml/random-forest-bon.svg)
+
+**Diagnostic :** Arbres divers et capacité réglée sur validation.
+
+**Accuracy train / validation :** 90,0 % / 89,6 %.
+
+**Décision / correction :** Dans l'exemple, profondeur 2 : 90,0 % / 89,6 %, contre 100,0 % / 88,3 % pour les arbres libres. Comparer les moyennes et écarts-types sur plusieurs plis, ainsi que le coût de calcul.
+
+### 3. Surapprentissage
+
+![Surapprentissage — random-forest](../../assets/diagrams/jour-01/ml/random-forest-sur.svg)
+
+**Diagnostic :** Arbres très flexibles : bruit appris, malgré l'agrégation.
+
+**Accuracy train / validation :** 100,0 % / 88,3 %.
+
+**Correction à tester :** Limiter la profondeur, augmenter `min_samples_leaf`, ajuster `max_features` pour favoriser la diversité si nécessaire, supprimer les variables à fuite ou les identifiants. Collecter davantage de données fiables.
+
+[Comparer les trois représentations côte à côte ↗](../../assets/diagrams/jour-01/ml/foret-trois-regimes.svg)
 
 **Réglages candidats :** `max_depth` dans `[2, 5, 10, None]`, `min_samples_leaf` dans `[1, 5, 10]`, `max_features` dans `['sqrt', 0.5, 1.0]`, `n_estimators` dans `[100, 200]` ; commencer par un sous-ensemble des combinaisons.
 

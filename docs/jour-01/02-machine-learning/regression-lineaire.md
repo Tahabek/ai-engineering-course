@@ -79,24 +79,39 @@ print(model.predict([[85]]))
 
 ## Sous-apprentissage, bon ajustement et surapprentissage
 
-![Comparaison des trois régimes sur les mêmes données](../../assets/diagrams/jour-01/ml/ajustements-compares.svg)
+Même jeu de maisons simulées : points bleus = entraînement, gris = validation ; courbe = modèle, pointillé gris = tendance simulée.
 
-[Voir le graphique en grand format ↗](../../assets/diagrams/jour-01/ml/ajustements-compares.svg)
+### 1. Sous-apprentissage
 
-| Régime | Comment le reconnaître ? |
-|---|---|
-| Sous-apprentissage (underfitting) | Degré trop faible : droite incapable de reproduire une relation courbe. |
-| Bon compromis | Degré adapté : tendance capturée sans suivre le bruit. |
-| Surapprentissage (overfitting) | Degré excessif : oscillations et faible erreur train, mais erreur validation élevée. |
+![Sous-apprentissage — regression-lineaire](../../assets/diagrams/jour-01/ml/regression-lineaire-sous.svg)
 
+**Diagnostic :** Degré trop faible : droite incapable de reproduire une relation courbe.
 
-### Que faire concrètement dans chacun des trois cas ?
+**RMSE train / validation :** 28,7 / 27,7 k€.
 
-| Diagnostic | Actions correctives à tester |
-|---|---|
-| Sous-apprentissage | Passer d'une droite (degré 1) à un polynôme de degré 2 ou 3 si les résidus présentent une courbure ; enrichir les variables (quartier, état, surface) et vérifier la qualité des mesures. Si Ridge/Lasso impose une pénalité trop forte, réduire `alpha`. |
-| Surapprentissage | Réduire le degré (12 → 2 dans l'expérience), supprimer les variables non disponibles à l'inférence ou redondantes, ajouter Ridge/Lasso avec standardisation dans le pipeline et essayer `alpha` plus élevé. Si possible, collecter davantage d'exemples représentatifs. |
-| Bon compromis | Conserver le modèle le plus simple qui atteint la tolérance métier. Ici le degré 2 réduit la RMSE validation de 27,7 à 12,0 k€ ; le degré 12 atteint 117,9 k€ malgré 3,1 k€ sur train. |
+**Correction à tester :** Passer d'une droite (degré 1) à un polynôme de degré 2 ou 3 si les résidus présentent une courbure ; enrichir les variables (quartier, état, surface) et vérifier la qualité des mesures. Si Ridge/Lasso impose une pénalité trop forte, réduire `alpha`.
+
+### 2. Bon ajustement — bon compromis
+
+![Bon ajustement — bon compromis — regression-lineaire](../../assets/diagrams/jour-01/ml/regression-lineaire-bon.svg)
+
+**Diagnostic :** Degré adapté : tendance capturée sans suivre le bruit.
+
+**RMSE train / validation :** 10,4 / 12,0 k€.
+
+**Décision / correction :** Conserver le modèle le plus simple qui atteint la tolérance métier. Ici le degré 2 réduit la RMSE validation de 27,7 à 12,0 k€ ; le degré 12 atteint 117,9 k€ malgré 3,1 k€ sur train.
+
+### 3. Surapprentissage
+
+![Surapprentissage — regression-lineaire](../../assets/diagrams/jour-01/ml/regression-lineaire-sur.svg)
+
+**Diagnostic :** Degré excessif : oscillations et faible erreur train, mais erreur validation élevée.
+
+**RMSE train / validation :** 3,1 / 117,9 k€.
+
+**Correction à tester :** Réduire le degré (12 → 2 dans l'expérience), supprimer les variables non disponibles à l'inférence ou redondantes, ajouter Ridge/Lasso avec standardisation dans le pipeline et essayer `alpha` plus élevé. Si possible, collecter davantage d'exemples représentatifs.
+
+[Comparer les trois représentations côte à côte ↗](../../assets/diagrams/jour-01/ml/ajustements-compares.svg)
 
 **Réglages candidats :** `degree` de `PolynomialFeatures` dans `[1, 2, 3, 5]`, `alpha` de `Ridge` dans `[0.01, 0.1, 1, 10, 100]` ; comparer MAE ou RMSE sur validation.
 

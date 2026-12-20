@@ -1,5 +1,11 @@
 # Historique
 
+## v0.9 — 21 décembre 2026
+
+- SVM et PCA réservés aux approfondissements facultatifs, hors contrôles et projet obligatoire.
+- 18 représentations vectorielles individuelles : chaque cas est suivi du diagnostic chiffré, des réglages correctifs et de la méthode de validation.
+- Maintien des comparaisons globales, des exercices et des études détaillées.
+
 ## 0.2 — Socle avant Jour 1
 
 Pages d'accueil et de préparation enrichies, diagnostic formatif, modèle de chapitre, guide enseignant, design system, validation CI et publication manuelle. Les ébauches du Jour 1 sont conservées sans refonte du contenu.

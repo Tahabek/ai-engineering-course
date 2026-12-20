@@ -1,6 +1,6 @@
 site_name: AI Engineering
 site_description: From Data to Intelligent Systems — parcours M2
-copyright: "© 2026–2027 Taha Bekbachi · AI Engineering · v0.8"
+copyright: "© 2026–2027 Taha Bekbachi · AI Engineering · v0.9"
 docs_dir: docs
 site_dir: site
 nav:
@@ -52,7 +52,6 @@ nav:
     - 06 · K-Means:
       - Centroïdes et inertie: jour-01/02-machine-learning/kmeans.md
       - Choix de K et diagnostic: jour-01/02-machine-learning/kmeans-diagnostic.md
-    - SVM et compléments facultatifs (PCA): jour-01/02-machine-learning/svm-pca.md
     - Autres familles d’apprentissage: jour-01/02-machine-learning/autres-familles.md
     - Évaluation et généralisation: jour-01/02-machine-learning/evaluation.md
     - Optimisation et intégration: jour-01/02-machine-learning/optimisation.md
@@ -135,6 +134,7 @@ nav:
   - Recherche documentaire: laboratoires/retrieval.md
   - Agent et permissions: laboratoires/agent.md
 - Ressources:
+  - Approfondissements facultatifs — SVM et PCA: jour-01/02-machine-learning/svm-pca.md
   - Références: ressources/index.md
   - Glossaire: ressources/glossaire.md
   - Formulaire: ressources/formulaire.md

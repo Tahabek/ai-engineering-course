@@ -53,24 +53,39 @@ print(model.predict([[15,1]]))
 
 ## Sous-apprentissage, bon ajustement et surapprentissage
 
-![Comparaison des trois régimes sur les mêmes données](../../assets/diagrams/jour-01/ml/arbre-trois-regimes.svg)
+Mêmes 80 points d’entraînement synthétiques (dont cinq labels bruités) et 240 points de validation indépendants. Les points sont les observations train ; le fond représente la classe prédite.
 
-[Voir le graphique en grand format ↗](../../assets/diagrams/jour-01/ml/arbre-trois-regimes.svg)
+### 1. Sous-apprentissage
 
-| Régime | Comment le reconnaître ? |
-|---|---|
-| Sous-apprentissage (underfitting) | Arbre trop peu profond : règles insuffisantes. |
-| Bon compromis | Profondeur intermédiaire : séparation pertinente. |
-| Surapprentissage (overfitting) | Arbre profond, petites feuilles : mémorisation et branches isolant le bruit. |
+![Sous-apprentissage — decision-tree](../../assets/diagrams/jour-01/ml/decision-tree-sous.svg)
 
+**Diagnostic :** Arbre trop peu profond : règles insuffisantes.
 
-### Que faire concrètement dans chacun des trois cas ?
+**Accuracy train / validation :** 86,2 % / 81,7 %.
 
-| Diagnostic | Actions correctives à tester |
-|---|---|
-| Sous-apprentissage | Augmenter `max_depth` ou `max_leaf_nodes` progressivement ; réduire un `min_samples_leaf` trop élevé ou un `ccp_alpha` trop fort. Vérifier la disponibilité de variables discriminantes. |
-| Surapprentissage | Réduire `max_depth`, augmenter `min_samples_leaf` et `min_samples_split`, ou augmenter `ccp_alpha` pour élaguer les branches peu utiles. Éviter les variables identifiantes et vérifier les feuilles de très faible effectif. |
-| Bon compromis | Dans l'exemple, une profondeur 2 obtient 90,0 % / 88,8 %, contre 100,0 % / 85,0 % pour l'arbre libre. Préférer un arbre plus court si les scores validation sont proches. |
+**Correction à tester :** Augmenter `max_depth` ou `max_leaf_nodes` progressivement ; réduire un `min_samples_leaf` trop élevé ou un `ccp_alpha` trop fort. Vérifier la disponibilité de variables discriminantes.
+
+### 2. Bon ajustement — bon compromis
+
+![Bon ajustement — bon compromis — decision-tree](../../assets/diagrams/jour-01/ml/decision-tree-bon.svg)
+
+**Diagnostic :** Profondeur intermédiaire : séparation pertinente.
+
+**Accuracy train / validation :** 90,0 % / 88,8 %.
+
+**Décision / correction :** Dans l'exemple, une profondeur 2 obtient 90,0 % / 88,8 %, contre 100,0 % / 85,0 % pour l'arbre libre. Préférer un arbre plus court si les scores validation sont proches.
+
+### 3. Surapprentissage
+
+![Surapprentissage — decision-tree](../../assets/diagrams/jour-01/ml/decision-tree-sur.svg)
+
+**Diagnostic :** Arbre profond, petites feuilles : mémorisation et branches isolant le bruit.
+
+**Accuracy train / validation :** 100,0 % / 85,0 %.
+
+**Correction à tester :** Réduire `max_depth`, augmenter `min_samples_leaf` et `min_samples_split`, ou augmenter `ccp_alpha` pour élaguer les branches peu utiles. Éviter les variables identifiantes et vérifier les feuilles de très faible effectif.
+
+[Comparer les trois représentations côte à côte ↗](../../assets/diagrams/jour-01/ml/arbre-trois-regimes.svg)
 
 **Réglages candidats :** `max_depth` dans `[2, 3, 5, 8, None]`, `min_samples_leaf` dans `[1, 5, 10, 20]`, `ccp_alpha` dans `[0, 0.001, 0.01]` (échelle à adapter).
 

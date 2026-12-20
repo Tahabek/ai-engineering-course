@@ -56,24 +56,39 @@ print(p, int(p >= 0.5))
 
 ## Sous-apprentissage, bon ajustement et surapprentissage
 
-![Comparaison des trois régimes sur les mêmes données](../../assets/diagrams/jour-01/ml/logistique-trois-regimes.svg)
+Mêmes 80 points d’entraînement synthétiques (dont cinq labels bruités) et 240 points de validation indépendants. Les points sont les observations train ; le fond représente la classe prédite.
 
-[Voir le graphique en grand format ↗](../../assets/diagrams/jour-01/ml/logistique-trois-regimes.svg)
+### 1. Sous-apprentissage
 
-| Régime | Comment le reconnaître ? |
-|---|---|
-| Sous-apprentissage (underfitting) | Frontière trop simple ou régularisation trop forte (C faible). |
-| Bon compromis | Interactions limitées et régularisation choisie sur validation. |
-| Surapprentissage (overfitting) | Features polynomiales trop nombreuses, régularisation trop faible (C élevé). |
+![Sous-apprentissage — regression-logistique](../../assets/diagrams/jour-01/ml/regression-logistique-sous.svg)
 
+**Diagnostic :** Frontière trop simple ou régularisation trop forte (C faible).
 
-### Que faire concrètement dans chacun des trois cas ?
+**Accuracy train / validation :** 85,0 % / 84,2 %.
 
-| Diagnostic | Actions correctives à tester |
-|---|---|
-| Sous-apprentissage | Si une frontière linéaire est insuffisante, ajouter des interactions ou des features polynomiales modestes (degré 2–3). Si la pénalité est excessive, augmenter `C` ; vérifier la convergence du solveur (augmenter `max_iter` uniquement si nécessaire). |
-| Surapprentissage | Simplifier les interactions, diminuer le degré, réduire `C` (régularisation plus forte), retirer les features qui mémorisent des identifiants ; garder le scaler dans le pipeline. Tester une pénalité L1 avec un solveur compatible si une sélection de variables est utile. |
-| Bon compromis | Retenir le modèle au meilleur score validation avec un seuil réglé sur validation, pas sur test. Dans l'exemple : degré 3, 90,0 % train et 93,3 % validation, plutôt que degré 12 (97,5 % / 85,4 %). |
+**Correction à tester :** Si une frontière linéaire est insuffisante, ajouter des interactions ou des features polynomiales modestes (degré 2–3). Si la pénalité est excessive, augmenter `C` ; vérifier la convergence du solveur (augmenter `max_iter` uniquement si nécessaire).
+
+### 2. Bon ajustement — bon compromis
+
+![Bon ajustement — bon compromis — regression-logistique](../../assets/diagrams/jour-01/ml/regression-logistique-bon.svg)
+
+**Diagnostic :** Interactions limitées et régularisation choisie sur validation.
+
+**Accuracy train / validation :** 90,0 % / 93,3 %.
+
+**Décision / correction :** Retenir le modèle au meilleur score validation avec un seuil réglé sur validation, pas sur test. Dans l'exemple : degré 3, 90,0 % train et 93,3 % validation, plutôt que degré 12 (97,5 % / 85,4 %).
+
+### 3. Surapprentissage
+
+![Surapprentissage — regression-logistique](../../assets/diagrams/jour-01/ml/regression-logistique-sur.svg)
+
+**Diagnostic :** Features polynomiales trop nombreuses, régularisation trop faible (C élevé).
+
+**Accuracy train / validation :** 97,5 % / 85,4 %.
+
+**Correction à tester :** Simplifier les interactions, diminuer le degré, réduire `C` (régularisation plus forte), retirer les features qui mémorisent des identifiants ; garder le scaler dans le pipeline. Tester une pénalité L1 avec un solveur compatible si une sélection de variables est utile.
+
+[Comparer les trois représentations côte à côte ↗](../../assets/diagrams/jour-01/ml/logistique-trois-regimes.svg)
 
 **Réglages candidats :** Degré `[1, 2, 3, 5]`, `C` dans `[0.01, 0.1, 1, 10, 100]`. Comparer F1, rappel ou ROC-AUC selon le besoin.
 

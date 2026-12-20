@@ -73,10 +73,10 @@ Le modèle n'est qu'une étape : la qualité des données et la validation condi
 
 ## Démonstrations et TP
 
-[TP1 — préparer les données](tp1/index.md) · [TP2 — construire les modèles](tp2/index.md) · [SVM](02-machine-learning/svm-pca.md) · [Simuler un seuil de classification](../laboratoires/seuil.md)
+[TP1 — préparer les données](tp1/index.md) · [TP2 — construire les modèles](tp2/index.md) · [Simuler un seuil de classification](../laboratoires/seuil.md)
 
 !!! tip "Le parcours essentiel"
-    Les exemples et démonstrations sont travaillés en séance. Les diagnostics détaillés, calculs et notebooks complets restent des ressources d'approfondissement. La PCA est facultative, hors contrôle et hors projet obligatoire.
+    Les exemples et démonstrations sont travaillés en séance. Les diagnostics détaillés, calculs et notebooks complets restent des ressources d'approfondissement. Le SVM et la PCA sont des ressources facultatives, hors contrôle et hors projet obligatoire.
 
 <div class="v5-checkpoint" markdown="1">
 

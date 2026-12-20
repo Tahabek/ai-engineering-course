@@ -7,21 +7,33 @@
 
 Dans cette expérience indépendante de la régression linéaire précédente, nous simulons les prix de maisons de 50 à 150 m² avec une tendance non linéaire et du bruit (différences de quartier, état du bien, etc.). Les 16 observations d'entraînement sont identiques pour les trois modèles. Les 80 observations de validation sont indépendantes et ne servent pas à ajuster les coefficients.
 
-![Trois courbes : droite trop simple, polynôme adapté, polynôme très flexible](../../assets/diagrams/jour-01/ml/ajustements-compares.svg)
+[Comparer les trois représentations côte à côte ↗](../../assets/diagrams/jour-01/ml/ajustements-compares.svg)
 
 La courbe grise en pointillé est la tendance vraie de la simulation. Dans un projet réel, cette tendance est inconnue. Les points bleus sont les exemples utilisés pour apprendre ; les points gris servent à évaluer.
 
 ### 1. Sous-apprentissage — underfitting
 
-Le modèle de degré 1 ne sait représenter qu'une droite. Même en choisissant les meilleurs coefficients possibles, il ne peut pas reproduire la courbure du phénomène. Les erreurs restent élevées sur les données vues **et** inédites. Le problème est notamment un manque de capacité, mais de mauvaises variables ou un apprentissage insuffisant peuvent produire le même diagnostic.
+![Sous-apprentissage — regression-lineaire](../../assets/diagrams/jour-01/ml/regression-lineaire-sous.svg)
+
+**Diagnostic :** Le modèle de degré 1 ne sait représenter qu'une droite. Même en choisissant les meilleurs coefficients possibles, il ne peut pas reproduire la courbure du phénomène. Les erreurs restent élevées sur les données vues **et** inédites. Le problème est notamment un manque de capacité, mais de mauvaises variables ou un apprentissage insuffisant peuvent produire le même diagnostic.
+
+**Correction / décision :** Passer d'une droite (degré 1) à un polynôme de degré 2 ou 3 si les résidus présentent une courbure ; enrichir les variables (quartier, état, surface) et vérifier la qualité des mesures. Si Ridge/Lasso impose une pénalité trop forte, réduire `alpha`.
 
 ### 2. Modèle adapté — bon compromis
 
-Le modèle de degré 2 ajoute un terme quadratique. Il capture la tendance sans chercher à passer exactement par chaque observation. Il reste des résidus : une erreur nulle n'est ni nécessaire ni toujours possible, car les données contiennent du bruit.
+![Bon ajustement — bon compromis — regression-lineaire](../../assets/diagrams/jour-01/ml/regression-lineaire-bon.svg)
+
+**Diagnostic :** Le modèle de degré 2 ajoute un terme quadratique. Il capture la tendance sans chercher à passer exactement par chaque observation. Il reste des résidus : une erreur nulle n'est ni nécessaire ni toujours possible, car les données contiennent du bruit.
+
+**Correction / décision :** Conserver le modèle le plus simple qui atteint la tolérance métier. Ici le degré 2 réduit la RMSE validation de 27,7 à 12,0 k€ ; le degré 12 atteint 117,9 k€ malgré 3,1 k€ sur train.
 
 ### 3. Surapprentissage — overfitting
 
-Le modèle de degré 12 est très flexible. Il s'adapte aux fluctuations des exemples observés, mais oscille fortement entre les points et près des extrémités. Son erreur d'entraînement est plus faible, pourtant ses prédictions sur de nouvelles maisons sont beaucoup moins fiables.
+![Surapprentissage — regression-lineaire](../../assets/diagrams/jour-01/ml/regression-lineaire-sur.svg)
+
+**Diagnostic :** Le modèle de degré 12 est très flexible. Il s'adapte aux fluctuations des exemples observés, mais oscille fortement entre les points et près des extrémités. Son erreur d'entraînement est plus faible, pourtant ses prédictions sur de nouvelles maisons sont beaucoup moins fiables.
+
+**Correction / décision :** Réduire le degré (12 → 2 dans l'expérience), supprimer les variables non disponibles à l'inférence ou redondantes, ajouter Ridge/Lasso avec standardisation dans le pipeline et essayer `alpha` plus élevé. Si possible, collecter davantage d'exemples représentatifs.
 
 | Modèle | RMSE entraînement | RMSE validation | Diagnostic dans cet exemple |
 |---|---:|---:|---|
@@ -53,13 +65,7 @@ Ici l'erreur train diminue, mais la validation atteint son minimum au degré 2, 
 | Bon compromis | Confirmer sur le test intact et vérifier les erreurs par quartier | Un bon score moyen ne garantit pas une bonne performance partout. |
 
 
-## Que faire concrètement dans chacun des trois cas ?
-
-| Diagnostic | Actions correctives à tester |
-|---|---|
-| Sous-apprentissage | Passer d'une droite (degré 1) à un polynôme de degré 2 ou 3 si les résidus présentent une courbure ; enrichir les variables (quartier, état, surface) et vérifier la qualité des mesures. Si Ridge/Lasso impose une pénalité trop forte, réduire `alpha`. |
-| Surapprentissage | Réduire le degré (12 → 2 dans l'expérience), supprimer les variables non disponibles à l'inférence ou redondantes, ajouter Ridge/Lasso avec standardisation dans le pipeline et essayer `alpha` plus élevé. Si possible, collecter davantage d'exemples représentatifs. |
-| Bon compromis | Conserver le modèle le plus simple qui atteint la tolérance métier. Ici le degré 2 réduit la RMSE validation de 27,7 à 12,0 k€ ; le degré 12 atteint 117,9 k€ malgré 3,1 k€ sur train. |
+## Régler et vérifier le modèle
 
 **Réglages candidats :** `degree` de `PolynomialFeatures` dans `[1, 2, 3, 5]`, `alpha` de `Ridge` dans `[0.01, 0.1, 1, 10, 100]` ; comparer MAE ou RMSE sur validation.
 

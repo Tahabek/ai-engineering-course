@@ -138,8 +138,11 @@ for name in ['regression-lineaire', 'regression-logistique', 'knn', 'decision-tr
     assert 'Étude complète' in (site/f'jour-01/02-machine-learning/{name}/index.html').read_text(encoding='utf-8'), name
 print('RAG avec citations et diagnostics intégrés aux chapitres ML vérifiés.')
 
-# v0.8 : vérifier que les remèdes sont visibles dans chaque chapitre.
-for name in ['regression-lineaire','regression-logistique','knn','decision-tree','random-forest','kmeans','svm-pca']:
+# v0.9 : chaque cas est illustré et suivi du diagnostic et des corrections.
+for name in ['regression-lineaire','regression-logistique','knn','decision-tree','random-forest','kmeans']:
     page = (site/f'jour-01/02-machine-learning/{name}/index.html').read_text(encoding='utf-8')
-    assert 'Actions correctives à tester' in page and 'Réglages candidats' in page, name
-print('Plans de correction par modèle présents.')
+    assert 'Correction à tester' in page and 'Réglages candidats' in page, name
+    for case in ['sous','bon','sur']:
+        figure = f'{name}-{case}.svg'
+        assert figure in page and (site/'assets/diagrams/jour-01/ml'/figure).is_file(), figure
+print('Trois représentations distinctes et remèdes par modèle vérifiés.')

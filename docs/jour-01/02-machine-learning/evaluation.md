@@ -18,7 +18,7 @@ La généralisation n'est donc pas la performance sur les données d'entraîneme
 | Decision Tree | profondeur, feuilles | [Coupures et remèdes](arbre-diagnostic.md) |
 | Random Forest | complexité des arbres | [Forêt et remèdes](foret-diagnostic.md) |
 | K-Means | nombre de groupes | [Segmentation et remèdes](kmeans-diagnostic.md) |
-| SVM RBF | C et gamma | [Frontières et remèdes](svm-pca.md#sous-apprentissage-bon-ajustement-et-surapprentissage-svm-rbf) |
+| SVM RBF (facultatif) | C et gamma | [Frontières et remèdes](svm-pca.md#sous-apprentissage-bon-ajustement-et-surapprentissage-svm-rbf) |
 | PCA (facultatif) | nombre de composantes | [Variance et reconstruction](svm-pca.md#pca-sous-representation-et-conservation-excessive-des-dimensions) |
 
 ## Tableau de décision : quel hyperparamètre changer ?
@@ -30,7 +30,7 @@ La généralisation n'est donc pas la performance sur les données d'entraîneme
 | KNN | k ↓ | k ↑ |
 | Decision Tree | Profondeur ↑ | Profondeur ↓ ; taille des feuilles ↑ |
 | Random Forest | Profondeur ↑ si arbres trop simples | Profondeur ↓ ; taille des feuilles ↑ |
-| SVM RBF | C et/ou gamma ↑ si trop contraint | C et/ou gamma ↓ si trop flexible |
+| SVM RBF (facultatif) | C et/ou gamma ↑ si trop contraint | C et/ou gamma ↓ si trop flexible |
 | K-Means | K ↑ si groupes fusionnés | K ↓ si groupes fragmentés |
 | PCA (facultatif) | Plus de composantes si signal perdu | Moins de composantes si compression ou bruit en aval |
 
@@ -45,7 +45,7 @@ Ces réglages sont des hypothèses à tester, pas des prescriptions universelles
 5. **Bon compromis :** score de validation acceptable et écart maîtrisé. Choisir la configuration la plus simple parmi celles dont les scores sont comparables sur plusieurs plis.
 6. **Verrouiller les choix**, entraîner le pipeline retenu selon le protocole défini, puis mesurer sur test intact. Ne pas revenir au réglage à partir du test.
 
-Les scores dépendent du bruit et de la tolérance métier : il n'existe pas de seuil universel d'écart train/validation. Une technique peut améliorer un diagnostic et en aggraver un autre. Pour K-Means, vérifier la qualité et la stabilité des groupes ; la PCA n'est qu'un complément facultatif.
+Les scores dépendent du bruit et de la tolérance métier : il n'existe pas de seuil universel d'écart train/validation. Une technique peut améliorer un diagnostic et en aggraver un autre. Pour K-Means, vérifier la qualité et la stabilité des groupes ; le SVM et la PCA sont des compléments facultatifs.
 
 [Voir la recherche d'hyperparamètres en Python](optimisation.md#grid-search-sans-fuite).
 

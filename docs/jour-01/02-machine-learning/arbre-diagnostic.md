@@ -7,21 +7,33 @@ Pour décider si un match est maintenu, un arbre apprend des coupures à partir 
 
 ## Trois comportements sur les mêmes données
 
-![Frontières de décision calculées avec trois configurations](../../assets/diagrams/jour-01/ml/arbre-trois-regimes.svg)
+[Comparer les trois représentations côte à côte ↗](../../assets/diagrams/jour-01/ml/arbre-trois-regimes.svg)
 
 Chaque modèle est ajusté sur les mêmes 80 points (dont 5 labels inversés volontairement). La validation indépendante contient 240 points avec le bruit des caractéristiques, sans inversion volontaire des labels. Les labels d’entraînement ont donc un bruit supplémentaire connu ; la baisse de validation illustre la sensibilité à ce bruit, et l’écart seul ne prouve pas un surapprentissage. Le fond représente la classe prédite ; les points dessinés sont les données train. Les scores de validation ne servent pas à ajuster les coefficients.
 
 ### 1. Sous-apprentissage
 
-Une seule coupure ne saisit pas toutes les interactions. **Accuracy train : 86.2% ; validation : 81.7%.**
+![Sous-apprentissage — decision-tree](../../assets/diagrams/jour-01/ml/decision-tree-sous.svg)
+
+**Diagnostic :** Une seule coupure ne saisit pas toutes les interactions. **Accuracy train : 86.2% ; validation : 81.7%.**
+
+**Correction / décision :** Augmenter `max_depth` ou `max_leaf_nodes` progressivement ; réduire un `min_samples_leaf` trop élevé ou un `ccp_alpha` trop fort. Vérifier la disponibilité de variables discriminantes.
 
 ### 2. Bon compromis
 
-Quelques coupures supplémentaires capturent les principales régions. **Accuracy train : 90.0% ; validation : 88.8%.**
+![Bon ajustement — bon compromis — decision-tree](../../assets/diagrams/jour-01/ml/decision-tree-bon.svg)
+
+**Diagnostic :** Quelques coupures supplémentaires capturent les principales régions. **Accuracy train : 90.0% ; validation : 88.8%.**
+
+**Correction / décision :** Dans l'exemple, une profondeur 2 obtient 90,0 % / 88,8 %, contre 100,0 % / 85,0 % pour l'arbre libre. Préférer un arbre plus court si les scores validation sont proches.
 
 ### 3. Surapprentissage
 
-Un arbre libre découpe en petites zones pour isoler des cas atypiques. **Accuracy train : 100.0% ; validation : 85.0%.**
+![Surapprentissage — decision-tree](../../assets/diagrams/jour-01/ml/decision-tree-sur.svg)
+
+**Diagnostic :** Un arbre libre découpe en petites zones pour isoler des cas atypiques. **Accuracy train : 100.0% ; validation : 85.0%.**
+
+**Correction / décision :** Réduire `max_depth`, augmenter `min_samples_leaf` et `min_samples_split`, ou augmenter `ccp_alpha` pour élaguer les branches peu utiles. Éviter les variables identifiantes et vérifier les feuilles de très faible effectif.
 
 ## Courbe de validation
 
@@ -46,13 +58,7 @@ Le bon compromis désigne ici la configuration la mieux placée sur cette valida
 La profondeur est le nombre maximal de décisions sur un chemin racine-feuille. min_samples_leaf impose un minimum d’observations par feuille. ccp_alpha contrôle l’élagage par coût-complexité ; choisir la valeur par validation, pas par profondeur fixe.
 
 
-## Que faire concrètement dans chacun des trois cas ?
-
-| Diagnostic | Actions correctives à tester |
-|---|---|
-| Sous-apprentissage | Augmenter `max_depth` ou `max_leaf_nodes` progressivement ; réduire un `min_samples_leaf` trop élevé ou un `ccp_alpha` trop fort. Vérifier la disponibilité de variables discriminantes. |
-| Surapprentissage | Réduire `max_depth`, augmenter `min_samples_leaf` et `min_samples_split`, ou augmenter `ccp_alpha` pour élaguer les branches peu utiles. Éviter les variables identifiantes et vérifier les feuilles de très faible effectif. |
-| Bon compromis | Dans l'exemple, une profondeur 2 obtient 90,0 % / 88,8 %, contre 100,0 % / 85,0 % pour l'arbre libre. Préférer un arbre plus court si les scores validation sont proches. |
+## Régler et vérifier le modèle
 
 **Réglages candidats :** `max_depth` dans `[2, 3, 5, 8, None]`, `min_samples_leaf` dans `[1, 5, 10, 20]`, `ccp_alpha` dans `[0, 0.001, 0.01]` (échelle à adapter).
 

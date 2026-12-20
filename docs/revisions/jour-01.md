@@ -58,11 +58,11 @@ Un arbre de profondeur 1 a des scores train et validation faibles. Quel réglage
 ??? success "Correction formative"
     Vérifier les données et le contrat, puis tester une profondeur plus élevée ou autoriser davantage de feuilles. Choisir uniquement si la validation progresse. À l'inverse, réduire la profondeur ou augmenter min_samples_leaf si le modèle mémorise le bruit.
 
-## Question 9 — Random Forest et SVM
+## Question 9 — Random Forest
 
-Une forêt trop flexible mémorise le train. Une SVM RBF a une frontière très morcelée. Quels paramètres modifier ?
+Une forêt trop flexible mémorise le train. Quels paramètres modifier ?
 
 ??? success "Correction formative"
-    Forêt : limiter max_depth, augmenter min_samples_leaf et contrôler max_features ; ne pas diminuer systématiquement n_estimators. SVM : diminuer C et/ou gamma, sélectionner sur validation. Vérifier les données avant de conclure.
+    Forêt : limiter max_depth, augmenter min_samples_leaf et contrôler max_features ; ne pas diminuer systématiquement n_estimators. Sélectionner sur validation. Vérifier les données avant de conclure.
 
-La PCA est une ressource facultative, non au programme des contrôles du module.
+Le SVM et la PCA sont des ressources facultatives, non au programme des contrôles du module.

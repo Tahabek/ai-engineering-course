@@ -57,24 +57,39 @@ L'inertie de ce code diffère de l'exemple manuel car les features ont été sta
 
 ## Sous-segmentation, segmentation pertinente et sur-segmentation
 
-![Comparaison des trois régimes sur les mêmes données](../../assets/diagrams/jour-01/ml/kmeans-trois-segmentations.svg)
+Même jeu de 150 clients synthétiques ; les couleurs indiquent les groupes attribués, les croix les centroïdes.
 
-[Voir le graphique en grand format ↗](../../assets/diagrams/jour-01/ml/kmeans-trois-segmentations.svg)
+### 1. Sous-segmentation
 
-| Régime | Comment le reconnaître ? |
-|---|---|
-| Sous-segmentation | K trop petit : profils différents fusionnés (sous-segmentation). |
-| Bon compromis | K pertinent : groupes interprétables, stables et séparés. |
-| Sur-segmentation | K trop grand : groupes fragmentés (sur-segmentation), inertie artificiellement basse. |
+![Sous-segmentation — kmeans](../../assets/diagrams/jour-01/ml/kmeans-sous.svg)
 
+**Diagnostic :** K trop petit : profils différents fusionnés (sous-segmentation).
 
-### Que faire concrètement dans chacun des trois cas ?
+**Inertie / silhouette :** 133,4 / 0,573.
 
-| Diagnostic | Actions correctives à tester |
-|---|---|
-| Sous-segmentation | Si des profils distincts sont fusionnés, augmenter `n_clusters` (2 → 3 → 4), comparer silhouette et inertie, examiner les centroïdes et caractéristiques métier ; vérifier l'échelle des variables. |
-| Sur-segmentation | Si les groupes deviennent petits, fragmentés ou instables, réduire `n_clusters` (7 → 5 → 3), tester plusieurs initialisations (`n_init=20`), examiner les tailles des clusters, retirer les variables bruitées et sonder la stabilité. |
-| Bon compromis | Dans l'exemple, K=3 atteint une silhouette de 0,759, contre 0,573 (K=2) et 0,367 (K=7), avec une inertie de 25,7. Retenir une segmentation stable et interprétable, pas seulement le K qui minimise l'inertie. |
+**Correction à tester :** Si des profils distincts sont fusionnés, augmenter `n_clusters` (2 → 3 → 4), comparer silhouette et inertie, examiner les centroïdes et caractéristiques métier ; vérifier l'échelle des variables.
+
+### 2. Segmentation pertinente
+
+![Segmentation pertinente — kmeans](../../assets/diagrams/jour-01/ml/kmeans-bon.svg)
+
+**Diagnostic :** K pertinent : groupes interprétables, stables et séparés.
+
+**Inertie / silhouette :** 25,7 / 0,759.
+
+**Décision / correction :** Dans l'exemple, K=3 atteint une silhouette de 0,759, contre 0,573 (K=2) et 0,367 (K=7), avec une inertie de 25,7. Retenir une segmentation stable et interprétable, pas seulement le K qui minimise l'inertie.
+
+### 3. Sur-segmentation
+
+![Sur-segmentation — kmeans](../../assets/diagrams/jour-01/ml/kmeans-sur.svg)
+
+**Diagnostic :** K trop grand : groupes fragmentés (sur-segmentation), inertie artificiellement basse.
+
+**Inertie / silhouette :** 13,2 / 0,367.
+
+**Correction à tester :** Si les groupes deviennent petits, fragmentés ou instables, réduire `n_clusters` (7 → 5 → 3), tester plusieurs initialisations (`n_init=20`), examiner les tailles des clusters, retirer les variables bruitées et sonder la stabilité.
+
+[Comparer les trois représentations côte à côte ↗](../../assets/diagrams/jour-01/ml/kmeans-trois-segmentations.svg)
 
 **Réglages candidats :** `n_clusters` dans `[2, 3, 4, 5, 6, 7]`, `n_init` à 10 ou 20 ; standardiser les features et contrôler le choix de distance. Si les groupes ne sont pas compacts, comparer à DBSCAN ou au clustering hiérarchique.
 
