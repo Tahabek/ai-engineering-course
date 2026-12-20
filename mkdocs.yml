@@ -178,7 +178,7 @@ markdown_extensions:
     generic: true
 extra_css:
 - assets/stylesheets/course.css
-- assets/stylesheets/refonte.css
+- assets/stylesheets/refonte-v06.css
 extra_javascript:
 - assets/javascript/mathjax.js
 - assets/javascript/pedagogy.js

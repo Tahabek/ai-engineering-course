@@ -9,7 +9,7 @@ $$\operatorname{MAE} = \frac{1}{n}\sum_{i=1}^n|y_i-\widehat{y}_i|$$
 **Application numérique**
 
 $$
-\operatorname{MAE}=\frac{10+0+20}{3}=10\ \mathrm{k€}
+\operatorname{MAE}=\frac{10+0+20}{3}=10\ \text{k€}
 $$
 
 Elle est lisible dans l'unité d'origine et moins sensible aux grandes erreurs que MSE. Utile si les écarts ont un coût approximativement proportionnel à leur amplitude.
@@ -21,7 +21,7 @@ $$\operatorname{MSE} = \frac{1}{n}\sum_{i=1}^n(y_i-\widehat{y}_i)^2$$
 **Application numérique**
 
 $$
-\operatorname{MSE}=\frac{10^2+0^2+(-20)^2}{3}=\frac{500}{3}\approx166{,}67\ \mathrm{(k€)^2}
+\operatorname{MSE}=\frac{10^2+0^2+(-20)^2}{3}=\frac{500}{3}\approx166{,}67\ \text{k€}^{\,2}
 $$
 
 Le carré amplifie les grands écarts. La dérivée est simple et permet d'optimiser une régression linéaire.
