@@ -59,6 +59,20 @@ Le score out-of-bag est une estimation interne possible avec bootstrap, mais ne 
 | Bon compromis | Arbres divers et capacité réglée sur validation. |
 | Surapprentissage (overfitting) | Arbres très flexibles : bruit appris, malgré l'agrégation. |
 
-**Comment corriger ?** Ajuster profondeur, taille minimale des feuilles et max_features ; ne pas confondre nombre d'arbres et complexité individuelle.
+
+### Que faire concrètement dans chacun des trois cas ?
+
+| Diagnostic | Actions correctives à tester |
+|---|---|
+| Sous-apprentissage | Augmenter la profondeur des arbres, réduire un `min_samples_leaf` trop élevé, revoir `max_features` si les arbres ne rencontrent pas assez de variables informatives. Augmenter `n_estimators` seulement si la moyenne est encore instable. |
+| Surapprentissage | Limiter la profondeur, augmenter `min_samples_leaf`, ajuster `max_features` pour favoriser la diversité si nécessaire, supprimer les variables à fuite ou les identifiants. Collecter davantage de données fiables. |
+| Bon compromis | Dans l'exemple, profondeur 2 : 90,0 % / 89,6 %, contre 100,0 % / 88,3 % pour les arbres libres. Comparer les moyennes et écarts-types sur plusieurs plis, ainsi que le coût de calcul. |
+
+**Réglages candidats :** `max_depth` dans `[2, 5, 10, None]`, `min_samples_leaf` dans `[1, 5, 10]`, `max_features` dans `['sqrt', 0.5, 1.0]`, `n_estimators` dans `[100, 200]` ; commencer par un sous-ensemble des combinaisons.
+
+**Comment vérifier que la correction fonctionne ?** Comparer scores validation et dispersion des plis ; inspecter les erreurs par groupe. L'OOB est un contrôle auxiliaire si bootstrap est activé, pas un remplacement du test intact.
+
+!!! tip "Ne jamais régler sur le test"
+    Comparer les candidats sur la même validation (ou par validation croisée) et ne faire varier qu'un levier à la fois pour comprendre son effet. Une fois la configuration choisie, évaluer sur le jeu de test intact lorsque la tâche le permet. Aucun réglage ne garantit une absence totale de surapprentissage ou de sous-apprentissage.
 
 [Étude complète : scores, courbes, code Python et exercice](foret-diagnostic.md){ .md-button .md-button--primary }

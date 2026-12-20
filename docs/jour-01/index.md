@@ -17,7 +17,7 @@ Qualifier les données, choisir un modèle adapté, mesurer ses résultats sans 
 | 11h10–11h45 | Features, split et pipelines |
 | 11h45–12h30 | Fondements ML et régression |
 | 13h30–14h15 | Algorithmes supervisés |
-| 14h15–14h35 | Clustering et PCA |
+| 14h15–14h35 | Clustering et choix de K |
 | 14h35–15h05 | Métriques, comparaison et généralisation |
 | 15h30–17h00 | Projet personnel : choix du sujet, données et baseline |
 
@@ -73,10 +73,10 @@ Le modèle n'est qu'une étape : la qualité des données et la validation condi
 
 ## Démonstrations et TP
 
-[TP1 — préparer les données](tp1/index.md) · [TP2 — construire les modèles](tp2/index.md) · [SVM et PCA](02-machine-learning/svm-pca.md) · [Simuler un seuil de classification](../laboratoires/seuil.md)
+[TP1 — préparer les données](tp1/index.md) · [TP2 — construire les modèles](tp2/index.md) · [SVM](02-machine-learning/svm-pca.md) · [Simuler un seuil de classification](../laboratoires/seuil.md)
 
 !!! tip "Le parcours essentiel"
-    Les exemples et démonstrations sont travaillés en séance. Les diagnostics détaillés, calculs et notebooks complets restent des ressources d'approfondissement.
+    Les exemples et démonstrations sont travaillés en séance. Les diagnostics détaillés, calculs et notebooks complets restent des ressources d'approfondissement. La PCA est facultative, hors contrôle et hors projet obligatoire.
 
 <div class="v5-checkpoint" markdown="1">
 

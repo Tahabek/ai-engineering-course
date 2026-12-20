@@ -36,6 +36,22 @@ L’inertie décroît ou reste égale à l’optimum lorsque K augmente : un cen
 
 Si le clustering est intégré dans un système prédictif, entraîner le scaler et les centres sur train seulement. Pour la segmentation exploratoire, une validation de stabilité ou un échantillon indépendant est utile, mais il n’y a pas d’accuracy sans étiquettes de référence.
 
+
+## Que faire concrètement dans chacun des trois cas ?
+
+| Diagnostic | Actions correctives à tester |
+|---|---|
+| Sous-segmentation | Si des profils distincts sont fusionnés, augmenter `n_clusters` (2 → 3 → 4), comparer silhouette et inertie, examiner les centroïdes et caractéristiques métier ; vérifier l'échelle des variables. |
+| Sur-segmentation | Si les groupes deviennent petits, fragmentés ou instables, réduire `n_clusters` (7 → 5 → 3), tester plusieurs initialisations (`n_init=20`), examiner les tailles des clusters, retirer les variables bruitées et sonder la stabilité. |
+| Bon compromis | Dans l'exemple, K=3 atteint une silhouette de 0,759, contre 0,573 (K=2) et 0,367 (K=7), avec une inertie de 25,7. Retenir une segmentation stable et interprétable, pas seulement le K qui minimise l'inertie. |
+
+**Réglages candidats :** `n_clusters` dans `[2, 3, 4, 5, 6, 7]`, `n_init` à 10 ou 20 ; standardiser les features et contrôler le choix de distance. Si les groupes ne sont pas compacts, comparer à DBSCAN ou au clustering hiérarchique.
+
+**Comment vérifier que la correction fonctionne ?** Évaluer silhouette, coude, taille des groupes, interprétabilité et stabilité sur plusieurs graines ou rééchantillonnages. Si intégré en prédiction, ajuster scaler et centres sur train ; aucune accuracy sans cible.
+
+!!! tip "Ne jamais régler sur le test"
+    Comparer les candidats sur la même validation (ou par validation croisée) et ne faire varier qu'un levier à la fois pour comprendre son effet. Une fois la configuration choisie, évaluer sur le jeu de test intact lorsque la tâche le permet. Aucun réglage ne garantit une absence totale de surapprentissage ou de sous-apprentissage.
+
 ## Reproduire en Python
 
 ```python

@@ -94,6 +94,20 @@ Le pipeline apprend les moyennes et écarts-types puis mémorise les exemples tr
 | Bon compromis | k intermédiaire : frontière stable et pertinente. |
 | Surapprentissage (overfitting) | k très petit, notamment 1 : le modèle suit les observations bruitées. |
 
-**Comment corriger ?** Sélectionner k par validation croisée, standardiser les variables et contrôler les distances.
+
+### Que faire concrètement dans chacun des trois cas ?
+
+| Diagnostic | Actions correctives à tester |
+|---|---|
+| Sous-apprentissage | Réduire `n_neighbors` progressivement (79 → 21 → 11 → 7 par exemple). Vérifier que les distances sont pertinentes : normaliser les échelles, retirer les variables non informatives et choisir une distance adaptée. |
+| Surapprentissage | Augmenter `n_neighbors` (1 → 3 → 7 → 11). Tester `weights='uniform'` pour lisser les voisins ; la pondération par distance peut au contraire renforcer les points proches, donc la valider séparément. Corriger les labels bruités et enrichir les données représentatives. |
+| Bon compromis | Dans l'exemple, k=7 donne 88,8 % / 89,2 %, contre 100 % / 79,6 % avec k=1. Garder la valeur qui généralise et dont la latence reste acceptable. |
+
+**Réglages candidats :** `n_neighbors` dans `[1, 3, 5, 7, 11, 21]` (toutes les valeurs doivent être inférieures ou égales à la taille du plus petit pli train) ; `weights` uniform/distance ; distance euclidienne ou Manhattan.
+
+**Comment vérifier que la correction fonctionne ?** Observer une hausse du score validation sans chute excessive du score train ; comparer F1 et latence. Conserver le scaler ajusté uniquement sur train.
+
+!!! tip "Ne jamais régler sur le test"
+    Comparer les candidats sur la même validation (ou par validation croisée) et ne faire varier qu'un levier à la fois pour comprendre son effet. Une fois la configuration choisie, évaluer sur le jeu de test intact lorsque la tâche le permet. Aucun réglage ne garantit une absence totale de surapprentissage ou de sous-apprentissage.
 
 [Étude complète : scores, courbes, code Python et exercice](knn-diagnostic.md){ .md-button .md-button--primary }

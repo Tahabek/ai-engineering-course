@@ -137,3 +137,9 @@ assert 'rag-citations.webp' in (site/'jour-02/06-rag/index.html').read_text(enco
 for name in ['regression-lineaire', 'regression-logistique', 'knn', 'decision-tree', 'random-forest', 'kmeans']:
     assert 'Étude complète' in (site/f'jour-01/02-machine-learning/{name}/index.html').read_text(encoding='utf-8'), name
 print('RAG avec citations et diagnostics intégrés aux chapitres ML vérifiés.')
+
+# v0.8 : vérifier que les remèdes sont visibles dans chaque chapitre.
+for name in ['regression-lineaire','regression-logistique','knn','decision-tree','random-forest','kmeans','svm-pca']:
+    page = (site/f'jour-01/02-machine-learning/{name}/index.html').read_text(encoding='utf-8')
+    assert 'Actions correctives à tester' in page and 'Réglages candidats' in page, name
+print('Plans de correction par modèle présents.')

@@ -48,3 +48,8 @@ Cours de Machine Learning, ajout de KNN, graphiques scientifiques et laboratoire
 
 - Six sous-chapitres dédiés au diagnostic et aux remèdes, navigation hiérarchique, nouvelles courbes calculées.
 - Les TP restent en attente.
+
+## 0.8 — Diagnostiquer et corriger la généralisation
+
+- Plans de correction par algorithme, exemples chiffrés et protocole de validation.
+- PCA en approfondissement facultatif ; parcours essentiel axé sur le clustering et la prédiction.

@@ -45,6 +45,22 @@ Le bon compromis désigne ici la configuration la mieux placée sur cette valida
 
 La profondeur est le nombre maximal de décisions sur un chemin racine-feuille. min_samples_leaf impose un minimum d’observations par feuille. ccp_alpha contrôle l’élagage par coût-complexité ; choisir la valeur par validation, pas par profondeur fixe.
 
+
+## Que faire concrètement dans chacun des trois cas ?
+
+| Diagnostic | Actions correctives à tester |
+|---|---|
+| Sous-apprentissage | Augmenter `max_depth` ou `max_leaf_nodes` progressivement ; réduire un `min_samples_leaf` trop élevé ou un `ccp_alpha` trop fort. Vérifier la disponibilité de variables discriminantes. |
+| Surapprentissage | Réduire `max_depth`, augmenter `min_samples_leaf` et `min_samples_split`, ou augmenter `ccp_alpha` pour élaguer les branches peu utiles. Éviter les variables identifiantes et vérifier les feuilles de très faible effectif. |
+| Bon compromis | Dans l'exemple, une profondeur 2 obtient 90,0 % / 88,8 %, contre 100,0 % / 85,0 % pour l'arbre libre. Préférer un arbre plus court si les scores validation sont proches. |
+
+**Réglages candidats :** `max_depth` dans `[2, 3, 5, 8, None]`, `min_samples_leaf` dans `[1, 5, 10, 20]`, `ccp_alpha` dans `[0, 0.001, 0.01]` (échelle à adapter).
+
+**Comment vérifier que la correction fonctionne ?** Comparer F1 ou MAE train/validation, nombre de feuilles, taille minimale des feuilles et stabilité des règles sur les plis ; inspecter les erreurs métier.
+
+!!! tip "Ne jamais régler sur le test"
+    Comparer les candidats sur la même validation (ou par validation croisée) et ne faire varier qu'un levier à la fois pour comprendre son effet. Une fois la configuration choisie, évaluer sur le jeu de test intact lorsque la tâche le permet. Aucun réglage ne garantit une absence totale de surapprentissage ou de sous-apprentissage.
+
 ## Reproduire en Python
 
 ```python

@@ -19,7 +19,7 @@ La généralisation n'est donc pas la performance sur les données d'entraîneme
 | Random Forest | complexité des arbres | [Forêt et remèdes](foret-diagnostic.md) |
 | K-Means | nombre de groupes | [Segmentation et remèdes](kmeans-diagnostic.md) |
 | SVM RBF | C et gamma | [Frontières et remèdes](svm-pca.md#sous-apprentissage-bon-ajustement-et-surapprentissage-svm-rbf) |
-| PCA | nombre de composantes | [Variance et reconstruction](svm-pca.md#pca-sous-representation-et-conservation-excessive-des-dimensions) |
+| PCA (facultatif) | nombre de composantes | [Variance et reconstruction](svm-pca.md#pca-sous-representation-et-conservation-excessive-des-dimensions) |
 
 ## Tableau de décision : quel hyperparamètre changer ?
 
@@ -32,9 +32,22 @@ La généralisation n'est donc pas la performance sur les données d'entraîneme
 | Random Forest | Profondeur ↑ si arbres trop simples | Profondeur ↓ ; taille des feuilles ↑ |
 | SVM RBF | C et/ou gamma ↑ si trop contraint | C et/ou gamma ↓ si trop flexible |
 | K-Means | K ↑ si groupes fusionnés | K ↓ si groupes fragmentés |
-| PCA | Plus de composantes si signal perdu | Moins de composantes si compression ou bruit en aval |
+| PCA (facultatif) | Plus de composantes si signal perdu | Moins de composantes si compression ou bruit en aval |
 
 Ces réglages sont des hypothèses à tester, pas des prescriptions universelles. En supervisé, comparez les scores train/validation ; pour K-Means et PCA, utilisez leurs métriques spécifiques. Réservez le test final à une seule évaluation après sélection.
+
+## Protocole anti-sous-apprentissage et anti-surapprentissage
+
+1. **Avant de régler le modèle :** contrôler données, labels, variables disponibles au moment de la prédiction, fuites et distribution. Fixer la baseline, la métrique et le seuil acceptable selon le métier.
+2. **Entraîner une configuration simple.** Mesurer train et validation avec la même métrique. En régression, une erreur plus faible est préférable ; en classification, un score plus élevé est généralement préférable.
+3. **Sous-apprentissage probable :** scores faibles sur train et validation ; vérifier d'abord l'optimisation, le signal et les données, puis augmenter la capacité ou diminuer une régularisation excessive.
+4. **Surapprentissage probable :** train performant, validation nettement moins bonne ; exclure une fuite ou un changement de distribution, puis simplifier ou régulariser et obtenir des données représentatives.
+5. **Bon compromis :** score de validation acceptable et écart maîtrisé. Choisir la configuration la plus simple parmi celles dont les scores sont comparables sur plusieurs plis.
+6. **Verrouiller les choix**, entraîner le pipeline retenu selon le protocole défini, puis mesurer sur test intact. Ne pas revenir au réglage à partir du test.
+
+Les scores dépendent du bruit et de la tolérance métier : il n'existe pas de seuil universel d'écart train/validation. Une technique peut améliorer un diagnostic et en aggraver un autre. Pour K-Means, vérifier la qualité et la stabilité des groupes ; la PCA n'est qu'un complément facultatif.
+
+[Voir la recherche d'hyperparamètres en Python](optimisation.md#grid-search-sans-fuite).
 
 ## Courbes d'apprentissage : varier le nombre d'observations
 

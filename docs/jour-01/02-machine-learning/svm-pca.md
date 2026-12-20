@@ -1,4 +1,4 @@
-# SVM, PCA et autres méthodes
+# SVM et compléments facultatifs
 
 ## SVM — séparer deux classes avec une marge
 
@@ -64,7 +64,27 @@ for C, gamma in [(.01,.05), (3,1), (100,60)]:
     print(C, gamma, model.score(X, y), model.score(V, v))
 ```
 
-## PCA — projeter sans étiquette
+
+### Que faire concrètement dans chacun des trois cas ?
+
+| Diagnostic | Actions correctives à tester |
+|---|---|
+| Sous-apprentissage | Si le modèle est trop contraint, augmenter `C` ou `gamma` progressivement sur une grille ; tester le noyau RBF si une frontière linéaire est insuffisante. Standardiser et vérifier les features. |
+| Surapprentissage | Réduire `C` pour tolérer plus de violations de marge, réduire `gamma` pour lisser la frontière, corriger les labels bruités et enlever les variables non pertinentes. Réglages conjoints sur validation. |
+| Bon compromis | Dans l'expérience, C=3 et gamma=1 : 91,2 % train / 89,2 % validation, plutôt que C=100 et gamma=60 : 100 % / 75,4 %. Choisir selon le score validation et les coûts métier. |
+
+**Réglages candidats :** `C` dans `[0.01, 0.1, 1, 3, 10, 100]`, `gamma` dans `[0.05, 0.1, 0.5, 1, 5, 'scale']` ; tester des combinaisons progressives.
+
+**Comment vérifier que la correction fonctionne ?** Comparer F1 ou ROC-AUC train/validation avec le même protocole ; inspecter le nombre de vecteurs supports et la frontière sur une expérience 2D ; mesurer la latence.
+
+!!! tip "Ne jamais régler sur le test"
+    Comparer les candidats sur la même validation (ou par validation croisée) et ne faire varier qu'un levier à la fois pour comprendre son effet. Une fois la configuration choisie, évaluer sur le jeu de test intact lorsque la tâche le permet. Aucun réglage ne garantit une absence totale de surapprentissage ou de sous-apprentissage.
+
+## PCA — approfondissement facultatif
+
+!!! info "Hors parcours essentiel"
+    Cette partie est consultable en autonomie. Elle n'est ni requise pour le contrôle du Jour 1, ni une exigence du projet personnel. Dans le TP2, la projection PCA fournie est uniquement une illustration facultative des clusters.
+
 
 PCA cherche des directions orthogonales maximisant la variance. Pour une matrice centrée $X$, les vecteurs propres de $X^TX/(n-1)$ décrivent les axes principaux. Une projection retire de l'information : les axes ne sont pas forcément des variables faciles à interpréter.
 
@@ -101,7 +121,7 @@ Tout conserver ne prouve pas un surapprentissage : la reconstruction exacte est 
 
 [Script reproductible des expériences SVM et PCA](../../assets/downloads/ml/generate_diagnostics.py).
 
-## Diagnostiquer les méthodes complémentaires
+## Diagnostiquer les méthodes complémentaires — facultatif
 
 | Méthode | Capacité insuffisante / regroupement trop large | Complexité excessive / bruit | Remède |
 |---|---|---|---|

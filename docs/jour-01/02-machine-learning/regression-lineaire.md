@@ -89,6 +89,20 @@ print(model.predict([[85]]))
 | Bon compromis | Degré adapté : tendance capturée sans suivre le bruit. |
 | Surapprentissage (overfitting) | Degré excessif : oscillations et faible erreur train, mais erreur validation élevée. |
 
-**Comment corriger ?** Ajouter des features pertinentes ou un degré modéré ; réduire le degré ou employer Ridge/Lasso si le modèle mémorise.
+
+### Que faire concrètement dans chacun des trois cas ?
+
+| Diagnostic | Actions correctives à tester |
+|---|---|
+| Sous-apprentissage | Passer d'une droite (degré 1) à un polynôme de degré 2 ou 3 si les résidus présentent une courbure ; enrichir les variables (quartier, état, surface) et vérifier la qualité des mesures. Si Ridge/Lasso impose une pénalité trop forte, réduire `alpha`. |
+| Surapprentissage | Réduire le degré (12 → 2 dans l'expérience), supprimer les variables non disponibles à l'inférence ou redondantes, ajouter Ridge/Lasso avec standardisation dans le pipeline et essayer `alpha` plus élevé. Si possible, collecter davantage d'exemples représentatifs. |
+| Bon compromis | Conserver le modèle le plus simple qui atteint la tolérance métier. Ici le degré 2 réduit la RMSE validation de 27,7 à 12,0 k€ ; le degré 12 atteint 117,9 k€ malgré 3,1 k€ sur train. |
+
+**Réglages candidats :** `degree` de `PolynomialFeatures` dans `[1, 2, 3, 5]`, `alpha` de `Ridge` dans `[0.01, 0.1, 1, 10, 100]` ; comparer MAE ou RMSE sur validation.
+
+**Comment vérifier que la correction fonctionne ?** Comparer les résidus train/validation : absence de tendance systématique, RMSE de validation plus faible que la baseline, écart acceptable, erreurs aux extrémités et par quartier.
+
+!!! tip "Ne jamais régler sur le test"
+    Comparer les candidats sur la même validation (ou par validation croisée) et ne faire varier qu'un levier à la fois pour comprendre son effet. Une fois la configuration choisie, évaluer sur le jeu de test intact lorsque la tâche le permet. Aucun réglage ne garantit une absence totale de surapprentissage ou de sous-apprentissage.
 
 [Étude complète : scores, courbes, code Python et exercice](regression-diagnostic.md){ .md-button .md-button--primary }

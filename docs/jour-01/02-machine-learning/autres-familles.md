@@ -2,7 +2,7 @@
 
 Ces méthodes sont présentées pour situer les concepts ; elles ne sont pas approfondies dans cette partie.
 
-## Réduction de dimension
+## Réduction de dimension — facultatif
 
 PCA cherche des directions orthogonales de variance maximale après centrage. On projette les données de plusieurs variables vers moins de dimensions. On perd éventuellement de l'information ; PCA ne crée pas des étiquettes.
 

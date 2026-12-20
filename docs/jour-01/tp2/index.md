@@ -95,7 +95,7 @@ Construire la cible binaire, entraîner la régression logistique, comparer KNN,
 
 ### Explorer des profils de trajets
 
-K-Means sans cible, inertie, silhouette et projection PCA. Choisir K et interpréter les groupes.
+K-Means sans cible, inertie et silhouette. Choisir K et interpréter les groupes. La projection PCA fournie est facultative : elle sert uniquement à visualiser des clusters.
 
 </div>
 
@@ -131,7 +131,7 @@ Exporter les modèles, leurs résultats et leur contrat d'entrée pour une inté
 | Courbes ROC | Comment les modèles classent-ils les alertes ? |
 | Précision, rappel et F1 | Quel compromis entre alertes ratées et fausses alertes ? |
 | Coude et silhouette | Quelle valeur de K privilégier ? |
-| Projection PCA des clusters | Que peut-on voir et que ne montre pas la projection ? |
+| Projection PCA des clusters (facultatif) | Que peut-on voir et que ne montre pas la projection ? |
 | Prédictions réelles et résidus | Où le modèle de régression se trompe-t-il ? |
 | Matrice de confusion | Quelles erreurs fait le classifieur retenu ? |
 

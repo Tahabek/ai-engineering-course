@@ -45,6 +45,22 @@ Le bon compromis désigne ici la configuration la mieux placée sur cette valida
 
 Dans scikit-learn, C est l’inverse de la force de régularisation : C petit = pénalité forte. Modifier C et le degré séparément ou par recherche sur grille. Le seuil de décision contrôle les faux positifs et négatifs mais ne change pas les coefficients appris.
 
+
+## Que faire concrètement dans chacun des trois cas ?
+
+| Diagnostic | Actions correctives à tester |
+|---|---|
+| Sous-apprentissage | Si une frontière linéaire est insuffisante, ajouter des interactions ou des features polynomiales modestes (degré 2–3). Si la pénalité est excessive, augmenter `C` ; vérifier la convergence du solveur (augmenter `max_iter` uniquement si nécessaire). |
+| Surapprentissage | Simplifier les interactions, diminuer le degré, réduire `C` (régularisation plus forte), retirer les features qui mémorisent des identifiants ; garder le scaler dans le pipeline. Tester une pénalité L1 avec un solveur compatible si une sélection de variables est utile. |
+| Bon compromis | Retenir le modèle au meilleur score validation avec un seuil réglé sur validation, pas sur test. Dans l'exemple : degré 3, 90,0 % train et 93,3 % validation, plutôt que degré 12 (97,5 % / 85,4 %). |
+
+**Réglages candidats :** Degré `[1, 2, 3, 5]`, `C` dans `[0.01, 0.1, 1, 10, 100]`. Comparer F1, rappel ou ROC-AUC selon le besoin.
+
+**Comment vérifier que la correction fonctionne ?** Comparer train/validation avec la même métrique. Contrôler la matrice de confusion, la courbe précision-rappel et le coût des faux négatifs ; ajuster le seuil séparément.
+
+!!! tip "Ne jamais régler sur le test"
+    Comparer les candidats sur la même validation (ou par validation croisée) et ne faire varier qu'un levier à la fois pour comprendre son effet. Une fois la configuration choisie, évaluer sur le jeu de test intact lorsque la tâche le permet. Aucun réglage ne garantit une absence totale de surapprentissage ou de sous-apprentissage.
+
 ## Reproduire en Python
 
 ```python

@@ -45,6 +45,22 @@ Le bon compromis désigne ici la configuration la mieux placée sur cette valida
 
 Augmenter n_estimators stabilise généralement la moyenne, avec un coût de calcul supplémentaire. Ce n’est pas le réglage principal pour contrôler la complexité de chaque arbre. max_features influence la diversité ; le nombre d’arbres ne doit pas être confondu avec la profondeur.
 
+
+## Que faire concrètement dans chacun des trois cas ?
+
+| Diagnostic | Actions correctives à tester |
+|---|---|
+| Sous-apprentissage | Augmenter la profondeur des arbres, réduire un `min_samples_leaf` trop élevé, revoir `max_features` si les arbres ne rencontrent pas assez de variables informatives. Augmenter `n_estimators` seulement si la moyenne est encore instable. |
+| Surapprentissage | Limiter la profondeur, augmenter `min_samples_leaf`, ajuster `max_features` pour favoriser la diversité si nécessaire, supprimer les variables à fuite ou les identifiants. Collecter davantage de données fiables. |
+| Bon compromis | Dans l'exemple, profondeur 2 : 90,0 % / 89,6 %, contre 100,0 % / 88,3 % pour les arbres libres. Comparer les moyennes et écarts-types sur plusieurs plis, ainsi que le coût de calcul. |
+
+**Réglages candidats :** `max_depth` dans `[2, 5, 10, None]`, `min_samples_leaf` dans `[1, 5, 10]`, `max_features` dans `['sqrt', 0.5, 1.0]`, `n_estimators` dans `[100, 200]` ; commencer par un sous-ensemble des combinaisons.
+
+**Comment vérifier que la correction fonctionne ?** Comparer scores validation et dispersion des plis ; inspecter les erreurs par groupe. L'OOB est un contrôle auxiliaire si bootstrap est activé, pas un remplacement du test intact.
+
+!!! tip "Ne jamais régler sur le test"
+    Comparer les candidats sur la même validation (ou par validation croisée) et ne faire varier qu'un levier à la fois pour comprendre son effet. Une fois la configuration choisie, évaluer sur le jeu de test intact lorsque la tâche le permet. Aucun réglage ne garantit une absence totale de surapprentissage ou de sous-apprentissage.
+
 ## Reproduire en Python
 
 ```python

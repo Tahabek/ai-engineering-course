@@ -55,11 +55,11 @@ Dans la partie précédente, nous avons préparé les données. Nous allons main
 
 **06 · K-Means — Clients** : [Centroïdes et inertie](kmeans.md) · [Choix de K et diagnostic](kmeans-diagnostic.md).
 
-**PCA** : [projection et variance expliquée](svm-pca.md).
+**Approfondissement facultatif :** [PCA — projection et variance expliquée](svm-pca.md#pca-approfondissement-facultatif). Non exigée aux contrôles ni au projet.
 
 ## Diagnostiquer chaque modèle
 
-Les trois régimes sont illustrés directement à la fin de chaque chapitre : sous-apprentissage, bon compromis et surapprentissage. Pour K-Means et PCA, les critères sont adaptés à l'apprentissage non supervisé.
+Les trois régimes sont illustrés directement à la fin de chaque chapitre : sous-apprentissage, bon compromis et surapprentissage. Chaque modèle précise les réglages à augmenter ou diminuer, leur raison et la méthode de validation. Pour K-Means et PCA, les critères sont adaptés à l'apprentissage non supervisé.
 
 [Comparer les diagnostics et les hyperparamètres](evaluation.md#tableau-de-decision-quel-hyperparametre-changer){ .md-button .md-button--primary }
 
