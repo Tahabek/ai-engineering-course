@@ -1,22 +1,34 @@
 # Mesurer l'erreur : coût et métriques
 
-Pour trois maisons, les prix réels sont 100, 150, 200 k€ et les prédictions 90, 150, 220 k€. Les résidus $e_i=y_i-\hat y_i$ valent 10, 0, −20. Leur moyenne signée peut masquer les erreurs ; on utilise d'autres mesures.
+Pour trois maisons, les prix réels sont 100, 150, 200 k€ et les prédictions 90, 150, 220 k€. Les résidus $e_i=y_i-\widehat{y}_i$ valent 10, 0, −20. Leur moyenne signée peut masquer les erreurs ; on utilise d'autres mesures.
 
 ## MAE — Mean Absolute Error
 
-$$MAE=\frac{1}{n}\sum_{i=1}^n|y_i-\hat y_i|$$
+$$\operatorname{MAE} = \frac{1}{n}\sum_{i=1}^n|y_i-\widehat{y}_i|$$
 
-Ici $(10+0+20)/3=10$ k€. Elle est lisible dans l'unité d'origine et moins sensible aux grandes erreurs que MSE. Utile si les écarts ont un coût approximativement proportionnel à leur amplitude.
+**Application numérique**
+
+$$
+\operatorname{MAE}=\frac{10+0+20}{3}=10\ \mathrm{k€}
+$$
+
+Elle est lisible dans l'unité d'origine et moins sensible aux grandes erreurs que MSE. Utile si les écarts ont un coût approximativement proportionnel à leur amplitude.
 
 ## MSE — Mean Squared Error
 
-$$MSE=\frac{1}{n}\sum_{i=1}^n(y_i-\hat y_i)^2$$
+$$\operatorname{MSE} = \frac{1}{n}\sum_{i=1}^n(y_i-\widehat{y}_i)^2$$
 
-Ici $(100+0+400)/3=166,67$ k€². Le carré amplifie les grands écarts. La dérivée est simple et permet d'optimiser une régression linéaire.
+**Application numérique**
+
+$$
+\operatorname{MSE}=\frac{10^2+0^2+(-20)^2}{3}=\frac{500}{3}\approx166{,}67\ \mathrm{(k€)^2}
+$$
+
+Le carré amplifie les grands écarts. La dérivée est simple et permet d'optimiser une régression linéaire.
 
 ## RMSE — Root Mean Squared Error
 
-$$RMSE=\sqrt{MSE}\approx12,91\ \text{k€}$$
+$$\operatorname{RMSE} = \sqrt{\operatorname{MSE}}=\sqrt{\frac{500}{3}}\approx12{,}91\ \text{k€}$$
 
 Même unité que la cible, avec une sensibilité aux grosses erreurs. MSE et RMSE classent les modèles dans le même ordre sur un même jeu de données.
 
@@ -26,15 +38,29 @@ Même unité que la cible, avec une sensibilité aux grosses erreurs. MSE et RMS
 
 ## R² — coefficient de détermination
 
-$$R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}$$
+$$R^2=1-\frac{\sum_i(y_i-\widehat{y}_i)^2}{\sum_i(y_i-\bar y)^2}$$
 
-La moyenne réelle vaut 150, la somme des carrés de référence 5000. Donc $R^2=1-500/5000=0,9$. La meilleure valeur est 1 ; 0 correspond au prédicteur constant égal à la moyenne du jeu évalué. Un résultat négatif est possible. Si la cible est constante, le dénominateur est nul (scikit-learn applique par défaut une convention pour les cas non finis).
+La moyenne réelle vaut 150, la somme des carrés de référence 5000.
+
+**Application numérique**
+
+$$
+R^2=1-\frac{500}{5000}=0{,}90
+$$
+
+La meilleure valeur est 1 ; 0 correspond au prédicteur constant égal à la moyenne du jeu évalué. Un résultat négatif est possible. Si la cible est constante, le dénominateur est nul (scikit-learn applique par défaut une convention pour les cas non finis).
 
 ## MAPE et choix de métrique
 
-$$MAPE=\frac{100}{n}\sum_i\left|\frac{y_i-\hat y_i}{y_i}\right|$$
+$$\operatorname{MAPE} = \frac{100}{n}\sum_i\left|\frac{y_i-\widehat{y}_i}{y_i}\right|$$
 
-Pour cet exemple, MAPE vaut 6,67 %. Éviter cette mesure si les cibles sont nulles ou proches de zéro (cas fréquent des retards). `mean_absolute_percentage_error` renvoie une proportion, à multiplier par 100 pour un pourcentage.
+**Application numérique**
+
+$$
+\operatorname{MAPE}=\frac{100}{3}\left(\frac{10}{100}+\frac{0}{150}+\frac{20}{200}\right)\approx6{,}67\,\%
+$$
+
+Éviter cette mesure si les cibles sont nulles ou proches de zéro (cas fréquent des retards). `mean_absolute_percentage_error` renvoie une proportion, à multiplier par 100 pour un pourcentage.
 
 | Mesure | Unité | À privilégier lorsque… |
 |---|---|---|

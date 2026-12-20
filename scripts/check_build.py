@@ -120,3 +120,12 @@ for name in ["TP4_Rail_Intelligence_Etudiant.zip","TP4_Rail_Intelligence.ipynb",
     assert (site/'assets/downloads/jour-03/tp4'/name).is_file(), name
 assert (site/'projet/developpement/index.html').is_file()
 print('Jour 3 : pages, consoles et telechargements compiles.')
+
+# v0.6 : conserver le visuel isométrique et les schémas HD dans le site publié.
+home = (site/'index.html').read_text(encoding='utf-8')
+assert 'final-chip-svg' in home and 'Projet personnel' in home, 'Accueil: illustration ou parcours absent'
+for name in ['ml', 'data', 'rag', 'agent']:
+    assert (site/f'assets/diagrams/hd/pipeline-{name}-hd.webp').is_file(), name
+formula = (site/'jour-01/02-machine-learning/fonctions-de-cout/index.html').read_text(encoding='utf-8')
+assert formula.count('class="arithmatex"') >= 9, 'Formules mathématiques absentes'
+print('Accueil isométrique, quatre images HD et formules compilées vérifiés.')

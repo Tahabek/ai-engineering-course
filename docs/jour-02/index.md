@@ -61,7 +61,9 @@ Chunking, vectorisation, retrieval et évaluation.
 
 <div class="v5-figure" markdown="1">
 
-![Schéma Generative AI & LLM Engineering](../assets/diagrams/jour-02/rag.svg)
+![Schéma Generative AI & LLM Engineering](../assets/diagrams/hd/pipeline-rag-hd.webp)
+
+[Ouvrir le schéma en grand format ↗](../assets/diagrams/hd/pipeline-rag-hd.webp)
 
 Le RAG sépare la recherche des connaissances et la génération de la réponse.
 

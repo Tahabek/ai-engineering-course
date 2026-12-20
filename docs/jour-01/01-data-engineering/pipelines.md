@@ -93,9 +93,9 @@ Par exemple, la moyenne de température apprise est 13 °C. Même si la validati
 
 ### 3.1 Le flux à ne jamais inverser
 
-![Préprocesseur ajusté sur le train uniquement, puis appliqué au train, à la validation, au test et à une observation nouvelle](../../assets/diagrams/jour-01/data/fit-transform.svg){ .de-diagram }
+![Préprocesseur ajusté sur le train uniquement, puis appliqué au train, à la validation, au test et à une observation nouvelle](../../assets/diagrams/hd/pipeline-data-hd.webp){ .de-diagram }
 
-[Ouvrir le schéma en grand format ↗](../../assets/diagrams/jour-01/data/fit-transform.svg)
+[Ouvrir le schéma en grand format ↗](../../assets/diagrams/hd/pipeline-data-hd.webp)
 
 ### 3.2 Cas pratique — Corriger une fuite de prétraitement
 

@@ -62,7 +62,9 @@ Revue de code et tests assistés.
 
 <div class="v5-figure" markdown="1">
 
-![Schéma Agentic AI & Application Engineering](../assets/diagrams/jour-03/anatomie.svg)
+![Schéma Agentic AI & Application Engineering](../assets/diagrams/hd/pipeline-agent-hd.webp)
+
+[Ouvrir le schéma en grand format ↗](../assets/diagrams/hd/pipeline-agent-hd.webp)
 
 Un agent utilise un modèle et des outils dans une boucle contrôlée ; l'application conserve les permissions.
 

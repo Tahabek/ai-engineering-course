@@ -31,7 +31,9 @@ Le RAG ne modifie pas les poids du LLM. Il modifie les informations que le modè
 Un voyageur interroge une procédure interne qui peut évoluer. Un LLM seul peut ne pas connaître le document et inventer une règle. Le RAG (Retrieval-Augmented Generation) récupère d'abord des passages pertinents puis les fournit au modèle avec la question.
 
 
-![Les deux phases du pipeline RAG](../../assets/diagrams/jour-02/rag.svg)
+![Les deux phases du pipeline RAG](../../assets/diagrams/hd/pipeline-rag-hd.webp)
+
+[Ouvrir le schéma en grand format ↗](../../assets/diagrams/hd/pipeline-rag-hd.webp)
 
 *Les deux phases du pipeline RAG — illustration originale, données d'exemple fictives.*
 

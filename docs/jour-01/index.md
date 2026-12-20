@@ -63,7 +63,9 @@ Simulations sans installation.
 
 <div class="v5-figure" markdown="1">
 
-![Schéma Data Engineering & Machine Learning](../assets/diagrams/jour-01/anatomie/pipeline-ml.svg)
+![Schéma Data Engineering & Machine Learning](../assets/diagrams/hd/pipeline-ml-hd.webp)
+
+[Ouvrir le schéma en grand format ↗](../assets/diagrams/hd/pipeline-ml-hd.webp)
 
 Le modèle n'est qu'une étape : la qualité des données et la validation conditionnent sa valeur.
 

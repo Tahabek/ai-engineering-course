@@ -35,3 +35,11 @@
 @media(max-width:720px){.md-typeset .v5-hero{grid-template-columns:1fr;gap:1rem}.v5-flow ul{grid-template-columns:repeat(2,minmax(0,1fr))}.v5-lesson-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.v5-days{grid-template-columns:1fr}.v5-flow ul{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.md-typeset .v5-day{transition:none}.md-typeset .v5-day:hover{transform:none}}
+
+/* v0.6 — native-resolution architecture figures and accessible mathematical typesetting */
+.md-typeset img[src*="/diagrams/hd/"]{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;border:1px solid #c8d6e4;border-radius:.55rem;box-shadow:0 6px 24px #172f4812}
+.md-typeset .v5-figure img[src*="/diagrams/hd/"]{max-height:none}
+.md-typeset div.arithmatex{display:block;margin:1.15rem 0;padding:.85rem 1rem;overflow-x:auto;background:var(--md-code-bg-color);border:1px solid var(--v5-line);border-left:4px solid #00968e;border-radius:.45rem;color:var(--md-default-fg-color)}
+.md-typeset div.arithmatex mjx-container[display="true"]{font-size:125%!important;margin:.5em 0!important;min-width:max-content}
+.md-typeset span.arithmatex mjx-container{font-size:104%!important}
+@media(max-width:600px){.md-typeset div.arithmatex{padding:.65rem .6rem}.md-typeset div.arithmatex mjx-container[display="true"]{font-size:112%!important}}

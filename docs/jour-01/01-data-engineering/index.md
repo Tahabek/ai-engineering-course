@@ -27,9 +27,9 @@ Nous cherchons à prédire le retard d’un train avant son départ. Chaque lign
 
 ## 2. Vue d'ensemble du processus
 
-![Cycle de préparation : sources, validation, séparation, apprentissage des transformations et matrice prête pour le modèle](../../assets/diagrams/jour-01/data/data-lifecycle.svg){ .de-diagram }
+![Cycle de préparation : sources, validation, séparation, apprentissage des transformations et matrice prête pour le modèle](../../assets/diagrams/hd/pipeline-data-hd.webp){ .de-diagram }
 
-[Ouvrir le schéma en grand format ↗](../../assets/diagrams/jour-01/data/data-lifecycle.svg)
+[Ouvrir le schéma en grand format ↗](../../assets/diagrams/hd/pipeline-data-hd.webp)
 
 La préparation n'est pas une simple succession de commandes pandas : c'est une chaîne de décisions qui doit respecter le moment de prédiction et la séparation entre les données d'apprentissage et d'évaluation.
 

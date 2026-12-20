@@ -26,7 +26,9 @@ Un **agent IA** désigne ici un système qui utilise un modèle pour sélectionn
 
 Une application peut combiner les trois. Un workflow fixe est souvent plus simple à tester et moins coûteux qu'un agent : commencez par lui lorsque la tâche est bien définie.
 
-![Architecture générale d'un agent](../../assets/diagrams/jour-03/anatomie.svg)
+![Architecture générale d'un agent](../../assets/diagrams/hd/pipeline-agent-hd.webp)
+
+[Ouvrir le schéma en grand format ↗](../../assets/diagrams/hd/pipeline-agent-hd.webp)
 
 *Le modèle reçoit un objectif et des observations. Le runtime valide et exécute les outils. L'état conserve les résultats.*
 
