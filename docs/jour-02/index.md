@@ -1,113 +1,89 @@
-# Jour 2 — Generative AI & LLM Engineering
+# Generative AI & LLM Engineering
 
-<div class="de-hero" markdown="1">
+<div class="course-hero" markdown="1">
 
-<p class="de-kicker">JOUR 02 / PARCOURS · B4C9</p>
-
-<p class="de-title">Du modèle pré-entraîné à l'application générative</p>
-
-<p class="de-lead">Comprendre les LLM, exploiter des API et construire un assistant documentaire fiable.</p>
+<p class="course-kicker">Jour 2 · Mardi — du modèle pré-entraîné à l'assistant documentaire</p>
+<p class="course-heading">Generative AI & LLM Engineering</p>
+Intégrer un modèle pré-entraîné et concevoir une architecture RAG ; expliquer ses résultats et ses limites.
 
 </div>
 
-## Avant de commencer : que va-t-on apprendre ?
+## Le déroulé
 
-Imaginez que vous développez une application de voyage. Hier, vous avez entraîné un modèle capable de prédire un retard. Aujourd'hui, un voyageur veut **poser une question en français**, obtenir une réponse lisible et retrouver la source de l'information.
+| Horaire | Travail en séance |
+|---|---|
+| 09h00–09h20 | Contrôle individuel J1 |
+| 09h20–10h00 | Modèles pré-entraînés et Hugging Face |
+| 10h00–10h45 | Fonctionnement des LLM |
+| 11h10–12h30 | API, prompts, JSON et Function Calling |
+| 13h30–15h05 | RAG : architecture et TP guidé |
+| 15h30–17h00 | Projet personnel : modèle, contrat API et prototype |
 
-| Besoin | Brique étudiée | Résultat |
-|---|---|---|
-| Classer un avis | Modèle pré-entraîné | Une catégorie ou des étoiles |
-| Rédiger une réponse | LLM | Un texte |
-| Intégrer le modèle dans un logiciel | API | Une réponse exploitable par le backend |
-| Consulter une donnée métier | Function Calling | Un résultat fourni par une fonction |
-| Répondre à partir de documents | RAG | Une réponse accompagnée de sources |
+Pauses : 10h45–11h10, 12h30–13h30, 15h05–15h30.
 
-Vous n'avez pas besoin de connaître les réseaux neuronaux, les Transformers ou les API d'IA avant cette journée. Nous partirons de ce que vous connaissez déjà : des données, des fonctions Python et des applications web.
+## Les chapitres
 
-!!! tip "Le parcours essentiel"
-    Comprendre les idées, savoir lire les exemples Python et distinguer les composants. Les calculs internes et les comparaisons de frameworks sont des approfondissements facultatifs. Il n'est pas demandé d'entraîner un LLM.
+<div class="v5-lesson-grid" markdown="1">
 
-## Objectifs pédagogiques
+<div markdown="1">
 
-Après le Jour 1, vous savez construire et évaluer un modèle prédictif. Aujourd'hui, vous apprenez à réutiliser des modèles pré-entraînés et à intégrer un système génératif dans une application. Il n'est pas nécessaire de savoir entraîner un Transformer.
+### [Réutiliser un modèle](03-deep-learning/index.md)
 
-<div class="de-grid" markdown="1">
-
-<div class="de-card" markdown="1">
-
-### 03 · Modèles pré-entraînés
-
-Pré-entraînement, adaptation et Hugging Face.
-
-[Explorer](03-deep-learning/index.md)
+Inférence et choix Hugging Face ; pas d'entraînement profond.
 
 </div>
 
-<div class="de-card" markdown="1">
+<div markdown="1">
 
-### 04 · IA générative
+### [Comprendre les LLM](04-generative-ai/index.md)
 
 Tokens, embeddings, attention et génération.
 
-[Explorer](04-generative-ai/index.md)
+</div>
+
+<div markdown="1">
+
+### [Connecter une API](05-llm-engineering/index.md)
+
+Prompts, sorties structurées et outils.
 
 </div>
 
-<div class="de-card" markdown="1">
+<div markdown="1">
 
-### 05 · LLM Engineering
+### [Construire un RAG](06-rag/index.md)
 
-API, prompts, JSON et appels d'outils.
-
-[Explorer](05-llm-engineering/index.md)
-
-</div>
-
-<div class="de-card" markdown="1">
-
-### 06 · RAG Engineering
-
-Indexation, recherche, génération sourcée et évaluation.
-
-[Explorer](06-rag/index.md)
-
-</div>
-
-<div class="de-card" markdown="1">
-
-### TP3 · Rail Intelligence Assistant
-
-Construire un assistant documentaire avec Chroma et LangChain.
-
-[Explorer](tp3/index.md)
-
-</div>
-
-<div class="de-card" markdown="1">
-
-### Projet personnel · Jalon 2
-
-Définir l'intégration et son contrat applicatif.
-
-[Explorer](../projet/integration.md)
+Chunking, vectorisation, retrieval et évaluation.
 
 </div>
 
 </div>
 
-## Fil conducteur
+<div class="v5-figure" markdown="1">
 
-Un voyageur demande : « Mon train est retardé, que puis-je faire ? ». Un modèle de classification peut reconnaître le sujet, un LLM peut rédiger une réponse et un RAG peut apporter une information tirée de documents. Le backend contrôle les données, les appels d'outils et les droits. Les exemples ferroviaires de cette journée sont entièrement fictifs.
+![Schéma Generative AI & LLM Engineering](../assets/diagrams/jour-02/rag.svg)
 
-## Lire et exécuter les exemples
+Le RAG sépare la recherche des connaissances et la génération de la réponse.
 
-Les blocs Python sont accompagnés d'une console, de la documentation des fonctions et d'une interprétation. Les sorties locales identifiées comme exécutées proviennent de l'exécution des exemples pendant la compilation du site. Les réponses d'API et les valeurs nécessitant le téléchargement de modèles sont explicitement illustratives ou présentées comme formats attendus.
+</div>
 
-## Méthode de travail
+## Démonstrations et TP
 
-Commencez par les explications, observez les schémas, manipulez les simulations, exécutez les exemples, puis transposez au TP et à votre projet. Les notions signalées comme approfondissement ne sont pas un prérequis.
+[TP3 — assistant documentaire](tp3/index.md) · [Laboratoire de recherche](../laboratoires/retrieval.md)
 
-!!! info "Compétence B4C9"
-    Vous travaillez l'intégration de modèles pré-entraînés via des API et la conception d'architectures RAG. La fonctionnalité doit être utile, exploitable et évaluée.
+!!! tip "Le parcours essentiel"
+    Les exemples et démonstrations sont travaillés en séance. Les diagnostics détaillés, calculs et notebooks complets restent des ressources d'approfondissement.
 
-[Commencer la partie 03](03-deep-learning/index.md){ .md-button .md-button--primary }
+<div class="v5-checkpoint" markdown="1">
+
+## 15h30 — Projet personnel
+
+Améliorez votre évaluation prédictive, choisissez le modèle retenu et définissez son contrat d'inférence. RAG ou LLM uniquement si utile au besoin.
+
+[Ouvrir le jalon](../projet/integration.md){ .md-button .md-button--primary }
+
+</div>
+
+## Avant la prochaine séance
+
+[Révisions et questions d'entraînement](../revisions/jour-02.md){ .md-button }

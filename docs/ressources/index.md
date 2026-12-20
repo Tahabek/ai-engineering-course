@@ -1,6 +1,6 @@
 # Ressources pédagogiques
 
-Retrouvez les références de départ et les ressources qui seront enrichies au fil des séances.
+Retrouvez les documentations de référence pour les cours et les projets.
 
 | Ressource | Utilité |
 |---|---|
@@ -9,5 +9,9 @@ Retrouvez les références de départ et les ressources qui seront enrichies au 
 | [Hugging Face Learn](https://huggingface.co/learn) | Modèles pré-entraînés |
 | [Documentation Python](https://docs.python.org/3/) | Langage et bibliothèques standard |
 | [JupyterLab](https://jupyterlab.readthedocs.io/) | Notebooks locaux |
+| [FastAPI](https://fastapi.tiangolo.com/) | Intégration logicielle |
+| [Chroma](https://docs.trychroma.com/) | Recherche vectorielle |
+| [CNIL](https://www.cnil.fr/) | Données personnelles et IA |
+| [Commission européenne](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) | Cadre européen de l'IA |
 
-Les fiches de formules, le glossaire et les références détaillées seront rédigés avec les chapitres. Les sources externes sont proposées comme compléments, et non reproduites sans autorisation.
+Consultez le [formulaire](formulaire.md), le [glossaire](glossaire.md) et les [révisions](../revisions/index.md). Les sources externes sont proposées comme compléments, et non reproduites sans autorisation.

@@ -49,3 +49,7 @@ Les figures des trois patterns sont affichées depuis les sources d'origine, san
 - Superviseur : LangChain, Inc., https://github.com/langchain-ai/langgraph-supervisor-py/blob/main/static/img/supervisor.png ; licence du dépôt MIT, https://github.com/langchain-ai/langgraph-supervisor-py/blob/main/LICENSE. Illustration historique, pas une recommandation du package archivé.
 
 Les liens vers les publications restent disponibles si un hébergeur externe ne délivre plus son image. Les explications françaises sont rédigées pour le cours.
+
+## Refonte v0.5
+
+Les trois photographies/illustrations déjà présentes sont réutilisées sur les pages d'accueil et du projet. Les conditions de diffusion existantes restent à vérifier. Les laboratoires seuil, retrieval et agent sont des simulations pédagogiques originales sur données fictives, sans service distant ni collecte.

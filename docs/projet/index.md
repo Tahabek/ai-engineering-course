@@ -1,121 +1,87 @@
 # Projet personnel — Concevoir une application intelligente
 
-<div class="de-hero" markdown="1">
+<div class="course-hero" markdown="1">
 
-<p class="de-kicker">PROJET EN BINÔME · B4C9</p>
-
-<p class="de-title">De l'idée métier à un produit logiciel intelligent</p>
-
-<p class="de-lead">Chaque binôme choisit son sujet, qualifie ses données, construit une fonctionnalité IA, l'intègre dans une application web et présente ses résultats.</p>
-
-<div class="de-hero-steps"><span><b>01</b> Cadrer</span><span><b>02</b> Construire</span><span><b>03</b> Intégrer</span><span><b>04</b> Défendre</span></div>
-
+<p class="course-kicker">Sujet libre · Binôme · B4C9</p>
+<p class="course-heading">Du besoin à une application utilisable</p>
+Vous choisissez votre domaine. Votre mission est de concevoir, entraîner, évaluer et intégrer une fonctionnalité IA dans une application web ou mobile.
 </div>
 
-!!! info "Deux parcours distincts"
-    Rail Intelligence est le support commun des travaux pratiques. Votre projet personnel n'est pas imposé : choisissez un problème réel ou simulé qui vous intéresse. Le projet se construit progressivement pendant le module et se termine par une soutenance.
+## Énoncé
 
-## 1. Votre mission
+Dans le cadre du module IA & ML, votre binôme développe une solution répondant à une problématique concrète de son choix, validée par l'enseignant. Vous devrez qualifier les données, implémenter une procédure complète d'apprentissage, sélectionner et justifier un modèle, mesurer ses performances et le rendre accessible à un utilisateur grâce à une application fonctionnelle. Vous documenterez les limites, la responsabilité, les risques et la valeur métier.
 
-Développer une application web fonctionnelle intégrant une fonctionnalité d'intelligence artificielle utile à un utilisateur identifié. Il ne s'agit pas de reproduire un notebook dans une page web : l'utilisateur doit pouvoir effectuer une action, recevoir un résultat du modèle et comprendre ses limites.
+Le cas Rail Intelligence sert uniquement aux démonstrations et TP communs. Il n'est pas imposé comme sujet.
 
-## 2. Socle attendu
+## Socle obligatoire
 
-| Composant | Attendu |
-|---|---|
-| Besoin métier | Utilisateur, problème, action facilitée |
-| Données | Provenance, qualité, contrat, RGPD |
-| Machine Learning | Modèle adapté, baseline et mesures de performance |
-| Interface | Fonctionnalité IA démontrable et retour compréhensible |
-| Backend | Intégration du modèle via un service ou une API |
-| Qualité | Tests d'entrée, erreurs et limites |
-| Responsabilité | Risques, biais, sécurité, contrôle humain |
-| Valeur | Mesure ou estimation argumentée du bénéfice |
-| Documentation | Architecture, installation, choix, reproductibilité |
+- Besoin, utilisateur et action métier clairement décrits.
+- Données accessibles et légalement utilisables.
+- Pipeline sans fuite, baseline, modèle prédictif et métriques adaptées.
+- Interface web ou mobile reliée au modèle.
+- Contrat d'inférence, tests nominaux et négatifs.
+- Documentation des risques, limites, provenance et ROI.
+- Dépôt reproductible et démonstration.
 
-Les LLM, le RAG et les agents IA sont des outils à intégrer lorsque leur usage répond à un besoin réel. Il n'est pas nécessaire de cumuler toutes les technologies pour démontrer la compétence.
+LLM, RAG et agents sont facultatifs dans votre produit lorsqu'ils n'apportent pas de valeur. Ils sont traités dans les TP communs.
 
-## 3. Architecture de référence
+## Exemples de sujets
 
-```mermaid
-graph TD
-    U[Utilisateur] --> F[Interface web]
-    F --> A[API / backend]
-    A --> P[Préparation des entrées]
-    P --> M[Modèle IA / ML]
-    M --> R[Résultat et explication]
-    R --> F
-    A --> T[Tests et journalisation]
-    D[Données qualifiées] --> M
-```
+<div class="v5-lesson-grid" markdown="1">
 
-Cette architecture est un exemple, pas un framework imposé. React, Vue, Streamlit ou un autre frontend peuvent convenir. FastAPI constitue un support pertinent pour le backend. Conservez une séparation claire entre l'apprentissage et l'inférence.
-
-## 4. Idées de sujets
-
-<div class="de-grid" markdown="1">
-
-<div class="de-card" markdown="1">
-
-### Sport
-
-Estimer une performance ou classer des événements à partir de données sportives accessibles.
-
-</div>
-
-<div class="de-card" markdown="1">
-
-### Cybersécurité
-
-Détecter des anomalies sur des données de laboratoire et expliquer les alertes.
-
-</div>
-
-<div class="de-card" markdown="1">
+<div markdown="1">
 
 ### Immobilier
 
-Estimer une valeur immobilière, visualiser l'incertitude et les facteurs importants.
+![Maison](../assets/images/jour-01/ml/maison.jpg)
+
+Estimer un prix et expliquer les limitations du modèle.
 
 </div>
 
-<div class="de-card" markdown="1">
-
-### Environnement
-
-Prévoir un indicateur de consommation ou détecter des situations atypiques.
-
-</div>
-
-<div class="de-card" markdown="1">
+<div markdown="1">
 
 ### Éducation
 
-Recommander des ressources pédagogiques à partir de données fictives non identifiantes.
+![Bibliothèque](../assets/images/jour-01/ml/bibliotheque.jpg)
+
+Classer des ressources ou proposer une recommandation sur des données non sensibles.
 
 </div>
 
-<div class="de-card" markdown="1">
+<div markdown="1">
 
-### Commerce
+### Transport
 
-Prévoir une demande, classifier des produits ou analyser des avis anonymisés.
+![Gare illustrative](../assets/images/jour-01/anatomie/gare-illustration.jpg)
+
+Prédire un retard à partir des informations connues avant le départ.
+
+</div>
+
+<div markdown="1">
+
+### Industrie et commerce
+
+Prévoir une demande, détecter des anomalies de capteurs ou classer des produits.
 
 </div>
 
 </div>
 
-Les exemples sont des pistes : validez le besoin, l'accessibilité des données et la faisabilité avant de commencer.
+## Temps réservé en cours
 
-## 5. Les quatre jalons
+| Séance | Travail | Durée |
+|---|---|---:|
+| [J1](cadrage.md) | Sujet, dataset, EDA, split et baseline | 1h30 |
+| [J2](integration.md) | Sélection du modèle, résultats et contrat d'inférence | 1h30 |
+| [J3](developpement.md) | Interface, API et tests | 1h30 |
+| [J4](finalisation.md) | Stabilisation, audit et rapport | 2h45 |
 
-| Journée | Jalon du binôme |
-|---|---|
-| J1 | Cadrer le besoin, choisir les données, préparer le pipeline, expérimenter un premier modèle et définir les métriques |
-| J2 | [Définir l'intégration logicielle](integration.md) ; ajouter une brique générative ou un RAG si le besoin le justifie |
-| J3 | [Construire l'application](developpement.md) : interface, API, modèle, tests et suivi |
-| J4 | Vérifier les risques et les limites, expliquer la valeur métier, finaliser la documentation et présenter le produit |
+Soit 7h15 de développement accompagné, hors soutenances. Travaillez sur un MVP de petite taille ; ne prévoyez pas d'apprentissage lourd ou de dépendance à des API payantes impératives.
 
-[Commencer : fiche de cadrage](cadrage.md){ .md-button .md-button--primary }
+## Remise et soutenance
 
-[Consulter les livrables](livrables.md){ .md-button }
+[Commencer la fiche de cadrage](cadrage.md){ .md-button .md-button--primary }
+[Voir les livrables](livrables.md){ .md-button }
+[Préparer la soutenance](soutenance.md){ .md-button }

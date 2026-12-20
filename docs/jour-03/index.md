@@ -1,95 +1,90 @@
-# Jour 3 — Agentic AI & MLOps
+# Agentic AI & Application Engineering
 
-<div class="de-hero" markdown="1">
+<div class="course-hero" markdown="1">
 
-<p class="de-kicker">JOUR 03 / PARCOURS · B4C9</p>
-
-<p class="de-title">Des modèles aux systèmes intelligents</p>
-
-<p class="de-lead">Comprendre les agents, choisir une architecture simple et servir un modèle dans une application.</p>
+<p class="course-kicker">Jour 3 · Mercredi — du modèle à une application fiable</p>
+<p class="course-heading">Agentic AI & Application Engineering</p>
+Rendre un modèle utilisable dans une application, tester son intégration et expliquer les risques.
 
 </div>
 
+## Le déroulé
 
-## 1. Où en sommes-nous ?
+| Horaire | Travail en séance |
+|---|---|
+| 09h00–09h20 | Contrôle individuel J2 |
+| 09h20–10h45 | Agentic AI : architecture, boucle et MCP |
+| 11h10–12h00 | Multi-agents et trois patterns |
+| 12h00–12h30 | Développement assisté et revue |
+| 13h30–14h20 | FastAPI, serving et monitoring |
+| 14h20–15h05 | Explicabilité, sécurité, réglementation et ROI |
+| 15h30–17h00 | Projet personnel : intégrer, tester et documenter |
 
-Au Jour 1, vous avez entraîné un modèle prédictif ; au Jour 2, vous avez étudié les LLM, le Function Calling et le RAG. Aujourd'hui, nous relions ces briques. Un assistant peut demander une prédiction à un outil plutôt que d'inventer une valeur.
+Pauses : 10h45–11h10, 12h30–13h30, 15h05–15h30.
 
-| Besoin | Brique | Résultat |
-|---|---|---|
-| Choisir une action selon un résultat | Agent | Boucle contrôlée |
-| Organiser plusieurs tâches | Planification ou superviseur | Étapes et résultats |
-| Développer plus efficacement | Assistant de code | Code proposé puis testé |
-| Rendre le modèle accessible | FastAPI | Service JSON |
-| Maintenir le service | MLOps | Versions, mesures, alertes |
+## Les chapitres
 
-## 2. Parcours essentiel
+<div class="v5-lesson-grid" markdown="1">
 
-<div class="de-grid" markdown="1">
+<div markdown="1">
 
-<div class="de-card" markdown="1">
+### [Concevoir un agent](07-agentic-ai/index.md)
 
-### 07 · Agentic AI
-
-Anatomie, boucle, ReAct, planification-exécution et MCP.
-
-[Explorer](07-agentic-ai/index.md)
-
-</div>
-
-<div class="de-card" markdown="1">
-
-### 08 · Multi-agents
-
-Superviseur et agents spécialisés, choix des patterns.
-
-[Explorer](08-multi-agents/index.md)
+ReAct, planification, outils et conditions d'arrêt.
 
 </div>
 
-<div class="de-card" markdown="1">
+<div markdown="1">
 
-### 09 · Développement assisté
+### [Coordonner les agents](08-multi-agents/index.md)
 
-Copilot, Cursor, tests et revue.
-
-[Explorer](09-ai-assisted-dev/index.md)
+Superviseur, délégation et limites.
 
 </div>
 
-<div class="de-card" markdown="1">
+<div markdown="1">
 
-### 10 · MLOps
+### [Construire et maintenir](10-mlops/index.md)
 
-Serving, monitoring et drift.
-
-[Explorer](10-mlops/index.md)
+Serving FastAPI, mesures et drift.
 
 </div>
 
-<div class="de-card" markdown="1">
+<div markdown="1">
 
-### TP4 · Rail Intelligence
+### [Développer avec l'IA](09-ai-assisted-dev/index.md)
 
-Exposer le modèle du TP2, tester son API et appeler un outil.
-
-[Explorer](tp4/index.md)
-
-</div>
-
-<div class="de-card" markdown="1">
-
-### Projet personnel · Jalon 3
-
-Connecter le modèle, construire l'interface et tester.
-
-[Explorer](../projet/developpement.md)
+Revue de code et tests assistés.
 
 </div>
 
 </div>
 
-!!! tip "Une initiation, pas un catalogue de frameworks"
-    Trois patterns complémentaires suffisent pour apprendre à choisir une architecture. Les simulations Python expliquent les mécanismes sans clé API ; elles ne sont pas des LLM autonomes. Les extensions réelles sont signalées. Les exemples sont commentés et les sorties locales sont produites pendant la compilation.
+<div class="v5-figure" markdown="1">
 
-[Commencer →](07-agentic-ai/index.md){ .md-button .md-button--primary }
+![Schéma Agentic AI & Application Engineering](../assets/diagrams/jour-03/anatomie.svg)
+
+Un agent utilise un modèle et des outils dans une boucle contrôlée ; l'application conserve les permissions.
+
+</div>
+
+## Démonstrations et TP
+
+[TP4 — intégration](tp4/index.md) · [Simuler les permissions d'un agent](../laboratoires/agent.md) · [Explicabilité](../jour-04/11-explicabilite/lime-shap.md) · [Sécurité](../jour-04/12-securite/menaces.md) · [RGPD / AI Act](../jour-04/13-reglementation/cadre.md) · [ROI](../jour-04/14-roi/mesure.md)
+
+!!! tip "Le parcours essentiel"
+    Les exemples et démonstrations sont travaillés en séance. Les diagnostics détaillés, calculs et notebooks complets restent des ressources d'approfondissement.
+
+<div class="v5-checkpoint" markdown="1">
+
+## 15h30 — Projet personnel
+
+Connectez le modèle au backend et à l'interface, validez les entrées, testez au moins un cas valide et un cas invalide, documentez les résultats.
+
+[Ouvrir le jalon](../projet/developpement.md){ .md-button .md-button--primary }
+
+</div>
+
+## Avant la prochaine séance
+
+[Révisions et questions d'entraînement](../revisions/jour-03.md){ .md-button }

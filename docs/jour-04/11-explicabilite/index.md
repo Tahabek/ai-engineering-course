@@ -1,9 +1,7 @@
 # Explicabilité et équité
 
-!!! note "Plan — à rédiger"
-    Ce chapitre est réservé dans le sommaire. Son contenu détaillé, ses exemples et ses exercices restent à produire.
+Une prédiction performante ne suffit pas : l'utilisateur doit savoir quand elle est fiable, quand elle échoue et quelles variables influencent le résultat.
 
-## Notions prévues
+[Étudier les biais, LIME et SHAP](lime-shap.md){ .md-button .md-button--primary }
 
-- Biais et fairness
-- LIME et SHAP
+À appliquer au projet : sélectionner un exemple correct et un exemple erroné, identifier les influences et vérifier les performances sur des sous-groupes pertinents si les données le permettent.

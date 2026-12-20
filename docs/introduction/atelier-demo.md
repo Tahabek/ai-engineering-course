@@ -1,6 +1,6 @@
 # Démonstration des outils pédagogiques
 
-Cette page sert à vérifier l'affichage avant la rédaction des cours. Elle n'est pas un chapitre du Jour 1.
+Cette page permet de découvrir les composants interactifs, la projection, les formules et les exercices proposés dans le cours.
 
 ## Une formule lisible
 
@@ -34,7 +34,7 @@ print(w * x + b)  # 11
 
 [Ouvrir le laboratoire de régression](../laboratoires/regression.md){ .md-button .md-button--primary }
 
-Le laboratoire est un prototype pédagogique de manipulation des paramètres, indépendant des cours à rédiger.
+Le laboratoire permet de relier visuellement les paramètres, les prédictions et le coût ; il ne remplace pas l'évaluation sur des données de test.
 
 ## Démonstration des composants
 
@@ -68,4 +68,11 @@ Le bouton « Mode projection » agrandit le contenu et masque les colonnes laté
 
 ## Démonstration du parcours
 
-![Parcours en quatre journées](../assets/diagrams/parcours.svg)
+```mermaid
+flowchart LR
+ A[J1 Data et ML] --> B[J2 LLM et RAG]
+ B --> C[J3 Agents et production]
+ C --> D[J4 Finalisation et soutenances]
+```
+
+[Voir le programme complet](programme.md).

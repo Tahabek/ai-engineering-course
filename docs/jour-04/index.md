@@ -1,42 +1,40 @@
-# Jour 4 — Responsible AI
+# Project Day — Finalisation et soutenances
 
-<div class="course-hero ae-day ae-day-4">
-<p class="course-kicker">JOUR 04 / 04 · 7 HEURES</p>
-<p class="course-heading">Des systèmes à la production responsable</p>
-<p>Comprendre → expérimenter → appliquer</p>
-</div>
+<div class="course-hero" markdown="1">
 
-## Objectifs pédagogiques
-
-- Identifier biais, limites et risques.
-- Comprendre les exigences RGPD et IA Act applicables.
-- Documenter les choix et la valeur métier.
-
-## Parcours
-
-<div class="grid cards ae-steps" markdown>
-
--   **01 · [Explicabilité et équité](11-explicabilite/index.md)**
-
-    Biais et fairness
-
--   **02 · [Sécurité](12-securite/index.md)**
-
-    Risques des modèles et données
-
--   **03 · [Éthique et réglementation](13-reglementation/index.md)**
-
-    RGPD et AI Act
-
--   **04 · [Valeur métier](14-roi/index.md)**
-
-    Indicateurs, coûts, ROI
-
--   **05 · [TP5**
-
-    Audit](tp5/index.md) — Évaluer la solution
+<p class="course-kicker">Vendredi · Jour 4</p>
+<p class="course-heading">Livrer une application intelligente</p>
+Aucun nouveau chapitre magistral. La matinée est consacrée au contrôle et à la finalisation encadrée ; l'après-midi aux démonstrations.
 
 </div>
 
-!!! info "État du contenu"
-    Cette page définit le parcours prévu. Les leçons et travaux pratiques seront rédigés après la validation du socle.
+| Horaire | Activité |
+|---|---|
+| 09h00–09h20 | Contrôle individuel J3 |
+| 09h20–10h45 | Finalisation de l'application |
+| 10h45–11h10 | Pause |
+| 11h10–12h30 | Tests, rapport, audit et préparation |
+| 12h30–13h30 | Déjeuner |
+| 13h30–15h10 | Soutenances |
+| 15h10–15h35 | Pause |
+| 15h35–17h00 | Soutenances et bilan |
+
+<div class="grid cards" markdown>
+
+- **[Jalon 4 — Finaliser](../projet/finalisation.md)**
+
+    Vérifiez le scénario utilisateur, les tests et la documentation.
+
+- **[Audit final](tp5/index.md)**
+
+    Évaluez les erreurs, les risques et les conditions d'utilisation.
+
+- **[Livrables](../projet/livrables.md)**
+
+    Regroupez les preuves de la compétence B4C9.
+
+- **[Soutenance](../projet/soutenance.md)**
+
+    Démontrer, expliquer et justifier les choix.
+
+</div>

@@ -1,13 +1,27 @@
 # Laboratoires interactifs
 
-Manipuler les paramètres avant de passer au code Python.
+Manipulez les concepts sans installer d'environnement. Les données sont fictives et les calculs sont réalisés localement dans le navigateur.
 
-## Disponible : régression linéaire et descente de gradient
+<div class="grid cards" markdown>
 
-Ajuster la pente et l'ordonnée à l'origine, observer les résidus, calculer MAE, MSE et RMSE, puis entraîner le modèle par descente de gradient. Les observations sont simulées, avec un historique en minutes et un retard cible en minutes.
+- **[Régression et descente de gradient](regression.md)**
 
-[Ouvrir le laboratoire](regression.md){ .md-button .md-button--primary }
+    Observer pente, coût et convergence.
 
-## Machine Learning — simulations
+- **[Machine Learning — simulations](machine-learning.md)**
 
-[Explorer les six simulations ML](machine-learning.md){ .md-button .md-button--primary }
+    Comparer les algorithmes et leurs paramètres.
+
+- **[Décision, précision et rappel](seuil.md)**
+
+    Ajuster le seuil et interpréter la matrice de confusion.
+
+- **[Recherche documentaire](retrieval.md)**
+
+    Comparer Top-K, similarité et abstention.
+
+- **[Agent et permissions](agent.md)**
+
+    Observer la boucle et tester la politique d'accès.
+
+</div>

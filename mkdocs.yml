@@ -1,6 +1,6 @@
 site_name: AI Engineering
 site_description: From Data to Intelligent Systems — parcours M2
-copyright: "© 2026–2027 Taha Bekbachi · AI Engineering · v0.4"
+copyright: "© 2026–2027 Taha Bekbachi · AI Engineering · v0.5"
 docs_dir: docs
 site_dir: site
 nav:
@@ -18,7 +18,7 @@ nav:
   - Évaluation: introduction/evaluation.md
   - Charte: introduction/charte.md
   - Démonstration pédagogique: introduction/atelier-demo.md
-- Jour 1:
+- J1 · Data & ML:
   - Vue d’ensemble: jour-01/index.md
   - 00 · Anatomie de l’IA: jour-01/00-anatomie-ia/index.md
   - 01 · Ingénierie des données:
@@ -52,11 +52,12 @@ nav:
     - 06 · K-Means:
       - Centroïdes et inertie: jour-01/02-machine-learning/kmeans.md
       - Choix de K et diagnostic: jour-01/02-machine-learning/kmeans-diagnostic.md
+    - SVM, PCA et autres méthodes: jour-01/02-machine-learning/svm-pca.md
     - Autres familles d’apprentissage: jour-01/02-machine-learning/autres-familles.md
     - Évaluation et généralisation: jour-01/02-machine-learning/evaluation.md
     - Optimisation et intégration: jour-01/02-machine-learning/optimisation.md
   - TP2 — Construire les modèles: jour-01/tp2/index.md
-- Jour 2:
+- J2 · GenAI & RAG:
   - Vue d’ensemble: jour-02/index.md
   - 03 · Modèles pré-entraînés:
     - Introduction: jour-02/03-deep-learning/index.md
@@ -82,7 +83,7 @@ nav:
     - Évaluation: jour-02/06-rag/evaluation.md
   - TP3 — Assistant documentaire: jour-02/tp3/index.md
   - Projet personnel — Jalon 2: projet/integration.md
-- Jour 3:
+- J3 · Agents & production:
   - Vue d’ensemble: jour-03/index.md
   - 07 · Agentic AI:
     - Vue d’ensemble: jour-03/07-agentic-ai/index.md
@@ -100,8 +101,6 @@ nav:
     - Monitoring et drift: jour-03/10-mlops/monitoring.md
   - TP4 — Intégration: jour-03/tp4/index.md
   - Projet personnel — Jalon 3: projet/developpement.md
-- Jour 4:
-  - Vue d’ensemble: jour-04/index.md
   - 11 · Explicabilité et équité:
     - Vue d’ensemble: jour-04/11-explicabilite/index.md
     - Biais et explicabilité: jour-04/11-explicabilite/lime-shap.md
@@ -114,16 +113,27 @@ nav:
   - 14 · Valeur métier:
     - Vue d’ensemble: jour-04/14-roi/index.md
     - Mesure et documentation: jour-04/14-roi/mesure.md
-  - TP5 — Audit: jour-04/tp5/index.md
+- J4 · Projet et soutenances:
+  - Vue d’ensemble: jour-04/index.md
+  - Audit final: jour-04/tp5/index.md
+  - Jalon 4 — Finalisation: projet/finalisation.md
 - Projet:
   - Présentation: projet/index.md
   - Jalon 1 — Fiche de cadrage: projet/cadrage.md
   - Livrables: projet/livrables.md
   - Soutenance: projet/soutenance.md
+- Révisions:
+  - Préparer les contrôles: revisions/index.md
+  - J1 — Données et modèles: revisions/jour-01.md
+  - J2 — LLM et RAG: revisions/jour-02.md
+  - J3 — Agents et production: revisions/jour-03.md
 - Laboratoires:
   - Vue d’ensemble: laboratoires/index.md
   - Régression et gradient: laboratoires/regression.md
   - Machine Learning — simulations: laboratoires/machine-learning.md
+  - Décision, précision et rappel: laboratoires/seuil.md
+  - Recherche documentaire: laboratoires/retrieval.md
+  - Agent et permissions: laboratoires/agent.md
 - Ressources:
   - Références: ressources/index.md
   - Glossaire: ressources/glossaire.md
@@ -168,6 +178,7 @@ markdown_extensions:
     generic: true
 extra_css:
 - assets/stylesheets/course.css
+- assets/stylesheets/refonte.css
 extra_javascript:
 - assets/javascript/mathjax.js
 - assets/javascript/pedagogy.js
