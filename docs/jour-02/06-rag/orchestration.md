@@ -32,6 +32,8 @@ Le retriever renvoie des extraits. Le constructeur de contexte ajoute leurs iden
 
 *Indexation et génération dans un RAG — illustration originale, données d'exemple fictives.*
 
+[Revoir le schéma du RAG avec citations](index.md#le-rag-avec-citations-du-prompt-a-la-reponse-sourcee) : transmettre les identifiants des extraits au générateur, puis vérifier les références en sortie.
+
 ## 2. LangChain : une chaîne minimaliste
 
 LangChain est une bibliothèque qui aide à relier des composants d'une application d'IA. Ici, nous utilisons deux fonctions Python simples. RunnableLambda permet de les intégrer dans une chaîne. L'opérateur de composition transmet la sortie de la première fonction à la seconde.

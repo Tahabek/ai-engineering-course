@@ -82,6 +82,18 @@ Le pipeline apprend les moyennes et écarts-types puis mémorise les exemples tr
 </fieldset><button type="submit">Vérifier</button><button type="reset">Réessayer</button><p class="ae-feedback" role="status" aria-live="polite"></p></form>
 
 
-## Le modèle est-il bien ajusté ?
+## Sous-apprentissage, bon ajustement et surapprentissage
 
-[Comparer sous-apprentissage, bon compromis et surapprentissage ; découvrir les remèdes](knn-diagnostic.md){ .md-button .md-button--primary }
+![Comparaison des trois régimes sur les mêmes données](../../assets/diagrams/jour-01/ml/knn-trois-regimes.svg)
+
+[Voir le graphique en grand format ↗](../../assets/diagrams/jour-01/ml/knn-trois-regimes.svg)
+
+| Régime | Comment le reconnaître ? |
+|---|---|
+| Sous-apprentissage (underfitting) | k trop grand : le vote lisse les groupes et ignore les particularités. |
+| Bon compromis | k intermédiaire : frontière stable et pertinente. |
+| Surapprentissage (overfitting) | k très petit, notamment 1 : le modèle suit les observations bruitées. |
+
+**Comment corriger ?** Sélectionner k par validation croisée, standardiser les variables et contrôler les distances.
+
+[Étude complète : scores, courbes, code Python et exercice](knn-diagnostic.md){ .md-button .md-button--primary }

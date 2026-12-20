@@ -18,6 +18,23 @@ La généralisation n'est donc pas la performance sur les données d'entraîneme
 | Decision Tree | profondeur, feuilles | [Coupures et remèdes](arbre-diagnostic.md) |
 | Random Forest | complexité des arbres | [Forêt et remèdes](foret-diagnostic.md) |
 | K-Means | nombre de groupes | [Segmentation et remèdes](kmeans-diagnostic.md) |
+| SVM RBF | C et gamma | [Frontières et remèdes](svm-pca.md#sous-apprentissage-bon-ajustement-et-surapprentissage-svm-rbf) |
+| PCA | nombre de composantes | [Variance et reconstruction](svm-pca.md#pca-sous-representation-et-conservation-excessive-des-dimensions) |
+
+## Tableau de décision : quel hyperparamètre changer ?
+
+| Modèle | Sous-apprentissage : capacité à augmenter | Surapprentissage : capacité à réduire |
+|---|---|---|
+| Régression polynomiale | Degré ↑ ; pénalité excessive ↓ | Degré ↓ ; pénalité ↑ |
+| Régression logistique | Features pertinentes ; C ↑ si régularisation excessive | Simplifier features ; C ↓ |
+| KNN | k ↓ | k ↑ |
+| Decision Tree | Profondeur ↑ | Profondeur ↓ ; taille des feuilles ↑ |
+| Random Forest | Profondeur ↑ si arbres trop simples | Profondeur ↓ ; taille des feuilles ↑ |
+| SVM RBF | C et/ou gamma ↑ si trop contraint | C et/ou gamma ↓ si trop flexible |
+| K-Means | K ↑ si groupes fusionnés | K ↓ si groupes fragmentés |
+| PCA | Plus de composantes si signal perdu | Moins de composantes si compression ou bruit en aval |
+
+Ces réglages sont des hypothèses à tester, pas des prescriptions universelles. En supervisé, comparez les scores train/validation ; pour K-Means et PCA, utilisez leurs métriques spécifiques. Réservez le test final à une seule évaluation après sélection.
 
 ## Courbes d'apprentissage : varier le nombre d'observations
 

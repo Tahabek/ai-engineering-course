@@ -33,6 +33,37 @@ print(roc_auc_score(yte, pipe.decision_function(Xte)))
 
 Exemple pédagogique, non destiné à une décision médicale. L'algorithme reçoit des données numériques : il ne comprend pas lui-même leur signification métier.
 
+### Sous-apprentissage, bon ajustement et surapprentissage (SVM RBF)
+
+![Trois frontières SVM calculées et scores train/validation](../../assets/diagrams/hd/svm-trois-regimes.webp)
+
+[Graphique en grand format ↗](../../assets/diagrams/hd/svm-trois-regimes.webp)
+
+| Régime | C | Gamma | Accuracy train | Accuracy validation |
+|---|---:|---:|---:|---:|
+| Sous-apprentissage | 0,01 | 0,05 | 51,2 % | 50,0 % |
+| Bon compromis | 3 | 1 | 91,2 % | 89,2 % |
+| Surapprentissage | 100 | 60 | 100,0 % | 75,4 % |
+
+**Interprétation.** Le premier modèle est trop contraint ; le second trouve une frontière utile ; le troisième isole les points et apprend même les labels bruités. C contrôle la pénalisation des violations de marge, gamma la portée du noyau RBF. Augmenter C ou gamma peut augmenter la flexibilité ; diminuer l'un ou l'autre peut la réduire. Ajustez-les conjointement sur validation, avec standardisation dans le pipeline.
+
+Les points sont les 80 observations synthétiques train (5 labels volontairement inversés). La validation indépendante contient 240 points avec le bruit des caractéristiques, sans inversion volontaire des labels. Les scores ne suffisent donc pas à établir à eux seuls un diagnostic universel. Le test final reste intact dans un véritable projet.
+
+```python
+from sklearn.datasets import make_moons
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+
+X, y = make_moons(n_samples=80, noise=.27, random_state=8)
+V, v = make_moons(n_samples=240, noise=.27, random_state=28)
+y[[3,12,25,48,66]] = 1 - y[[3,12,25,48,66]]
+for C, gamma in [(.01,.05), (3,1), (100,60)]:
+    model = make_pipeline(StandardScaler(), SVC(C=C, gamma=gamma))
+    model.fit(X, y)
+    print(C, gamma, model.score(X, y), model.score(V, v))
+```
+
 ## PCA — projeter sans étiquette
 
 PCA cherche des directions orthogonales maximisant la variance. Pour une matrice centrée $X$, les vecteurs propres de $X^TX/(n-1)$ décrivent les axes principaux. Une projection retire de l'information : les axes ne sont pas forcément des variables faciles à interpréter.
@@ -49,6 +80,36 @@ print(project[-1].explained_variance_ratio_)
 ```
 
 Le scaler et PCA sont ajustés sur train seulement. Une grande variance n'est pas nécessairement prédictive.
+
+### PCA : sous-représentation et conservation excessive des dimensions
+
+PCA n'est pas un classifieur. Il n'est donc pas correct de diagnostiquer le surapprentissage uniquement avec une accuracy train/test. Le choix du nombre de composantes doit dépendre de l'objectif : compression, visualisation, débruitage ou prédiction en aval.
+
+![Variance expliquée et erreur de reconstruction pour 1 à 6 composantes](../../assets/diagrams/hd/pca-reconstruction.webp)
+
+[Graphique en grand format ↗](../../assets/diagrams/hd/pca-reconstruction.webp)
+
+Sur six variables synthétiques (deux facteurs latents corrélés à des mesures et des variables bruitées), PCA est ajustée uniquement sur 100 observations train, puis évaluée sur 180 observations nouvelles.
+
+| Composantes | Variance expliquée (train) | MSE reconstruction validation | Lecture |
+|---:|---:|---:|---|
+| 1 | 56,6 % | 0,3384 | Sous-représentation possible |
+| 2 | 96,8 % | 0,0216 | Compromis de compression intéressant ici |
+| 6 | 100 % | 0,0000 | Aucune réduction ; le bruit est également conservé |
+
+Tout conserver ne prouve pas un surapprentissage : la reconstruction exacte est attendue à dimension complète. En revanche, si la PCA alimente un modèle prédictif, trop de dimensions peuvent accroître sa variance, et trop peu peuvent supprimer un signal utile. Sélectionnez la dimension avec la métrique de la tâche en aval.
+
+[Script reproductible des expériences SVM et PCA](../../assets/downloads/ml/generate_diagnostics.py).
+
+## Diagnostiquer les méthodes complémentaires
+
+| Méthode | Capacité insuffisante / regroupement trop large | Complexité excessive / bruit | Remède |
+|---|---|---|---|
+| Gradient Boosting | Trop peu d'arbres ou arbres trop simples | Trop d'itérations ou arbres trop profonds | Ajuster learning_rate, profondeur, n_estimators ; early stopping sur validation |
+| Naive Bayes | Hypothèses d'indépendance trop simplificatrices | Estimation instable sur catégories rares / vocabulaire très vaste | Choisir le lissage alpha et les features ; vérifier les erreurs |
+| DBSCAN | eps trop grand : fusion de groupes | eps trop faible : fragmentation ou trop de bruit | Ajuster eps et min_samples, normaliser les échelles, vérifier la stabilité |
+
+DBSCAN et PCA sont non supervisés ; les diagnostics ne se confondent pas avec ceux d'un classifieur.
 
 ## Choisir une autre méthode
 

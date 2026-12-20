@@ -54,6 +54,18 @@ print(p, int(p >= 0.5))
 </fieldset><button type="submit">Vérifier</button><button type="reset">Réessayer</button><p class="ae-feedback" role="status" aria-live="polite"></p></form>
 
 
-## Le modèle est-il bien ajusté ?
+## Sous-apprentissage, bon ajustement et surapprentissage
 
-[Comparer sous-apprentissage, bon compromis et surapprentissage ; découvrir les remèdes](logistique-diagnostic.md){ .md-button .md-button--primary }
+![Comparaison des trois régimes sur les mêmes données](../../assets/diagrams/jour-01/ml/logistique-trois-regimes.svg)
+
+[Voir le graphique en grand format ↗](../../assets/diagrams/jour-01/ml/logistique-trois-regimes.svg)
+
+| Régime | Comment le reconnaître ? |
+|---|---|
+| Sous-apprentissage (underfitting) | Frontière trop simple ou régularisation trop forte (C faible). |
+| Bon compromis | Interactions limitées et régularisation choisie sur validation. |
+| Surapprentissage (overfitting) | Features polynomiales trop nombreuses, régularisation trop faible (C élevé). |
+
+**Comment corriger ?** Introduire des interactions si nécessaire ; simplifier les features ou diminuer C en cas de surapprentissage.
+
+[Étude complète : scores, courbes, code Python et exercice](logistique-diagnostic.md){ .md-button .md-button--primary }

@@ -51,6 +51,18 @@ print(model.predict([[15,1]]))
 </fieldset><button type="submit">Vérifier</button><button type="reset">Réessayer</button><p class="ae-feedback" role="status" aria-live="polite"></p></form>
 
 
-## Le modèle est-il bien ajusté ?
+## Sous-apprentissage, bon ajustement et surapprentissage
 
-[Comparer sous-apprentissage, bon compromis et surapprentissage ; découvrir les remèdes](arbre-diagnostic.md){ .md-button .md-button--primary }
+![Comparaison des trois régimes sur les mêmes données](../../assets/diagrams/jour-01/ml/arbre-trois-regimes.svg)
+
+[Voir le graphique en grand format ↗](../../assets/diagrams/jour-01/ml/arbre-trois-regimes.svg)
+
+| Régime | Comment le reconnaître ? |
+|---|---|
+| Sous-apprentissage (underfitting) | Arbre trop peu profond : règles insuffisantes. |
+| Bon compromis | Profondeur intermédiaire : séparation pertinente. |
+| Surapprentissage (overfitting) | Arbre profond, petites feuilles : mémorisation et branches isolant le bruit. |
+
+**Comment corriger ?** Ajouter de la profondeur si nécessaire ; sinon limiter max_depth, augmenter min_samples_leaf ou appliquer le pruning.
+
+[Étude complète : scores, courbes, code Python et exercice](arbre-diagnostic.md){ .md-button .md-button--primary }

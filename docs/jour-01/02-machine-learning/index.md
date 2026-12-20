@@ -57,6 +57,12 @@ Dans la partie précédente, nous avons préparé les données. Nous allons main
 
 **PCA** : [projection et variance expliquée](svm-pca.md).
 
+## Diagnostiquer chaque modèle
+
+Les trois régimes sont illustrés directement à la fin de chaque chapitre : sous-apprentissage, bon compromis et surapprentissage. Pour K-Means et PCA, les critères sont adaptés à l'apprentissage non supervisé.
+
+[Comparer les diagnostics et les hyperparamètres](evaluation.md#tableau-de-decision-quel-hyperparametre-changer){ .md-button .md-button--primary }
+
 ## Se repérer et consolider
 
 [Manipuler le seuil d'une classification](../../laboratoires/seuil.md) : précision, rappel et coût des erreurs.

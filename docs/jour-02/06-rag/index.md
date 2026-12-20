@@ -37,6 +37,22 @@ Un voyageur interroge une procédure interne qui peut évoluer. Un LLM seul peut
 
 *Les deux phases du pipeline RAG — illustration originale, données d'exemple fictives.*
 
+## Le RAG avec citations : du prompt à la réponse sourcée
+
+![Retrieval Augmented Generation with Citations : prompt, retriever, documents Top-K, LLM et réponse avec références](../../assets/diagrams/hd/rag-citations.webp)
+
+[Ouvrir le schéma en grand format ↗](../../assets/diagrams/hd/rag-citations.webp)
+
+*Schéma fourni par l'enseignant ; provenance originale non renseignée. Les références [1], [2], [3] représentent les identifiants des extraits retrouvés.*
+
+1. **User prompt** : l'utilisateur formule une question et demande de citer les sources.
+2. **Retriever** : il recherche dans la base de connaissances et sélectionne les passages Top-K pertinents.
+3. **Augmentation et génération** : le contexte récupéré et les identifiants de sources sont ajoutés au prompt transmis au LLM.
+4. **Réponse avec citations** : le LLM rédige une réponse fondée sur le contexte. L'application vérifie que les citations renvoient à des extraits effectivement récupérés et que ceux-ci étayent les affirmations. Si les sources sont insuffisantes, le système s'abstient.
+
+!!! important "Une citation n'est pas une preuve automatique"
+    Le LLM peut mal interpréter un extrait ou citer une source qui n'étaye pas l'affirmation. Évaluez séparément la pertinence du retrieval, la fidélité de la réponse et la validité des citations.
+
 ## 2. Indexation et réponse
 
 ### Deux phases à ne pas confondre

@@ -77,6 +77,18 @@ print(model.predict([[85]]))
 </fieldset><button type="submit">Vérifier</button><button type="reset">Réessayer</button><p class="ae-feedback" role="status" aria-live="polite"></p></form>
 
 
-## Le modèle est-il bien ajusté ?
+## Sous-apprentissage, bon ajustement et surapprentissage
 
-[Comparer sous-apprentissage, bon compromis et surapprentissage ; découvrir les remèdes](regression-diagnostic.md){ .md-button .md-button--primary }
+![Comparaison des trois régimes sur les mêmes données](../../assets/diagrams/jour-01/ml/ajustements-compares.svg)
+
+[Voir le graphique en grand format ↗](../../assets/diagrams/jour-01/ml/ajustements-compares.svg)
+
+| Régime | Comment le reconnaître ? |
+|---|---|
+| Sous-apprentissage (underfitting) | Degré trop faible : droite incapable de reproduire une relation courbe. |
+| Bon compromis | Degré adapté : tendance capturée sans suivre le bruit. |
+| Surapprentissage (overfitting) | Degré excessif : oscillations et faible erreur train, mais erreur validation élevée. |
+
+**Comment corriger ?** Ajouter des features pertinentes ou un degré modéré ; réduire le degré ou employer Ridge/Lasso si le modèle mémorise.
+
+[Étude complète : scores, courbes, code Python et exercice](regression-diagnostic.md){ .md-button .md-button--primary }

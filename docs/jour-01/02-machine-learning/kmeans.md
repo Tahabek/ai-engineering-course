@@ -55,6 +55,18 @@ L'inertie de ce code diffère de l'exemple manuel car les features ont été sta
 </fieldset><button type="submit">Vérifier</button><button type="reset">Réessayer</button><p class="ae-feedback" role="status" aria-live="polite"></p></form>
 
 
-## Le modèle est-il bien ajusté ?
+## Sous-segmentation, segmentation pertinente et sur-segmentation
 
-[Comparer les segmentations et choisir K](kmeans-diagnostic.md){ .md-button .md-button--primary }
+![Comparaison des trois régimes sur les mêmes données](../../assets/diagrams/jour-01/ml/kmeans-trois-segmentations.svg)
+
+[Voir le graphique en grand format ↗](../../assets/diagrams/jour-01/ml/kmeans-trois-segmentations.svg)
+
+| Régime | Comment le reconnaître ? |
+|---|---|
+| Sous-segmentation | K trop petit : profils différents fusionnés (sous-segmentation). |
+| Bon compromis | K pertinent : groupes interprétables, stables et séparés. |
+| Sur-segmentation | K trop grand : groupes fragmentés (sur-segmentation), inertie artificiellement basse. |
+
+**Comment corriger ?** Comparer silhouette, inertie, stabilité des groupes et intérêt métier. Il n'y a pas d'accuracy sans étiquette de référence.
+
+[Étude complète : scores, courbes, code Python et exercice](kmeans-diagnostic.md){ .md-button .md-button--primary }

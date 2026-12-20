@@ -129,3 +129,11 @@ for name in ['ml', 'data', 'rag', 'agent']:
 formula = (site/'jour-01/02-machine-learning/fonctions-de-cout/index.html').read_text(encoding='utf-8')
 assert formula.count('class="arithmatex"') >= 9, 'Formules mathématiques absentes'
 print('Accueil isométrique, quatre images HD et formules compilées vérifiés.')
+
+# v0.7: verify the supplied RAG illustration and the diagnostic figures in the compiled course.
+for name in ['rag-citations', 'svm-trois-regimes', 'pca-reconstruction']:
+    assert (site/f'assets/diagrams/hd/{name}.webp').is_file(), name
+assert 'rag-citations.webp' in (site/'jour-02/06-rag/index.html').read_text(encoding='utf-8')
+for name in ['regression-lineaire', 'regression-logistique', 'knn', 'decision-tree', 'random-forest', 'kmeans']:
+    assert 'Étude complète' in (site/f'jour-01/02-machine-learning/{name}/index.html').read_text(encoding='utf-8'), name
+print('RAG avec citations et diagnostics intégrés aux chapitres ML vérifiés.')

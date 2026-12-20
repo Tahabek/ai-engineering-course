@@ -47,6 +47,18 @@ Le score out-of-bag est une estimation interne possible avec bootstrap, mais ne 
 </fieldset><button type="submit">Vérifier</button><button type="reset">Réessayer</button><p class="ae-feedback" role="status" aria-live="polite"></p></form>
 
 
-## Le modèle est-il bien ajusté ?
+## Sous-apprentissage, bon ajustement et surapprentissage
 
-[Comparer sous-apprentissage, bon compromis et surapprentissage ; découvrir les remèdes](foret-diagnostic.md){ .md-button .md-button--primary }
+![Comparaison des trois régimes sur les mêmes données](../../assets/diagrams/jour-01/ml/foret-trois-regimes.svg)
+
+[Voir le graphique en grand format ↗](../../assets/diagrams/jour-01/ml/foret-trois-regimes.svg)
+
+| Régime | Comment le reconnaître ? |
+|---|---|
+| Sous-apprentissage (underfitting) | Arbres tous trop simples : biais élevé, même si on en agrège beaucoup. |
+| Bon compromis | Arbres divers et capacité réglée sur validation. |
+| Surapprentissage (overfitting) | Arbres très flexibles : bruit appris, malgré l'agrégation. |
+
+**Comment corriger ?** Ajuster profondeur, taille minimale des feuilles et max_features ; ne pas confondre nombre d'arbres et complexité individuelle.
+
+[Étude complète : scores, courbes, code Python et exercice](foret-diagnostic.md){ .md-button .md-button--primary }

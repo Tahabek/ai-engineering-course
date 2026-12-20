@@ -53,3 +53,8 @@ Les liens vers les publications restent disponibles si un hébergeur externe ne 
 ## Refonte v0.5
 
 Les trois photographies/illustrations déjà présentes sont réutilisées sur les pages d'accueil et du projet. Les conditions de diffusion existantes restent à vérifier. Les laboratoires seuil, retrieval et agent sont des simulations pédagogiques originales sur données fictives, sans service distant ni collecte.
+
+## Refonte v0.7
+
+- `docs/assets/diagrams/hd/rag-citations.webp` : schéma RAG avec citations fourni par l'enseignant, conservé visuellement à l'identique (conversion WebP sans perte). Provenance et licence originales non renseignées.
+- `svm-trois-regimes.webp` et `pca-reconstruction.webp` : graphiques originaux calculés avec scikit-learn à partir de données synthétiques ; script reproductible fourni.
