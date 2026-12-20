@@ -47,11 +47,19 @@ Dans la partie précédente, nous avons préparé les données. Nous allons main
 
 </div>
 
+### Complément supervisé
+
+[SVM et méthodes complémentaires](svm-pca.md) : frontière à marge maximale, noyaux et choix des paramètres.
+
 ## Parcours — apprentissage non supervisé
 
 **06 · K-Means — Clients** : [Centroïdes et inertie](kmeans.md) · [Choix de K et diagnostic](kmeans-diagnostic.md).
 
+**PCA** : [projection et variance expliquée](svm-pca.md).
+
 ## Se repérer et consolider
+
+[Manipuler le seuil d'une classification](../../laboratoires/seuil.md) : précision, rappel et coût des erreurs.
 
 - Avant les algorithmes : [Fondements](fondements.md) et [familles du ML](familles.md).
 - En complément : [Autres apprentissages](autres-familles.md).

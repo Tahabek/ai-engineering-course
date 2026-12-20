@@ -8,9 +8,9 @@ Le module est orienté développement logiciel : il ne s'agit pas seulement d'ap
 
 Taha Bekbachi, ingénieur en informatique spécialisé en intelligence artificielle et Data Science. Son approche associe intuition visuelle, rigueur scientifique, expérimentation et intégration logicielle.
 
-## Un fil conducteur
+## Deux fils conducteurs
 
-Le cas ferroviaire illustre progressivement les données, la prédiction, l'assistance documentaire, l'orchestration et l'évaluation responsable. Les exemples simplifiés sont signalés comme simulés ; les données réelles seront documentées séparément.
+Le cas ferroviaire illustre progressivement les données, la prédiction, l'assistance documentaire, l'orchestration et l'évaluation responsable. En parallèle, chaque binôme développe son propre produit dans les créneaux réservés (7h15). Le cas ferroviaire n'est pas le sujet imposé. Les exemples simplifiés sont signalés comme simulés ; les données réelles seront documentées séparément.
 
 ## Compétence de référence
 

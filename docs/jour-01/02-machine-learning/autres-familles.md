@@ -24,4 +24,4 @@ flowchart LR
 
 Un agent choisit une action dans un environnement. Celui-ci retourne un état et une récompense. L'objectif est de maximiser le retour cumulé attendu, et non de simplement prédire une classe déjà connue. Les agents LLM étudiés au Jour 3 n'utilisent pas nécessairement l'apprentissage par renforcement pendant leur exécution.
 
-DBSCAN, SVM, Naive Bayes, boosting et réseaux profonds constituent d'autres pistes ; le cours présent se concentre sur les six méthodes choisies.
+[SVM, PCA et autres méthodes](svm-pca.md) complète ces notions. Naive Bayes, boosting et réseaux profonds restent des pistes d'approfondissement, et non des prérequis.
