@@ -1,9 +1,5 @@
 # Éthique et réglementation
 
-!!! note "Plan — à rédiger"
-    Ce chapitre est réservé dans le sommaire. Son contenu détaillé, ses exemples et ses exercices restent à produire.
+La protection des personnes commence au choix du sujet et des données, pas au moment de publier.
 
-## Notions prévues
-
-- RGPD et AI Act
-- Responsabilité et documentation
+[Étudier la démarche RGPD et AI Act](cadre.md){ .md-button .md-button--primary }

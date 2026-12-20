@@ -1,9 +1,5 @@
 # Valeur métier
 
-!!! note "Plan — à rédiger"
-    Ce chapitre est réservé dans le sommaire. Son contenu détaillé, ses exemples et ses exercices restent à produire.
+Une bonne métrique technique n'est pas une preuve de valeur métier. Il faut relier une fonctionnalité à un résultat observable.
 
-## Notions prévues
-
-- Indicateurs, coûts, ROI
-- Documentation technique
+[Mesurer et documenter le ROI](mesure.md){ .md-button .md-button--primary }

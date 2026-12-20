@@ -1,9 +1,5 @@
-# Sécurité
+# Sécurité des systèmes IA
 
-!!! note "Plan — à rédiger"
-    Ce chapitre est réservé dans le sommaire. Son contenu détaillé, ses exemples et ses exercices restent à produire.
+Les données, les sorties des modèles et les appels d'outils ne doivent pas être considérés comme fiables par défaut.
 
-## Notions prévues
-
-- Risques des modèles et données
-- Prompt injection et protection des secrets
+[Menaces, protections et tests](menaces.md){ .md-button .md-button--primary }

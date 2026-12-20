@@ -1,0 +1,37 @@
+/* AI Engineering v0.5 — interface pédagogique responsive */
+:root{--v5-accent:#007e80;--v5-ink:#102942;--v5-line:color-mix(in srgb,var(--md-default-fg-color) 15%,transparent)}
+.md-typeset .v5-hero{display:grid;grid-template-columns:1.13fr 1fr;gap:2rem;align-items:center;padding:clamp(1.3rem,3vw,2.7rem);border-radius:1rem;background:#112940;color:#f5fbff;margin-bottom:2.6rem;overflow:hidden}
+.md-typeset .v5-hero a.md-button{margin:.25rem .4rem .25rem 0;color:#e3fcff;border-color:#76d5d6}
+.md-typeset .v5-hero a.md-button--primary{background:#a9f1e7;color:#102942;border-color:#a9f1e7}
+.v5-eyebrow{font-size:.72rem;letter-spacing:.04em;color:#a9f1e7}
+.md-typeset .v5-title{font-size:clamp(1.8rem,4vw,3.35rem);font-weight:770;line-height:1.07;letter-spacing:-.045em;margin:.55rem 0 1rem}
+.v5-author{font-size:.68rem;color:#c3d6e8}
+.md-typeset .v5-hero figure{margin:0;max-width:none}
+.md-typeset .v5-hero img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.65rem}
+.md-typeset .v5-hero figcaption{font-size:.65rem;color:#cad9e8;margin:.5rem 0 0;text-align:left}
+.v5-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin:1.2rem 0 2.4rem}
+.md-typeset .v5-day{display:flex;flex-direction:column;border:1px solid var(--v5-line);border-radius:.7rem;overflow:hidden;color:var(--md-default-fg-color);background:var(--md-default-bg-color);transition:box-shadow .16s,transform .16s}
+.md-typeset .v5-day:hover{transform:translateY(-3px);box-shadow:0 10px 24px #172f481c}
+.v5-day img{width:100%;height:7.7rem;object-fit:cover;border-bottom:1px solid var(--v5-line)}
+.v5-day.v5-diagram-card img{object-fit:contain;padding:.35rem;background:#f0f5fa}
+.v5-day strong,.v5-day span{padding:0 .8rem}
+.v5-day strong{font-size:.9rem;line-height:1.3;padding-bottom:.45rem}
+.v5-day span:last-child{font-size:.72rem;padding-bottom:1rem}
+.v5-day .v5-day-label{color:var(--md-accent-fg-color);font-size:.65rem;font-weight:700;padding-top:.85rem;padding-bottom:.45rem}
+.v5-flow ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem;padding:0;list-style:none!important;margin:0!important}
+.md-typeset .v5-flow li{margin:0;padding:1rem .75rem;border-radius:.55rem;border:1px solid var(--v5-line);border-top:3px solid #00968e;font-size:.73rem}
+.v5-flow strong{display:block;font-size:.86rem}
+.v5-banner{border:1px solid var(--v5-line);border-left:4px solid #00968e;padding:.8rem 1rem;background:var(--md-code-bg-color);border-radius:.45rem}
+.v5-lesson-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.v5-lesson-grid>div{border:1px solid var(--v5-line);border-radius:.65rem;padding:1rem}
+.v5-lesson-grid h3{margin-top:0}
+.v5-figure{border:1px solid var(--v5-line);border-radius:.65rem;padding:.7rem;margin:1rem 0;background:#f4f7fb}
+.v5-figure img{display:block;margin:auto;max-height:23rem;object-fit:contain}
+.md-typeset .v5-figure p{color:#24394d;font-size:.68rem;text-align:center;margin:.55rem 0 0}
+.md-typeset .v5-checkpoint{padding:1.05rem 1.15rem;border-radius:.65rem;background:var(--md-code-bg-color);border:1px solid var(--v5-line)}
+.md-typeset .v5-checkpoint h2{margin-top:0}
+.md-typeset .v5-home h2{font-weight:720;letter-spacing:-.025em}
+@media(max-width:1000px){.v5-days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.md-typeset .v5-hero{grid-template-columns:1fr;gap:1rem}.v5-flow ul{grid-template-columns:repeat(2,minmax(0,1fr))}.v5-lesson-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.v5-days{grid-template-columns:1fr}.v5-flow ul{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.md-typeset .v5-day{transition:none}.md-typeset .v5-day:hover{transform:none}}
